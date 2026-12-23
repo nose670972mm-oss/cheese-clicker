@@ -31,6 +31,8 @@ var generadores: Dictionary = {
 
 var botones_generadores: Dictionary = {}
 var quesos_disponibles: float = 0.0
+var sfx_compra: AudioStreamPlayer
+var usa_sonido_sintetico: bool = false
 
 @onready var btn_clic: Button = $BtnMejoraClic
 
@@ -38,6 +40,23 @@ func _ready() -> void:
 	offset_left = -380.0
 	offset_top = -230.0
 	offset_bottom = 230.0
+	
+	# Configurar reproductor de sonido de compra
+	sfx_compra = AudioStreamPlayer.new()
+	add_child(sfx_compra)
+	
+	if ResourceLoader.exists("res://sonidos/comprar.mp3"):
+		sfx_compra.stream = load("res://sonidos/comprar.mp3")
+	elif ResourceLoader.exists("res://sonidos/comprar.wav"):
+		sfx_compra.stream = load("res://sonidos/comprar.wav")
+	else:
+		# Sonido procedural de moneda/compra (dos notas agudas rápidas)
+		var gen := AudioStreamGenerator.new()
+		gen.mix_rate = 22050.0
+		gen.buffer_length = 0.25
+		sfx_compra.stream = gen
+		sfx_compra.volume_db = -6.0
+		usa_sonido_sintetico = true
 	
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(350, 340)
@@ -56,7 +75,6 @@ func _ready() -> void:
 	for i in range(orden_generadores.size()):
 		var id: String = orden_generadores[i]
 		
-		# Fila horizontal: Icono procedural (38x38) + Botón de compra
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 8)
 		lista_scroll.add_child(fila)
@@ -79,6 +97,31 @@ func _ready() -> void:
 		fila.add_child(btn)
 		
 		botones_generadores[id] = btn
+
+func reproducir_sonido_compra() -> void:
+	if not usa_sonido_sintetico:
+		sfx_compra.pitch_scale = randf_range(0.95, 1.08)
+		sfx_compra.play()
+		return
+	
+	sfx_compra.play()
+	var playback := sfx_compra.get_stream_playback() as AudioStreamGeneratorPlayback
+	if playback == null:
+		return
+	
+	var sample_rate: float = 22050.0
+	var total_muestras: int = int(sample_rate * 0.16)
+	var fase: float = 0.0
+	var tono_base: float = randf_range(0.96, 1.06)
+	
+	for i in range(total_muestras):
+		var t: float = float(i) / sample_rate
+		# Salto de nota Si5 (987 Hz) a Mi6 (1318 Hz) estilo moneda clásica
+		var freq: float = (987.77 if t < 0.055 else 1318.51) * tono_base
+		fase = fmod(fase + freq / sample_rate, 1.0)
+		var envolvente: float = 1.0 - (float(i) / float(total_muestras))
+		var onda: float = sin(fase * TAU) * envolvente * 0.35
+		playback.push_frame(Vector2(onda, onda))
 
 func actualizar(quesos: float) -> void:
 	quesos_disponibles = quesos
@@ -106,6 +149,7 @@ func _on_btn_mejora_clic_pressed() -> void:
 		var pagado: int = coste_clic
 		nivel_mejora_clic += 1
 		coste_clic = int(coste_clic * 5.0)
+		reproducir_sonido_compra()
 		mejora_clic_comprada.emit(pagado, nivel_mejora_clic)
 
 func comprar_generador(id: String) -> void:
@@ -114,4 +158,5 @@ func comprar_generador(id: String) -> void:
 		var pagado: int = item["coste"]
 		item["cantidad"] += 1
 		item["coste"] = int(ceil(item["coste"] * 1.15))
+		reproducir_sonido_compra()
 		compra_realizada.emit(pagado, item["qps"])

@@ -1,80 +1,81 @@
 shader_type canvas_item;
 
-uniform vec4 color_queso_centro : source_color = vec4(0.99, 0.85, 0.30, 1.0);
-uniform vec4 color_queso_borde : source_color = vec4(0.91, 0.68, 0.14, 1.0);
-uniform vec4 color_agujero_pared : source_color = vec4(0.76, 0.51, 0.08, 1.0);
-uniform vec4 color_agujero_fondo : source_color = vec4(0.56, 0.34, 0.03, 1.0);
-uniform vec4 color_filo_luz : source_color = vec4(1.0, 0.96, 0.72, 1.0);
-uniform vec4 color_rayos : source_color = vec4(1.0, 0.97, 0.80, 0.18);
+uniform int calidad : hint_range(0, 2) = 2; // 0 = Bajo, 1 = Medio, 2 = Alto
+uniform vec4 color_queso : source_color = vec4(1.0, 0.79, 0.16, 1.0);       // Amarillo queso limpio (#FFCA28)
+uniform vec4 color_sombra_hueco : source_color = vec4(0.90, 0.56, 0.06, 1.0); // Naranja tostado de la medialuna (#E68F0F)
+uniform vec4 color_fondo_hueco : source_color = vec4(0.97, 0.68, 0.11, 1.0);  // Interior cálido del agujero (#F7AD1C)
+uniform vec4 color_rayo_sutil : source_color = vec4(1.0, 0.90, 0.45, 0.12);
 
-uniform float escala_agujeros : hint_range(2.0, 8.0) = 3.8;
-uniform float velocidad_movimiento : hint_range(0.0, 0.4) = 0.07;
-uniform float velocidad_rayos : hint_range(-0.5, 0.5) = 0.08;
-uniform float cantidad_rayos : hint_range(8.0, 24.0) = 16.0;
+uniform float escala_patron : hint_range(2.0, 8.0) = 3.6;
+uniform float velocidad_movimiento : hint_range(0.0, 0.4) = 0.06;
+uniform vec2 direccion_sombra = vec2(0.045, 0.055); // Desplazamiento de la medialuna interna
 
 vec2 hash2(vec2 p) {
 	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
 	return fract(sin(p) * 43758.5453);
 }
 
-void fragment() {
-	float aspecto = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
-	vec2 uv = UV;
-	vec2 centro = (uv - 0.5) * vec2(aspecto, 1.0);
-	float dist_centro = length(centro);
-	
-	// 1. Base de queso Emmental con degradado radial luminoso
-	vec3 col = mix(color_queso_centro.rgb, color_queso_borde.rgb, smoothstep(0.0, 0.85, dist_centro));
-	
-	// 2. Rayos cálidos emanando desde detrás del título y queso
-	float angulo = atan(centro.y, centro.x) + TIME * velocidad_rayos;
-	float rayos = smoothstep(0.32, 0.68, sin(angulo * cantidad_rayos) * 0.5 + 0.5);
-	col = mix(col, color_rayos.rgb, rayos * color_rayos.a * (1.0 - dist_centro * 0.5));
-	
-	// 3. Agujeros grandes de queso suizo con pared interior 3D
-	vec2 uv_desplazada = vec2(uv.x * aspecto, uv.y) + vec2(TIME * velocidad_movimiento, TIME * velocidad_movimiento * 0.5);
-	vec2 grid = uv_desplazada * escala_agujeros;
-	vec2 id = floor(grid);
-	vec2 f = fract(grid);
-	
-	float min_dist_sq = 8.0;
-	float radio = 0.22;
-	vec2 diff_centro = vec2(0.0);
-	
-	for (int y = -1; y <= 1; y++) {
-		for (int x = -1; x <= 1; x++) {
-			vec2 vecino = vec2(float(x), float(y));
-			vec2 rnd = hash2(id + vecino);
-			
-			if (rnd.y > 0.38) {
-				vec2 pos = 0.5 + 0.24 * (rnd - 0.5);
-				vec2 diff = vecino + pos - f;
-				float d_sq = dot(diff, diff);
-				if (d_sq < min_dist_sq) {
-					min_dist_sq = d_sq;
-					diff_centro = diff;
-					radio = mix(0.14, 0.31, rnd.x);
-				}
-			}
-		}
+// Dibuja un agujero vectorial limpio con medialuna de profundidad estilo ilustración
+vec3 dibujar_agujero_vectorial(vec3 col_actual, vec2 uv_celda, vec2 id, float prob, float r_min, float r_max) {
+	vec2 rnd = hash2(id);
+	if (rnd.x < prob) {
+		return col_actual;
 	}
 	
-	float min_dist = sqrt(min_dist_sq);
-	float dentro = 1.0 - smoothstep(radio - 0.015, radio, min_dist);
-	float profundidad = clamp(1.0 - (min_dist / max(radio, 0.001)), 0.0, 1.0);
+	vec2 centro = 0.5 + (rnd - 0.5) * 0.36;
+	float radio = mix(r_min, r_max, fract(rnd.y * 7.13));
 	
-	// Bisel exterior del agujero (filo brillante abajo, sombra arriba)
-	float anillo = smoothstep(radio - 0.015, radio + 0.01, min_dist) * (1.0 - smoothstep(radio + 0.01, radio + 0.038, min_dist));
-	float luz_dir = clamp(diff_centro.y * 3.8, 0.0, 1.0);
-	col = mix(col, color_filo_luz.rgb, anillo * luz_dir * 0.85);
-	col = mix(col, color_agujero_pared.rgb, anillo * (1.0 - luz_dir) * 0.7);
+	vec2 diff = uv_celda - centro;
+	float dist = length(diff);
 	
-	// Interior cóncavo en 2 niveles (pared curva + fondo profundo)
-	vec3 interior = mix(color_agujero_pared.rgb, color_agujero_fondo.rgb, smoothstep(0.15, 0.75, profundidad));
-	col = mix(col, interior, dentro * 0.95);
+	// Antialiasing suave de 1 píxel para bordes vectoriales nítidos
+	float aa = fwidth(dist);
+	float mascara_circulo = 1.0 - smoothstep(radio - aa, radio + aa, dist);
 	
-	// 4. Viñeta tostada suave en las esquinas
-	col *= clamp(1.0 - dist_centro * 0.38, 0.70, 1.0);
+	if (mascara_circulo > 0.001) {
+		// Segundo círculo desplazado hacia abajo-derecha para recortar la medialuna superior-izquierda
+		vec2 diff_interior = diff - direccion_sombra * (radio * 3.2);
+		float dist_interior = length(diff_interior);
+		float radio_interior = radio * 0.96;
+		float mascara_interior = 1.0 - smoothstep(radio_interior - aa, radio_interior + aa, dist_interior);
+		
+		// Mezcla: borde medialuna (color_sombra_hueco) + interior plano (color_fondo_hueco)
+		vec3 color_hueco = mix(color_sombra_hueco.rgb, color_fondo_hueco.rgb, mascara_interior);
+		col_actual = mix(col_actual, color_hueco, mascara_circulo);
+	}
+	
+	return col_actual;
+}
+
+void fragment() {
+	float aspecto = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+	vec2 centro_pantalla = (UV - 0.5) * vec2(aspecto, 1.0);
+	
+	vec2 uv_mov = vec2(UV.x * aspecto, UV.y) + vec2(TIME * velocidad_movimiento, TIME * velocidad_movimiento * 0.5);
+	vec3 col = color_queso.rgb;
+	
+	// Rayos sutiles en Calidad Alta (2)
+	if (calidad == 2) {
+		float ang = atan(centro_pantalla.y, centro_pantalla.x) + TIME * 0.05;
+		float rayos = smoothstep(0.35, 0.65, sin(ang * 14.0) * 0.5 + 0.5);
+		col = mix(col, color_rayo_sutil.rgb, rayos * color_rayo_sutil.a);
+	}
+	
+	// Capa 1: Agujeros grandes (siempre activos en Bajo, Medio y Alto)
+	vec2 p1 = uv_mov * escala_patron;
+	col = dibujar_agujero_vectorial(col, fract(p1), floor(p1), 0.35, 0.14, 0.26);
+	
+	// Capa 2: Agujeros medianos intercalados (activos en Medio y Alto)
+	if (calidad >= 1) {
+		vec2 p2 = (uv_mov + vec2(0.53, 0.47)) * (escala_patron * 1.45);
+		col = dibujar_agujero_vectorial(col, fract(p2), floor(p2) + vec2(19.0, 7.0), 0.45, 0.09, 0.17);
+	}
+	
+	// Capa 3: Puntitos pequeños de detalle (activos en Alto)
+	if (calidad == 2) {
+		vec2 p3 = (uv_mov + vec2(0.27, 0.81)) * (escala_patron * 2.3);
+		col = dibujar_agujero_vectorial(col, fract(p3), floor(p3) + vec2(43.0, 31.0), 0.55, 0.06, 0.11);
+	}
 	
 	COLOR = vec4(col, 1.0);
 }

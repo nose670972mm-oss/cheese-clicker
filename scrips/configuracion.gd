@@ -2,7 +2,7 @@ extends Node
 
 const RUTA_AJUSTES := "user://ajustes.cfg"
 
-# Perfiles gráficos: 0 = Bajo (sin shaders pesados ni migas), 1 = Medio, 2 = Alto (todo activo)
+# Perfiles gráficos: 0 = Bajo, 1 = Medio, 2 = Alto
 var perfil_grafico: int = 2
 var volumen_general: float = 1.0
 var pantalla_completa: bool = false
@@ -11,23 +11,40 @@ signal ajustes_cambiados
 
 func _ready() -> void:
 	cargar_ajustes()
+	get_tree().tree_changed.connect(_sincronizar_shaders_escena)
 	aplicar_ajustes()
 
 func aplicar_ajustes() -> void:
-	# 1. Aplicar volumen global al bus Master de Godot
 	var bus_master: int = AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_volume_db(bus_master, linear_to_db(volumen_general))
 	AudioServer.set_bus_mute(bus_master, volumen_general <= 0.01)
 	
-	# 2. Aplicar modo de ventana (Pantalla completa o Maximizada por defecto)
 	if pantalla_completa:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
 	
-	# 3. Avisar a las escenas activas para que enciendan/apaguen shaders y partículas
+	# Mantener siempre 60 FPS fluidos en todos los perfiles
+	Engine.max_fps = 60
+	
+	_sincronizar_shaders_escena()
 	ajustes_cambiados.emit()
 
+func _sincronizar_shaders_escena() -> void:
+	if not is_inside_tree():
+		return
+	var arbol: SceneTree = get_tree()
+	if arbol == null or arbol.root == null:
+		return
+	_aplicar_calidad_en_arbol(arbol.root)
+
+func _aplicar_calidad_en_arbol(nodo: Node) -> void:
+	if nodo is CanvasItem and nodo.material is ShaderMaterial:
+		var mat: ShaderMaterial = nodo.material
+		mat.set_shader_parameter("calidad", perfil_grafico)
+	
+	for hijo in nodo.get_children():
+		_aplicar_calidad_en_arbol(hijo)
 
 func guardar_ajustes() -> void:
 	var config := ConfigFile.new()

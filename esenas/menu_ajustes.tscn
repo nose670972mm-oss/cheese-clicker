@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://daoy6c8tx7y1c" path="res://scrips/menu_ajustes.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://bi072ttxk3es0" path="res://shaders/ventana queso.gdshader" id="2_kn0t5"]
 [ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="3_5u3jf"]
+[ext_resource type="Shader" uid="uid://c2t2skl0hie6y" path="res://shaders/botones.gdshader" id="4_wgh3o"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5kyk"]
 shader = ExtResource("2_kn0t5")
@@ -29,6 +30,18 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 shadow_color = Color(0, 0, 0, 0.5)
 shadow_size = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hkosw"]
+shader = ExtResource("4_wgh3o")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.9882353, 0.29411766, 0.8039216, 1)
+shader_parameter/color_queso_abajo = Color(0.8784314, 0.17254902, 0.49019608, 1)
+shader_parameter/color_agujero = Color(0.6784314, 0.10980392, 0.5411765, 1)
+shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
 
 [node name="MenuAjustes" type="Control" unique_id=1273274952]
 layout_mode = 3
@@ -117,9 +130,11 @@ layout_mode = 2
 text = "Pantalla Completa"
 
 [node name="BtnCerrar" type="Button" parent="Panel/Margen/Lista" unique_id=1603966001]
+material = SubResource("ShaderMaterial_hkosw")
 custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.3372549, 0.17254902, 0, 1)
 theme_override_fonts/font = ExtResource("3_5u3jf")
 text = "CERRAR"
 
