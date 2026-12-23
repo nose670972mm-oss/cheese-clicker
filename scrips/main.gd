@@ -12,7 +12,6 @@ var generadores: Dictionary = {
 }
 
 @onready var hud: VBoxContainer = $HUD_Superior
-@onready var btn_queso: TextureButton = $ZonaCentral/BotonQueso
 @onready var btn_clic: Button = $Tienda/BtnMejoraClic
 @onready var btn_rallador: Button = $Tienda/BtnRallador
 @onready var btn_raton: Button = $Tienda/BtnRaton
@@ -21,13 +20,8 @@ var generadores: Dictionary = {
 func _ready() -> void:
 	actualizar_ui()
 
-func _on_boton_queso_pressed() -> void:
+func _on_boton_queso_queso_clicado() -> void:
 	quesos += queso_por_clic
-	
-	var tween: Tween = create_tween()
-	tween.tween_property(btn_queso, "scale", Vector2(0.9, 0.9), 0.05)
-	tween.tween_property(btn_queso, "scale", Vector2.ONE, 0.1)
-	
 	actualizar_ui()
 
 func _on_btn_mejora_clic_pressed() -> void:
