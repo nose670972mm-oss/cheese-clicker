@@ -1,10 +1,15 @@
-# Cheese Clicker - Guía de Arte y Recursos (Para @aliemgamedev-dot)
+# Cheese Clicker - Guía de Arte y Audio (Para @aliemgamedev-dot)
 
-Este archivo indica qué texturas, sonidos y ajustes visuales necesitamos integrar en el proyecto.
+Este archivo indica qué texturas y efectos de sonido necesitamos integrar en el proyecto, y cómo nos dividimos el trabajo.
+
+## División de Audio y Arte
+* **Arte y Texturas (@aliemgamedev-dot):** Todos los sprites, fondos e iconos del juego.
+* **Efectos de sonido / SFX (@aliemgamedev-dot):** Buscar efectos cortos en **itch.io** (por ejemplo, paquetes gratuitos CC0 de clics, cortes o monedas).
+* **Música de fondo (@nose670972mm-oss):** Yo me encargo de componer y producir la música original en **LMMS**.
 
 ## Dónde subir tus archivos
 * Guarda todas las imágenes y sprites dentro de la carpeta **`texturas/`**.
-* (Opcional) Si haces sonidos o música, crea una carpeta **`sonidos/`** en la raíz y súbelos ahí.
+* Crea una carpeta llamada **`sonidos/`** en la raíz del proyecto y guarda ahí los SFX que descargues de itch.io.
 
 ## Lista de cosas por cambiar y añadir
 
@@ -18,18 +23,18 @@ Este archivo indica qué texturas, sonidos y ajustes visuales necesitamos integr
 * **Qué necesitamos:** Un fondo de mesa de madera, cocina o tabla de quesos (`1280x720` o `1920x1080`).
 * **Nombre sugerido:** `texturas/fondo_mesa.png`
 
-### 3. Iconos para la tienda (Opcional / Segunda fase)
+### 3. Efectos de sonido desde itch.io (SFX)
+* Un sonido corto y satisfactorio al hacer clic/cortar el queso (`sonidos/clic_queso.wav` o `.ogg`).
+* Un sonido de moneda o caja registradora al comprar en la tienda (`sonidos/compra.wav` o `.ogg`).
+
+### 4. Iconos para la tienda (Segunda fase)
 * Icono para **Cuchillo** (mejora de clic).
 * Icono para **Rallador manual** (Generador 1).
 * Icono para **Ratón becario** (Generador 2).
 * Icono para **Vaca feliz** (Generador 3).
 
-### 4. Efectos de sonido (Opcional)
-* Un sonido corto al hacer clic/cortar el queso (`clic_queso.wav` o `.ogg`).
-* Un sonido de caja registradora o moneda al comprar en la tienda (`compra.wav` o `.ogg`).
-
 ## Flujo de trabajo en Git
 1. Antes de empezar, ejecuta `git pull` para bajar los últimos cambios de código.
-2. Añade tus archivos en `texturas/`.
-3. Sube tus cambios con `git add .`, `git commit -m "Agregada textura de queso"` y `git push`.
-4. Avisa por Discord para conectarlo en las escenas de Godot.
+2. Añade tus archivos en `texturas/` o `sonidos/`.
+3. Sube tus cambios con `git add .`, `git commit -m "Agregados assets y sfx"` y `git push`.
+4. Avisa por Discord para conectarlos en las escenas de Godot.
