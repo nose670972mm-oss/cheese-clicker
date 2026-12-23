@@ -1,108 +1,79 @@
 shader_type canvas_item;
 
-uniform vec4 color_queso_brillante : source_color = vec4(1.0, 0.85, 0.25, 1.0);
-uniform vec4 color_queso_base : source_color = vec4(0.92, 0.67, 0.14, 1.0);
-uniform vec4 color_queso_profundo : source_color = vec4(0.74, 0.45, 0.06, 1.0);
-uniform vec4 color_brillo_humedo : source_color = vec4(1.0, 0.98, 0.85, 1.0);
-uniform vec4 color_agujero_oscuro : source_color = vec4(0.48, 0.26, 0.03, 1.0);
+uniform vec4 color_fondo_oscuro : source_color = vec4(0.18, 0.28, 0.45, 1.0);
+uniform vec4 color_fondo_claro : source_color = vec4(0.26, 0.42, 0.65, 1.0);
+uniform vec4 color_rayo : source_color = vec4(1.0, 0.92, 0.65, 0.14);
+uniform vec4 color_queso_flotante : source_color = vec4(0.98, 0.80, 0.22, 0.22);
 
-uniform float velocidad : hint_range(0.05, 1.0) = 0.22;
-uniform float escala_gotas : hint_range(2.0, 10.0) = 4.5;
-uniform float viscosidad : hint_range(0.2, 2.5) = 1.25;
-uniform float contraste_caricatura : hint_range(0.0, 1.0) = 0.45;
+uniform float cantidad_rayos : hint_range(6.0, 32.0) = 16.0;
+uniform float velocidad_giro : hint_range(-1.0, 1.0) = 0.12;
+uniform float velocidad_flotacion : hint_range(0.05, 1.0) = 0.25;
+uniform float densidad_quesos : hint_range(2.0, 10.0) = 4.5;
 
 vec2 hash2(vec2 p) {
 	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
 	return fract(sin(p) * 43758.5453);
 }
 
-float mapa_queso_derretido(vec2 uv, float t) {
-	float x1 = uv.x * escala_gotas;
-	float gota1 = sin(x1 + sin(x1 * 0.5 + t * 0.8) * 2.0) * 0.55;
-	float gota2 = sin(x1 * 2.3 - t * 0.6 + cos(uv.y * 3.0)) * 0.28;
-	float s_hilo = abs(sin(x1 * 1.5 + t * 0.3));
-	float hilo_fino = (s_hilo * s_hilo * s_hilo) * 0.35;
-	
-	float deformacion_y = (gota1 + gota2 + hilo_fino) * viscosidad;
-	float y_fluida = (uv.y - t * 1.3) * 3.2 + deformacion_y;
-	float cascada = sin(y_fluida + sin(x1 * 0.8 + y_fluida * 0.5) * 1.1);
-	
-	float y_fondo = (uv.y - t * 0.75) * 2.1 - deformacion_y * 0.5;
-	float capa_base = cos(y_fondo + cos(x1 * 1.2) * 0.9) * 0.45;
-	
-	return clamp((cascada * 0.5 + 0.5) * 0.72 + (capa_base * 0.5 + 0.5) * 0.28, 0.0, 1.0);
+mat2 rotar(float a) {
+	float c = cos(a);
+	float s = sin(a);
+	return mat2(vec2(c, -s), vec2(s, c));
+}
+
+// Distancia firmada (SDF) para dibujar un triángulo / cuña de queso
+float sd_triangulo_queso(vec2 p, float r) {
+	const float k = sqrt(3.0);
+	p.x = abs(p.x) - r;
+	p.y = p.y + r / k;
+	if (p.x + k * p.y > 0.0) {
+		p = vec2(p.x - k * p.y, -k * p.x - p.y) * 0.5;
+	}
+	p.x -= clamp(p.x, -2.0 * r, 0.0);
+	return -length(p) * sign(p.y);
 }
 
 void fragment() {
 	float aspecto = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
-	vec2 uv = vec2(UV.x * aspecto, UV.y);
-	float t = TIME * velocidad;
-
-	// 1. Relieve 3D optimizado
-	float eps = 0.004;
-	float h = mapa_queso_derretido(uv, t);
-	float hx = mapa_queso_derretido(uv + vec2(eps, 0.0), t);
-	float hy = mapa_queso_derretido(uv + vec2(0.0, eps), t);
-
-	vec3 normal = normalize(vec3((h - hx) * 16.0, (h - hy) * 16.0, 1.0));
-	const vec3 luz = normalize(vec3(-0.35, -0.75, 0.82));
-	const vec3 half_vec = normalize(vec3(-0.35, -0.75, 1.82));
-
-	float difusa = max(dot(normal, luz), 0.0);
-	float difusa_toon = mix(difusa, floor(difusa * 4.0) * 0.333333, contraste_caricatura * 0.5);
+	vec2 uv = UV;
 	
-	float ndh = max(dot(normal, half_vec), 0.0);
-	float ndh6 = ndh * ndh * ndh * ndh * ndh * ndh;
-	float brillo_principal = ndh6 * ndh6 * ndh6 * ndh6 * ndh6 * ndh6; // ndh^36 sin pow()
-	float brillo_borde = smoothstep(0.55, 0.75, brillo_principal);
-
-	vec4 col = mix(color_queso_profundo, color_queso_base, smoothstep(0.18, 0.62, h));
-	col = mix(col, color_queso_brillante, difusa_toon * 0.82);
-	col = mix(col, color_brillo_humedo, brillo_principal * 0.5 + brillo_borde * 0.45);
-
-	// 2. Arrastre y agujeros Voronoi
-	float arrastre_x = (h - 0.5) * 0.055;
-	float arrastre_y = sin(uv.x * escala_gotas + sin(uv.x * 2.0 + t) * 1.5) * 0.14 * viscosidad;
-	vec2 grid = vec2(uv.x + arrastre_x, uv.y - t * 0.85 + arrastre_y) * vec2(4.2, 3.1);
-	vec2 id = floor(grid);
-	vec2 f = fract(grid);
-
-	float min_dist = 8.0;
-	float radio_final = 0.2;
-	vec2 dir_centro = vec2(0.0);
-
-	for (int y = -1; y <= 1; y++) {
-		for (int x = -1; x <= 1; x++) {
-			vec2 vecino = vec2(float(x), float(y));
-			vec2 rnd = hash2(id + vecino);
-
-			if (rnd.y > 0.30) {
-				vec2 pos = 0.5 + 0.25 * vec2(sin(t * 1.4 + rnd.x * 6.2831), cos(t * 1.8 + rnd.y * 6.2831));
-				vec2 diff = vecino + pos - f;
-				diff.y *= mix(0.75, 0.92, clamp(diff.y + 0.5, 0.0, 1.0));
-				float d = dot(diff, diff); // Distancia al cuadrado para evitar sqrt en el bucle
-
-				if (d < min_dist) {
-					min_dist = d;
-					dir_centro = diff;
-					radio_final = mix(0.11, 0.27, rnd.x) + sin(t * 2.4 + rnd.y * 6.2831) * 0.02;
-				}
-			}
-		}
+	// 1. Degradado radial azul cobalto / cielo cálido (hace resaltar el queso amarillo al máximo)
+	vec2 centro = (uv - 0.5) * vec2(aspecto, 1.0);
+	float dist_centro = length(centro);
+	vec3 col = mix(color_fondo_claro.rgb, color_fondo_oscuro.rgb, smoothstep(0.0, 0.85, dist_centro));
+	
+	// 2. Rayos giratorios estilo Cookie Clicker emanando desde el centro
+	float angulo = atan(centro.y, centro.x) + TIME * velocidad_giro;
+	float rayos = sin(angulo * cantidad_rayos) * 0.5 + 0.5;
+	rayos = smoothstep(0.35, 0.65, rayos); // Suaviza los bordes de cada haz de luz
+	float desvanecer_rayos = 1.0 - smoothstep(0.1, 0.95, dist_centro);
+	col = mix(col, color_rayo.rgb, rayos * color_rayo.a * desvanecer_rayos);
+	
+	// 3. Cuñas de queso minimalistas flotando y girando suavemente hacia arriba
+	vec2 uv_grid = vec2(uv.x * aspecto, uv.y + TIME * velocidad_flotacion) * densidad_quesos;
+	vec2 id = floor(uv_grid);
+	vec2 f = fract(uv_grid) - 0.5;
+	
+	vec2 rnd = hash2(id);
+	if (rnd.x > 0.45) {
+		// Posición y rotación individual por celda
+		vec2 offset = (rnd - 0.5) * 0.45;
+		float giro_pieza = TIME * (rnd.y - 0.5) * 2.5 + rnd.x * 6.28;
+		vec2 p_pieza = rotar(giro_pieza) * (f - offset);
+		
+		float tam = mix(0.08, 0.16, rnd.y);
+		float d_queso = sd_triangulo_queso(p_pieza, tam);
+		
+		// Agujerito dentro de la cuña flotante
+		float d_agujero = length(p_pieza - vec2(tam * 0.25, -tam * 0.1)) - (tam * 0.28);
+		float mascara = (1.0 - smoothstep(-0.015, 0.0, d_queso)) * smoothstep(-0.01, 0.005, d_agujero);
+		
+		col = mix(col, color_queso_flotante.rgb, mascara * color_queso_flotante.a);
 	}
-
-	min_dist = sqrt(min_dist);
-	float dentro = 1.0 - smoothstep(radio_final - 0.03, radio_final, min_dist);
-	float profundidad_agujero = clamp(1.0 - (min_dist / max(radio_final, 0.001)), 0.0, 1.0);
-	float labio = smoothstep(radio_final - 0.025, radio_final + 0.005, min_dist) * (1.0 - smoothstep(radio_final + 0.005, radio_final + 0.045, min_dist));
-	float luz_labio = clamp(dot(normalize(vec3(dir_centro, 0.15)), luz), 0.0, 1.0);
-
-	vec4 interior_col = mix(color_queso_profundo, color_agujero_oscuro, smoothstep(0.0, 0.7, profundidad_agujero));
-	col = mix(col, mix(color_queso_profundo, color_brillo_humedo, luz_labio), labio * 0.85);
-	col = mix(col, interior_col, dentro * 0.92);
-
-	vec2 centro_pantalla = UV - 0.5;
-	col.rgb *= clamp(1.0 - dot(centro_pantalla, centro_pantalla) * 0.58, 0.62, 1.0);
-
-	COLOR = col;
+	
+	// 4. Viñeta suave en los bordes
+	float vineta = 1.0 - dist_centro * 0.42;
+	col *= clamp(vineta, 0.65, 1.0);
+	
+	COLOR = vec4(col, 1.0);
 }
