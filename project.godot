@@ -14,6 +14,10 @@ config/name="Cheese Clicker"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Configuracion="*uid://d3gslho3s8tfw"
+
 [display]
 
 window/stretch/mode="canvas_items"

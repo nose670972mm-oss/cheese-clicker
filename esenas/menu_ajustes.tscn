@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://b6xc1oodohfxt"]
+
+[ext_resource type="Script" uid="uid://daoy6c8tx7y1c" path="res://scrips/menu_ajustes.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.24, 0.14, 0.05, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.96, 0.78, 0.22, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 12
+
+[node name="MenuAjustes" type="Control" unique_id=1273274952]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="FondoOscuro" type="ColorRect" parent="." unique_id=146422117]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.05, 0.02, 0.75)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=829343440]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -180.0
+offset_right = 250.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margen" type="MarginContainer" parent="Panel" unique_id=1555564043]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="Lista" type="VBoxContainer" parent="Panel/Margen" unique_id=1563352798]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Panel/Margen/Lista" unique_id=917054867]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_font_sizes/font_size = 30
+text = "AJUSTES"
+horizontal_alignment = 1
+
+[node name="FilaGraficos" type="HBoxContainer" parent="Panel/Margen/Lista" unique_id=443077389]
+layout_mode = 2
+
+[node name="LblGraficos" type="Label" parent="Panel/Margen/Lista/FilaGraficos" unique_id=704779297]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Calidad Gráfica:"
+
+[node name="OpcionGraficos" type="OptionButton" parent="Panel/Margen/Lista/FilaGraficos" unique_id=826447369]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="FilaVolumen" type="HBoxContainer" parent="Panel/Margen/Lista" unique_id=2034687112]
+layout_mode = 2
+
+[node name="LblVolumen" type="Label" parent="Panel/Margen/Lista/FilaVolumen" unique_id=23397283]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volumen Audio:"
+
+[node name="SliderVolumen" type="HSlider" parent="Panel/Margen/Lista/FilaVolumen" unique_id=1240736259]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="CheckPantallaCompleta" type="CheckButton" parent="Panel/Margen/Lista" unique_id=1572752074]
+layout_mode = 2
+text = "Pantalla Completa"
+
+[node name="BtnCerrar" type="Button" parent="Panel/Margen/Lista" unique_id=1603966001]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CERRAR"
+
+[connection signal="item_selected" from="Panel/Margen/Lista/FilaGraficos/OpcionGraficos" to="." method="_on_opcion_graficos_item_selected"]
+[connection signal="value_changed" from="Panel/Margen/Lista/FilaVolumen/SliderVolumen" to="." method="_on_slider_volumen_value_changed"]
+[connection signal="toggled" from="Panel/Margen/Lista/CheckPantallaCompleta" to="." method="_on_check_pantalla_completa_toggled"]
+[connection signal="pressed" from="Panel/Margen/Lista/BtnCerrar" to="." method="_on_btn_cerrar_pressed"]
