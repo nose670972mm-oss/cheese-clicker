@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://b6xc1oodohfxt"]
 
 [ext_resource type="Script" uid="uid://daoy6c8tx7y1c" path="res://scrips/menu_ajustes.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://bi072ttxk3es0" path="res://shaders/ventana queso.gdshader" id="2_kn0t5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5kyk"]
+shader = ExtResource("2_kn0t5")
+shader_parameter/color_fondo = Color(0.24, 0.14, 0.05, 0.94)
+shader_parameter/color_onda_interna = Color(0.32, 0.2, 0.07, 0.96)
+shader_parameter/color_agujero_patron = Color(0.16, 0.09, 0.03, 1)
+shader_parameter/color_borde = Color(0.98, 0.8, 0.22, 1)
+shader_parameter/color_reflejo_borde = Color(1, 0.96, 0.75, 1)
+shader_parameter/grosor_borde = 0.014
+shader_parameter/radio_esquina = 0.045
+shader_parameter/velocidad_brillo = 0.6
+shader_parameter/opacidad_firma = 0.85
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.24, 0.14, 0.05, 0.96)
@@ -35,6 +48,7 @@ grow_vertical = 2
 color = Color(0.08, 0.05, 0.02, 0.75)
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=829343440]
+material = SubResource("ShaderMaterial_h5kyk")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

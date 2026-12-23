@@ -24,10 +24,10 @@ shader_parameter/contraste_caricatura = 0.45
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qcr2l"]
 shader = ExtResource("5_tp6va")
-shader_parameter/profundidad_agujeros = 4.5
-shader_parameter/curvatura_3d = 0.55
-shader_parameter/brillo_especular = 0.35
-shader_parameter/luz_ambiente = 0.78
+shader_parameter/profundidad_agujeros = 10.0
+shader_parameter/curvatura_3d = 1.5
+shader_parameter/brillo_especular = 0.8430000400425
+shader_parameter/luz_ambiente = 0.79600002477046
 shader_parameter/direccion_luz = Vector2(-0.5, -0.6)
 
 [node name="Main" type="Control" unique_id=2102154076]
@@ -96,10 +96,10 @@ grow_vertical = 2
 material = SubResource("ShaderMaterial_qcr2l")
 custom_minimum_size = Vector2(220, 220)
 layout_mode = 0
-offset_left = 15.0
-offset_top = 15.0
-offset_right = 235.0
-offset_bottom = 235.0
+offset_left = -109.0
+offset_top = 45.0
+offset_right = 111.0
+offset_bottom = 265.0
 pivot_offset = Vector2(110, 110)
 texture_normal = ExtResource("3_ic8op")
 ignore_texture_size = true
@@ -123,6 +123,7 @@ offset_bottom = 150.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 12
+alignment = 2
 script = ExtResource("6_e4e2n")
 
 [node name="TituloTienda" type="Label" parent="Tienda" unique_id=1831715388]

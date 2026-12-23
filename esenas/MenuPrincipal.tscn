@@ -5,6 +5,8 @@
 [ext_resource type="Shader" uid="uid://dow2q516wqn2r" path="res://shaders/normales de queso.gdshader" id="3_shader_queso"]
 [ext_resource type="Texture2D" uid="uid://dhp7wa7vnlcom" path="res://texturas/queso_principal.png" id="4_textura_queso"]
 [ext_resource type="PackedScene" uid="uid://b6xc1oodohfxt" path="res://esenas/menu_ajustes.tscn" id="5_ajustes"]
+[ext_resource type="FontFile" uid="uid://d5qtg3sohxf3" path="res://fonts/lilita-one.regular.ttf" id="6_8sm2s"]
+[ext_resource type="Shader" uid="uid://c2t2skl0hie6y" path="res://shaders/botones.gdshader" id="6_shader_boton"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fondo"]
 shader = ExtResource("2_shader_fondo")
@@ -25,6 +27,45 @@ shader_parameter/curvatura_3d = 0.45
 shader_parameter/brillo_especular = 0.12
 shader_parameter/luz_ambiente = 0.68
 shader_parameter/direccion_luz = Vector2(-0.5, -0.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btn_jugar"]
+shader = ExtResource("6_shader_boton")
+shader_parameter/color_queso_arriba = Color(0.99, 0.84, 0.25, 1)
+shader_parameter/color_queso_abajo = Color(0.88, 0.64, 0.12, 1)
+shader_parameter/color_agujero = Color(0.72, 0.46, 0.06, 1)
+shader_parameter/color_destello = Color(1, 0.98039216, 0.6784314, 0.54901963)
+shader_parameter/escala_agujeros = 3.2
+shader_parameter/tamano_agujeros = 0.26
+shader_parameter/profundidad_huecos = 1.6
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.6
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btn_ajustes"]
+shader = ExtResource("6_shader_boton")
+shader_parameter/color_queso_arriba = Color(0.44313726, 0.8392157, 1, 1)
+shader_parameter/color_queso_abajo = Color(0.039215688, 0.9098039, 1, 1)
+shader_parameter/color_agujero = Color(0.30980393, 0.60784316, 1, 1)
+shader_parameter/color_destello = Color(0.44680113, 0.86933964, 0.9999997, 0.54901963)
+shader_parameter/escala_agujeros = 3.2
+shader_parameter/tamano_agujeros = 0.26
+shader_parameter/profundidad_huecos = 1.6
+shader_parameter/semilla_queso = 42.0
+shader_parameter/velocidad_destello = 1.6
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btn_salir"]
+shader = ExtResource("6_shader_boton")
+shader_parameter/color_queso_arriba = Color(0.9882353, 0.29411766, 0.2509804, 1)
+shader_parameter/color_queso_abajo = Color(0.8784314, 0.023529412, 0.12156863, 1)
+shader_parameter/color_agujero = Color(0.72156864, 0, 0.05882353, 1)
+shader_parameter/color_destello = Color(1, 0.73418444, 0.6910362, 0.54901963)
+shader_parameter/escala_agujeros = 3.2
+shader_parameter/tamano_agujeros = 0.26
+shader_parameter/profundidad_huecos = 1.6
+shader_parameter/semilla_queso = 77.0
+shader_parameter/velocidad_destello = 1.6
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
 
 [node name="MenuPrincipal" type="Control" unique_id=794318898]
 layout_mode = 3
@@ -53,10 +94,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = -220.0
-offset_right = 220.0
-offset_bottom = 220.0
+offset_left = -505.0
+offset_top = -276.0
+offset_right = -348.0
+offset_bottom = -76.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(220, 220)
@@ -90,23 +131,41 @@ text = "CHEESE CLICKER"
 horizontal_alignment = 1
 
 [node name="BtnJugar" type="Button" parent="ContenedorMenu" unique_id=288996347]
+material = SubResource("ShaderMaterial_btn_jugar")
 custom_minimum_size = Vector2(240, 60)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.15, 0.07, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.35, 0.18, 0.03, 1)
+theme_override_fonts/font = ExtResource("6_8sm2s")
 theme_override_font_sizes/font_size = 28
 text = "JUGAR"
 
 [node name="BtnAjustes" type="Button" parent="ContenedorMenu" unique_id=1214407457]
+material = SubResource("ShaderMaterial_btn_ajustes")
 custom_minimum_size = Vector2(240, 52)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.15, 0.07, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.35, 0.18, 0.03, 1)
+theme_override_fonts/font = ExtResource("6_8sm2s")
 theme_override_font_sizes/font_size = 24
 text = "AJUSTES"
 
 [node name="BtnSalir" type="Button" parent="ContenedorMenu" unique_id=598645047]
+material = SubResource("ShaderMaterial_btn_salir")
 custom_minimum_size = Vector2(240, 50)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.15, 0.07, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.35, 0.18, 0.03, 1)
+theme_override_fonts/font = ExtResource("6_8sm2s")
 theme_override_font_sizes/font_size = 22
 text = "SALIR"
 

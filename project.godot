@@ -11,12 +11,14 @@ config_version=5
 [application]
 
 config/name="Cheese Clicker"
+run/main_scene="uid://dclbhoc0thdwp"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Configuracion="*uid://d3gslho3s8tfw"
+MauseEnsima="*uid://fswhvjqg8d1w"
 
 [display]
 
