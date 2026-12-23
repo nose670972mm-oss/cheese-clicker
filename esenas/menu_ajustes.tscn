@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://daoy6c8tx7y1c" path="res://scrips/menu_ajustes.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://bi072ttxk3es0" path="res://shaders/ventana queso.gdshader" id="2_kn0t5"]
+[ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="3_5u3jf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5kyk"]
 shader = ExtResource("2_kn0t5")
@@ -78,6 +79,7 @@ alignment = 1
 [node name="Titulo" type="Label" parent="Panel/Margen/Lista" unique_id=917054867]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_fonts/font = ExtResource("3_5u3jf")
 theme_override_font_sizes/font_size = 30
 text = "AJUSTES"
 horizontal_alignment = 1
@@ -118,6 +120,7 @@ text = "Pantalla Completa"
 custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_5u3jf")
 text = "CERRAR"
 
 [connection signal="item_selected" from="Panel/Margen/Lista/FilaGraficos/OpcionGraficos" to="." method="_on_opcion_graficos_item_selected"]

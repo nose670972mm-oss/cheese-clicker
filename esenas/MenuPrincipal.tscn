@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://dow2q516wqn2r" path="res://shaders/normales de queso.gdshader" id="3_shader_queso"]
 [ext_resource type="Texture2D" uid="uid://dhp7wa7vnlcom" path="res://texturas/queso_principal.png" id="4_textura_queso"]
 [ext_resource type="PackedScene" uid="uid://b6xc1oodohfxt" path="res://esenas/menu_ajustes.tscn" id="5_ajustes"]
+[ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="5_qwa4a"]
 [ext_resource type="FontFile" uid="uid://d5qtg3sohxf3" path="res://fonts/lilita-one.regular.ttf" id="6_8sm2s"]
 [ext_resource type="Shader" uid="uid://c2t2skl0hie6y" path="res://shaders/botones.gdshader" id="6_shader_boton"]
 
@@ -126,6 +127,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.92, 0.25, 1)
 theme_override_colors/font_outline_color = Color(0.25, 0.12, 0.02, 1)
 theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("5_qwa4a")
 theme_override_font_sizes/font_size = 64
 text = "CHEESE CLICKER"
 horizontal_alignment = 1

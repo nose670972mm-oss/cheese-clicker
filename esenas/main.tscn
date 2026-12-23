@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://cpb2hrnjwxsbm" path="res://sonidos/click queso.mp3" id="5_j3q7w"]
 [ext_resource type="Shader" uid="uid://dow2q516wqn2r" path="res://shaders/normales de queso.gdshader" id="5_tp6va"]
 [ext_resource type="Script" uid="uid://c8mtck467nit0" path="res://scrips/tienda.gd" id="6_e4e2n"]
+[ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="10_hkosw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j3q7w"]
 shader = ExtResource("2_e4e2n")
@@ -129,7 +130,7 @@ script = ExtResource("6_e4e2n")
 [node name="TituloTienda" type="Label" parent="Tienda" unique_id=1831715388]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.16, 0.05, 1)
-theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_fonts/font = ExtResource("10_hkosw")
 theme_override_font_sizes/font_size = 24
 text = "TIENDA QUESERA"
 horizontal_alignment = 1
