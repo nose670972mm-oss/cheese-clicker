@@ -2,23 +2,33 @@
 
 [ext_resource type="Script" uid="uid://tde1trsq4qki" path="res://scrips/main.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://du2xel42mhs4l" path="res://shaders/fondo.gdshader" id="2_e4e2n"]
+[ext_resource type="FontFile" uid="uid://d5qtg3sohxf3" path="res://fonts/lilita-one.regular.ttf" id="2_tp6va"]
 [ext_resource type="Script" uid="uid://wylqan81vbhu" path="res://scrips/hud.gd" id="3_hud"]
 [ext_resource type="Texture2D" uid="uid://dhp7wa7vnlcom" path="res://texturas/queso_principal.png" id="3_ic8op"]
 [ext_resource type="Script" uid="uid://bd5s0qj5qlisk" path="res://scrips/queso_central.gd" id="4_queso"]
 [ext_resource type="AudioStream" uid="uid://cpb2hrnjwxsbm" path="res://sonidos/click queso.mp3" id="5_j3q7w"]
+[ext_resource type="Shader" uid="uid://dow2q516wqn2r" path="res://shaders/normales de queso.gdshader" id="5_tp6va"]
 [ext_resource type="Script" uid="uid://c8mtck467nit0" path="res://scrips/tienda.gd" id="6_e4e2n"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j3q7w"]
 shader = ExtResource("2_e4e2n")
-shader_parameter/color_base = Color(0.95, 0.86, 0.58, 1)
-shader_parameter/color_sombra_derretida = Color(0.86, 0.68, 0.24, 1)
-shader_parameter/color_brillo_fundido = Color(1, 0.94, 0.72, 1)
-shader_parameter/color_agujero = Color(0.76, 0.56, 0.16, 1)
-shader_parameter/color_borde_agujero = Color(0.65, 0.45, 0.1, 1)
-shader_parameter/velocidad_caida = 0.18
-shader_parameter/cantidad_gotas = 6.5
+shader_parameter/color_queso_brillante = Color(1, 0.85, 0.25, 1)
+shader_parameter/color_queso_base = Color(0.92, 0.67, 0.14, 1)
+shader_parameter/color_queso_profundo = Color(0.74, 0.45, 0.06, 1)
+shader_parameter/color_brillo_humedo = Color(1, 0.98, 0.85, 1)
+shader_parameter/color_agujero_oscuro = Color(0.48, 0.26, 0.03, 1)
+shader_parameter/velocidad = 0.25
+shader_parameter/escala_gotas = 4.5
 shader_parameter/viscosidad = 0.65
-shader_parameter/escala_agujeros = 4.8
+shader_parameter/contraste_caricatura = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qcr2l"]
+shader = ExtResource("5_tp6va")
+shader_parameter/profundidad_agujeros = 4.5
+shader_parameter/curvatura_3d = 0.55
+shader_parameter/brillo_especular = 0.35
+shader_parameter/luz_ambiente = 0.78
+shader_parameter/direccion_luz = Vector2(-0.5, -0.6)
 
 [node name="Main" type="Control" unique_id=2102154076]
 layout_mode = 3
@@ -28,6 +38,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+fuente_numeros = ExtResource("2_tp6va")
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=404208603]
 material = SubResource("ShaderMaterial_j3q7w")
@@ -55,6 +66,7 @@ script = ExtResource("3_hud")
 [node name="ContadorQueso" type="Label" parent="HUD_Superior" unique_id=1991308425]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.16, 0.05, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
 theme_override_font_sizes/font_size = 36
 text = "0 Quesos"
 horizontal_alignment = 1
@@ -62,6 +74,7 @@ horizontal_alignment = 1
 [node name="QuesosPorSegundo" type="Label" parent="HUD_Superior" unique_id=1964801045]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.3, 0.1, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
 theme_override_font_sizes/font_size = 20
 text = "0.0 Q/s"
 horizontal_alignment = 1
@@ -80,6 +93,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="BotonQueso" type="TextureButton" parent="ZonaCentral" unique_id=995351578]
+material = SubResource("ShaderMaterial_qcr2l")
 custom_minimum_size = Vector2(220, 220)
 layout_mode = 0
 offset_left = 15.0
@@ -114,6 +128,7 @@ script = ExtResource("6_e4e2n")
 [node name="TituloTienda" type="Label" parent="Tienda" unique_id=1831715388]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.16, 0.05, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
 theme_override_font_sizes/font_size = 24
 text = "TIENDA QUESERA"
 horizontal_alignment = 1
@@ -121,19 +136,23 @@ horizontal_alignment = 1
 [node name="BtnMejoraClic" type="Button" parent="Tienda" unique_id=943695818]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_tp6va")
 text = "Cuchillo (+1/clic) - Coste: 15"
 
 [node name="BtnRallador" type="Button" parent="Tienda" unique_id=1209452467]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_tp6va")
 text = "Rallador (+1 Q/s) - Coste: 50"
 
 [node name="BtnRaton" type="Button" parent="Tienda" unique_id=1330527502]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_tp6va")
 text = "Raton"
 
 [node name="BtnVaca" type="Button" parent="Tienda" unique_id=1645961143]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_tp6va")
 text = "Vaca"
 
 [node name="TimerProduccion" type="Timer" parent="." unique_id=568075404]

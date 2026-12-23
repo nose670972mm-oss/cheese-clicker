@@ -2,6 +2,8 @@ extends Control
 
 const SCRIPT_FLOTANTE = preload("res://scrips/texto_flotante.gd")
 
+@export var fuente_numeros: Font
+
 var quesos: float = 0.0
 var queso_por_clic: float = 1.0
 var queso_por_segundo: float = 0.0
@@ -35,7 +37,7 @@ func mostrar_flotante(cantidad: float, posicion: Vector2, es_auto: bool) -> void
 	var etiqueta: Label = Label.new()
 	etiqueta.set_script(SCRIPT_FLOTANTE)
 	add_child(etiqueta)
-	etiqueta.iniciar(cantidad, posicion, es_auto)
+	etiqueta.iniciar(cantidad, posicion, es_auto, fuente_numeros)
 
 func actualizar_ui() -> void:
 	hud.actualizar(quesos, queso_por_segundo)

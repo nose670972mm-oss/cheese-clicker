@@ -5,34 +5,55 @@ signal queso_clicado
 @onready var sfx_clic: AudioStreamPlayer = $SfxClic
 
 var tween_activo: Tween
+var escala_objetivo: Vector2 = Vector2.ONE
+var velocidad_giro: float = 15.0 # Grados por segundo (estilo Cookie Clicker)
 
 func _ready() -> void:
 	pivot_offset = size / 2.0
+	# Detectar cuando el cursor entra o sale del queso para agrandarlo suavemente
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
 
-func _on_pressed() -> void:
-	# 1. Reiniciar animación si haces clics muy rápido
+func _process(delta: float) -> void:
+	# Rotación continua constante
+	rotation_degrees += velocidad_giro * delta
+	if rotation_degrees >= 360.0:
+		rotation_degrees -= 360.0
+
+func _on_mouse_entered() -> void:
+	escala_objetivo = Vector2(1.07, 1.07)
+	animar_escala(escala_objetivo, 0.15)
+
+func _on_mouse_exited() -> void:
+	escala_objetivo = Vector2.ONE
+	animar_escala(escala_objetivo, 0.15)
+
+func animar_escala(destino: Vector2, duracion: float) -> void:
 	if tween_activo != null and tween_activo.is_running():
 		tween_activo.kill()
+	tween_activo = create_tween()
+	tween_activo.tween_property(self, "scale", destino, duracion).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _on_pressed() -> void:
+	if tween_activo != null and tween_activo.is_running():
+		tween_activo.kill()
+	
+	# Impulso extra rápido al giro cuando haces clic
+	rotation_degrees += 6.0
 	
 	tween_activo = create_tween()
 	tween_activo.set_parallel(true)
 	
-	# Efecto Squash & Stretch + rotación aleatoria + destello
-	var angulo_aleatorio: float = randf_range(-10.0, 10.0)
-	tween_activo.tween_property(self, "scale", Vector2(1.15, 0.85), 0.05).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween_activo.tween_property(self, "rotation_degrees", angulo_aleatorio, 0.05)
-	tween_activo.tween_property(self, "modulate", Color(1.2, 1.15, 0.85, 1.0), 0.05)
+	# 1. Efecto "Squash" potente + destello cálido
+	tween_activo.tween_property(self, "scale", Vector2(1.22, 0.80), 0.05).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween_activo.tween_property(self, "modulate", Color(1.25, 1.18, 0.85, 1.0), 0.05)
 	
-	# Rebote elástico de vuelta
+	# 2. Rebote elástico de vuelta hacia escala_objetivo (1.07 si el ratón sigue encima, 1.0 si salió)
 	tween_activo.chain().set_parallel(true)
-	tween_activo.tween_property(self, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	tween_activo.tween_property(self, "rotation_degrees", 0.0, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween_activo.tween_property(self, "modulate", Color.WHITE, 0.12)
+	tween_activo.tween_property(self, "scale", escala_objetivo, 0.28).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	tween_activo.tween_property(self, "modulate", Color.WHITE, 0.14)
 	
-	# 2. Generar explosión de migas de queso
 	soltar_migas()
-	
-	# 3. Reproducir sonido superpuesto sin cortar los anteriores
 	reproducir_sonido_superpuesto()
 	
 	queso_clicado.emit()
