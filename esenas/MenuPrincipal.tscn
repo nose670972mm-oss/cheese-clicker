@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dclbhoc0thdwp"]
 
 [ext_resource type="Script" uid="uid://cfomeoi88ussr" path="res://scrips/menu_principal.gd" id="1_script"]
-[ext_resource type="Shader" uid="uid://du2xel42mhs4l" path="res://shaders/fondo.gdshader" id="2_shader_fondo"]
+[ext_resource type="Shader" uid="uid://baj33fa7wru71" path="res://shaders/fondo menu.gdshader" id="2_qwa4a"]
 [ext_resource type="Shader" uid="uid://dow2q516wqn2r" path="res://shaders/normales de queso.gdshader" id="3_shader_queso"]
 [ext_resource type="Texture2D" uid="uid://dhp7wa7vnlcom" path="res://texturas/queso_principal.png" id="4_textura_queso"]
 [ext_resource type="PackedScene" uid="uid://b6xc1oodohfxt" path="res://esenas/menu_ajustes.tscn" id="5_ajustes"]
@@ -10,15 +10,17 @@
 [ext_resource type="Shader" uid="uid://c2t2skl0hie6y" path="res://shaders/botones.gdshader" id="6_shader_boton"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fondo"]
-shader = ExtResource("2_shader_fondo")
-shader_parameter/color_fondo_oscuro = Color(0.18, 0.28, 0.45, 1)
-shader_parameter/color_fondo_claro = Color(0.26, 0.42, 0.65, 1)
-shader_parameter/color_rayo = Color(1, 0.92, 0.65, 0.14)
-shader_parameter/color_queso_flotante = Color(0.98, 0.8, 0.22, 0.22)
+shader = ExtResource("2_qwa4a")
+shader_parameter/color_queso_centro = Color(0.99, 0.85, 0.3, 1)
+shader_parameter/color_queso_borde = Color(0.91, 0.68, 0.14, 1)
+shader_parameter/color_agujero_pared = Color(0.76, 0.51, 0.08, 1)
+shader_parameter/color_agujero_fondo = Color(0.65, 0.43, 0.07, 1)
+shader_parameter/color_filo_luz = Color(1, 0.96, 0.72, 1)
+shader_parameter/color_rayos = Color(1, 0.97, 0.8, 0.18)
+shader_parameter/escala_agujeros = 3.8
+shader_parameter/velocidad_movimiento = 0.07
+shader_parameter/velocidad_rayos = 0.06
 shader_parameter/cantidad_rayos = 16.0
-shader_parameter/velocidad_giro = 0.12
-shader_parameter/velocidad_flotacion = 0.25
-shader_parameter/densidad_quesos = 4.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_queso"]
 shader = ExtResource("3_shader_queso")
