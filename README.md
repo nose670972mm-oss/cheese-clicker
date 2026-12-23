@@ -1,26 +1,35 @@
-# Cheese Clicker
+# Cheese Clicker - Guía de Arte y Recursos (Para @aliemgamedev-dot)
 
-Un juego incremental (*clicker*) desarrollado en **Godot 4**, donde empiezas cortando queso artesanal a mano y construyes un imperio lácteo automatizado.
+Este archivo indica qué texturas, sonidos y ajustes visuales necesitamos integrar en el proyecto.
 
-## Características actuales (Prototipo)
-* **Clic interactivo:** Rueda de queso central con animación de rebote (`Tween`).
-* **Tienda escalable:** Sistema basado en diccionarios con costes dinámicos (`x1.15`).
-* **Generadores automáticos:** Rallador manual, Ratón becario y Vaca feliz (`Q/s`).
-* **Arquitectura modular:** Scripts separados para lógica principal (`main.gd`) e interfaz (`hud.gd`).
+## Dónde subir tus archivos
+* Guarda todas las imágenes y sprites dentro de la carpeta **`texturas/`**.
+* (Opcional) Si haces sonidos o música, crea una carpeta **`sonidos/`** en la raíz y súbelos ahí.
 
-## Estructura del proyecto
-* `esenas/` — Escenas principales de Godot (`.tscn`).
-* `scrips/` — Lógica del juego en GDScript (`.gd`).
-* `texturas/` — Sprites, fondos e iconos del juego.
+## Lista de cosas por cambiar y añadir
 
-## Equipo
-* **Programación y arquitectura:** [@nose670972mm-oss](https://github.com)
-* **Arte y recursos visuales:** [@aliemgamedev-dot](https://github.com)
+### 1. Rueda de queso principal (Prioridad alta)
+* **Qué reemplazar:** Actualmente estamos usando `icon.svg` como marcador temporal.
+* **Qué necesitamos:** Un PNG cuadrado (ideal `256x256` o `512x512` con fondo transparente) de una rueda de queso.
+* **Nombre sugerido:** `texturas/queso_principal.png`
 
-## Cómo probarlo
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com
-   ```
-2. Abre `project.godot` con **Godot Engine 4**.
-3. Pulsa **F5** para ejecutar.
+### 2. Fondo del juego
+* **Qué reemplazar:** Ahora mismo es un color crema sólido (`ColorRect`).
+* **Qué necesitamos:** Un fondo de mesa de madera, cocina o tabla de quesos (`1280x720` o `1920x1080`).
+* **Nombre sugerido:** `texturas/fondo_mesa.png`
+
+### 3. Iconos para la tienda (Opcional / Segunda fase)
+* Icono para **Cuchillo** (mejora de clic).
+* Icono para **Rallador manual** (Generador 1).
+* Icono para **Ratón becario** (Generador 2).
+* Icono para **Vaca feliz** (Generador 3).
+
+### 4. Efectos de sonido (Opcional)
+* Un sonido corto al hacer clic/cortar el queso (`clic_queso.wav` o `.ogg`).
+* Un sonido de caja registradora o moneda al comprar en la tienda (`compra.wav` o `.ogg`).
+
+## Flujo de trabajo en Git
+1. Antes de empezar, ejecuta `git pull` para bajar los últimos cambios de código.
+2. Añade tus archivos en `texturas/`.
+3. Sube tus cambios con `git add .`, `git commit -m "Agregada textura de queso"` y `git push`.
+4. Avisa por Discord para conectarlo en las escenas de Godot.
