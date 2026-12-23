@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://soyc7manryem"]
 
 [ext_resource type="Script" uid="uid://tde1trsq4qki" path="res://scrips/main.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://bcduml4kiqiba" path="res://icon.svg" id="2_queso"]
-[ext_resource type="Script" path="res://scrips/hud.gd" id="3_hud"]
-[ext_resource type="Script" path="res://scrips/queso_central.gd" id="4_queso"]
+[ext_resource type="Script" uid="uid://wylqan81vbhu" path="res://scrips/hud.gd" id="3_hud"]
+[ext_resource type="Texture2D" uid="uid://dhp7wa7vnlcom" path="res://texturas/queso_principal.png" id="3_ic8op"]
+[ext_resource type="Script" uid="uid://bd5s0qj5qlisk" path="res://scrips/queso_central.gd" id="4_queso"]
+[ext_resource type="Script" uid="uid://c8mtck467nit0" path="res://tienda.gd" id="5_qiw5h"]
 
 [node name="Main" type="Control" unique_id=2102154076]
 layout_mode = 3
@@ -66,8 +67,7 @@ grow_vertical = 2
 [node name="BotonQueso" type="TextureButton" parent="ZonaCentral" unique_id=995351578]
 custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
-pivot_offset = Vector2(110, 110)
-texture_normal = ExtResource("2_queso")
+texture_normal = ExtResource("3_ic8op")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("4_queso")
@@ -86,6 +86,7 @@ offset_bottom = 150.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 12
+script = ExtResource("5_qiw5h")
 
 [node name="TituloTienda" type="Label" parent="Tienda" unique_id=1831715388]
 layout_mode = 2
@@ -117,9 +118,9 @@ autostart = true
 
 [connection signal="pressed" from="ZonaCentral/BotonQueso" to="ZonaCentral/BotonQueso" method="_on_pressed"]
 [connection signal="queso_clicado" from="ZonaCentral/BotonQueso" to="." method="_on_boton_queso_queso_clicado"]
+[connection signal="compra_realizada" from="Tienda" to="." method="_on_tienda_compra_realizada"]
 [connection signal="pressed" from="Tienda/BtnMejoraClic" to="." method="_on_btn_mejora_clic_pressed"]
 [connection signal="pressed" from="Tienda/BtnRallador" to="." method="_on_btn_rallador_pressed"]
 [connection signal="pressed" from="Tienda/BtnRaton" to="." method="_on_btn_raton_pressed"]
 [connection signal="pressed" from="Tienda/BtnVaca" to="." method="_on_btn_vaca_pressed"]
 [connection signal="timeout" from="TimerProduccion" to="." method="_on_timer_produccion_timeout"]
-
