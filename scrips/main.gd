@@ -51,6 +51,9 @@ func _ready() -> void:
 	
 	_animar_todos_los_botones(self)
 	actualizar_ui()
+	var hud_div: Node = get_node_or_null("/root/HUDDivisas")
+	if hud_div != null and hud_div.has_method("aplicar_skin_a_material") and btn_queso != null and btn_queso.material is ShaderMaterial:
+		hud_div.call("aplicar_skin_a_material", btn_queso.material as ShaderMaterial)
 
 func _animar_todos_los_botones(nodo: Node) -> void:
 	if nodo is Button:

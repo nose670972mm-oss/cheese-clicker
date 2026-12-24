@@ -13,9 +13,15 @@ var indice_actual: int = 0
 
 func _ready() -> void:
 	cargar_traducciones_csv()
-	aplicar_idioma(0)
+	_cargar_idioma_guardado()
 	get_tree().node_added.connect(_al_anadir_nodo)
-	_crear_boton_flotante_idioma()
+
+func _cargar_idioma_guardado() -> void:
+	var cfg := ConfigFile.new()
+	var idx: int = 0
+	if FileAccess.file_exists("user://partida.cfg") and cfg.load("user://partida.cfg") == OK:
+		idx = int(cfg.get_value("ajustes", "indice_idioma", 0))
+	aplicar_idioma(idx)
 
 func cargar_traducciones_csv() -> void:
 	var archivo := FileAccess.open(RUTA_CSV, FileAccess.READ)
@@ -43,13 +49,31 @@ func cargar_traducciones_csv() -> void:
 		TranslationServer.add_translation(objetos_traduccion[i])
 
 func aplicar_idioma(idx: int) -> void:
-	indice_actual = idx % IDIOMAS.size()
+	indice_actual = clampi(idx, 0, IDIOMAS.size() - 1)
 	var codigo: String = IDIOMAS[indice_actual]["codigo"]
 	TranslationServer.set_locale(codigo)
+	
+	var cfg := ConfigFile.new()
+	if FileAccess.file_exists("user://partida.cfg"):
+		cfg.load("user://partida.cfg")
+	cfg.set_value("ajustes", "indice_idioma", indice_actual)
+	cfg.save("user://partida.cfg")
+	
 	_traducir_arbol(get_tree().root)
 
 func _al_anadir_nodo(nodo: Node) -> void:
-	# Ignorar el título del juego, los contadores dinámicos y las opciones del propio selector de idiomas
+	# Si aparece el selector de idioma dentro de Ajustes, lo rellenamos y conectamos
+	if nodo is OptionButton and nodo.name == "OpcionIdioma":
+		var opt := nodo as OptionButton
+		opt.clear()
+		for item in IDIOMAS:
+			opt.add_item(item["nombre"])
+		opt.selected = indice_actual
+		if not opt.item_selected.is_connected(aplicar_idioma):
+			opt.item_selected.connect(aplicar_idioma)
+		return
+
+	# Ignorar el título del juego, los contadores dinámicos y los OptionButton
 	if nodo.name in ["Titulo", "ContadorQueso", "QuesosPorSegundo", "BtnLogros", "BtnPrestigio", "BtnCorteSismico", "BtnTurboLacteo", "LblObjetivo", "ProgresoLogros"] or nodo is OptionButton:
 		return
 	
@@ -73,19 +97,3 @@ func _traducir_arbol(nodo: Node) -> void:
 	_al_anadir_nodo(nodo)
 	for hijo in nodo.get_children():
 		_traducir_arbol(hijo)
-
-func _crear_boton_flotante_idioma() -> void:
-	var capa := CanvasLayer.new()
-	capa.layer = 100
-	add_child(capa)
-	
-	var selector := OptionButton.new()
-	selector.position = Vector2(18, 18)
-	selector.custom_minimum_size = Vector2(145, 38)
-	for item in IDIOMAS:
-		selector.add_item(item["nombre"])
-	
-	selector.item_selected.connect(func(index: int) -> void:
-		aplicar_idioma(index)
-	)
-	capa.add_child(selector)

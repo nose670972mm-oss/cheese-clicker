@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scrips/tienda_skins.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/fondo_logros.gdshader" id="2_fondo"]
+[ext_resource type="Shader" path="res://shaders/normales de queso.gdshader" id="3_queso_shader"]
+[ext_resource type="Texture2D" path="res://texturas/queso_principal.png" id="4_tex_queso"]
+[ext_resource type="Shader" path="res://shaders/botones.gdshader" id="5_btn"]
+[ext_resource type="FontFile" path="res://fonts/cheese/Cheese-Regular.otf" id="6_cheese"]
+[ext_resource type="FontFile" path="res://fonts/lilita-one.regular.ttf" id="7_lilita"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Fondo"]
+shader = ExtResource("2_fondo")
+shader_parameter/calidad = 2
+
+[sub_resource type="ShaderMaterial" id="Mat_PreviewQueso"]
+shader = ExtResource("3_queso_shader")
+shader_parameter/calidad = 2
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnVolver"]
+shader = ExtResource("5_btn")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.99, 0.28, 0.25, 1)
+shader_parameter/color_queso_abajo = Color(0.85, 0.05, 0.12, 1)
+shader_parameter/color_agujero = Color(0.65, 0.0, 0.05, 1)
+
+[node name="TiendaSkins" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fondo" type="ColorRect" parent="."]
+material = SubResource("Mat_Fondo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenedor" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 60.0
+offset_right = -40.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="Contenedor"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.1, 0.01, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("6_cheese")
+theme_override_font_sizes/font_size = 44
+text = "TIENDA DE SKINS Y COLORES"
+horizontal_alignment = 1
+
+[node name="Cuerpo" type="HBoxContainer" parent="Contenedor"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="PanelPreview" type="VBoxContainer" parent="Contenedor/Cuerpo"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="LblVista" type="Label" parent="Contenedor/Cuerpo/PanelPreview"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_lilita")
+theme_override_font_sizes/font_size = 20
+text = "VISTA PREVIA"
+horizontal_alignment = 1
+
+[node name="PreviewQueso" type="TextureRect" parent="Contenedor/Cuerpo/PanelPreview"]
+material = SubResource("Mat_PreviewQueso")
+custom_minimum_size = Vector2(230, 230)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("4_tex_queso")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScrollItems" type="ScrollContainer" parent="Contenedor/Cuerpo"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxItems" type="VBoxContainer" parent="Contenedor/Cuerpo/ScrollItems"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="LblColores" type="Label" parent="Contenedor/Cuerpo/ScrollItems/VBoxItems"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_lilita")
+theme_override_font_sizes/font_size = 22
+text = "COLORES DE QUESO (MONEDAS)"
+
+[node name="GridColores" type="GridContainer" parent="Contenedor/Cuerpo/ScrollItems/VBoxItems"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="LblSkins" type="Label" parent="Contenedor/Cuerpo/ScrollItems/VBoxItems"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_lilita")
+theme_override_font_sizes/font_size = 22
+text = "SKINS ESPECIALES SHADER (GEMAS)"
+
+[node name="GridSkins" type="GridContainer" parent="Contenedor/Cuerpo/ScrollItems/VBoxItems"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="BtnVolver" type="Button" parent="Contenedor"]
+material = SubResource("Mat_BtnVolver")
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("7_lilita")
+theme_override_font_sizes/font_size = 22
+text = "MENÚ"

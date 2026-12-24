@@ -6,12 +6,16 @@ const SCRIPT_EXTRAS_MENU: GDScript = preload("res://scrips/sistemas_extra.gd")
 @onready var menu_ajustes: Control = $MenuAjustes
 @onready var btn_logros_menu: Button = get_node_or_null("PanelProgreso/BtnLogros") as Button
 @onready var btn_stats_menu: Button = get_node_or_null("PanelProgreso/BtnEstadisticas") as Button
+@onready var btn_minijuegos: Button = get_node_or_null("VBoxContainer/BtnMinijuegos") as Button
 
 func _ready() -> void:
 	titulo.pivot_offset = titulo.size / 2.0
 	var tween_titulo: Tween = create_tween().set_loops()
 	tween_titulo.tween_property(titulo, "scale", Vector2(1.06, 1.06), 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween_titulo.tween_property(titulo, "scale", Vector2.ONE, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	
+	if btn_minijuegos != null and not btn_minijuegos.pressed.is_connected(_on_btn_minijuegos_pressed):
+		btn_minijuegos.pressed.connect(_on_btn_minijuegos_pressed)
 	
 	_actualizar_contador_logros()
 	_configurar_animaciones_botones()
@@ -67,6 +71,9 @@ func _actualizar_contador_logros() -> void:
 	if btn_stats_menu != null:
 		btn_stats_menu.text = tr("ESTADÍSTICAS")
 
+func _on_btn_minijuegos_pressed() -> void:
+	get_tree().change_scene_to_file("res://minijuegos/esenas/minijuegos.tscn")
+
 func _on_btn_logros_pressed() -> void:
 	get_tree().change_scene_to_file("res://esenas/logros.tscn")
 
@@ -81,3 +88,6 @@ func _on_btn_ajustes_pressed() -> void:
 
 func _on_btn_salir_pressed() -> void:
 	get_tree().quit()
+
+func _on_btn_skins_pressed() -> void:
+	get_tree().change_scene_to_file("res://esenas/tienda_skins.tscn")

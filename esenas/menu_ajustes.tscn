@@ -70,9 +70,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -250.0
-offset_top = -180.0
+offset_top = -205.0
 offset_right = 250.0
-offset_bottom = 180.0
+offset_bottom = 205.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
@@ -124,6 +124,18 @@ size_flags_vertical = 4
 max_value = 1.0
 step = 0.05
 value = 1.0
+
+[node name="FilaIdioma" type="HBoxContainer" parent="Panel/Margen/Lista" unique_id=1784592011]
+layout_mode = 2
+
+[node name="LblIdioma" type="Label" parent="Panel/Margen/Lista/FilaIdioma" unique_id=1784592012]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Idioma:"
+
+[node name="OpcionIdioma" type="OptionButton" parent="Panel/Margen/Lista/FilaIdioma" unique_id=1784592013]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
 
 [node name="CheckPantallaCompleta" type="CheckButton" parent="Panel/Margen/Lista" unique_id=1572752074]
 layout_mode = 2
