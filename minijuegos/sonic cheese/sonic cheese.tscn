@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://di07k5cw0vqcr"]
+
+[ext_resource type="Script" uid="uid://dx7x00ggxag4e" path="res://minijuegos/sonic cheese/sonic_runner.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://b1scbvapyycb6" path="res://shaders/fondo_sonic.gdshader" id="2_cfu86"]
+[ext_resource type="PackedScene" uid="uid://g88u1yb54a7k" path="res://minijuegos/sonic cheese/player.tscn" id="2_player"]
+[ext_resource type="Shader" uid="uid://ddwlvbl8grtgh" path="res://minijuegos/shaders/suelo_queso_pixel.gdshader" id="3_cfu86"]
+[ext_resource type="Shader" uid="uid://c2t2skl0hie6y" path="res://shaders/botones.gdshader" id="5_btn"]
+[ext_resource type="FontFile" uid="uid://d5qtg3sohxf3" path="res://fonts/lilita-one.regular.ttf" id="6_lilita"]
+[ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="7_cheese"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Cielo"]
+shader = ExtResource("2_cfu86")
+shader_parameter/calidad = 2
+shader_parameter/modo_pixel = true
+shader_parameter/tamano_pixel = 6.9450002823875
+shader_parameter/hora_dia = 0.0
+shader_parameter/altura_horizonte = 0.720000022325
+shader_parameter/velocidad_nubes = 1.5500000736250001
+shader_parameter/mostrar_sol = true
+shader_parameter/pos_sol = Vector2(0.76, 0.24)
+shader_parameter/mostrar_nubes_horizonte = true
+shader_parameter/niveles_dither = 14.0
+shader_parameter/tamano_nodo = Vector2(1024, 768)
+
+[sub_resource type="RectangleShape2D" id="Shape_Suelo"]
+size = Vector2(2400, 260)
+
+[sub_resource type="ShaderMaterial" id="Mat_SueloQueso"]
+shader = ExtResource("3_cfu86")
+shader_parameter/calidad = 2
+shader_parameter/tamano_pixel = 4.0
+shader_parameter/escala_por_altura = false
+shader_parameter/tamano_referencia = 260.0
+shader_parameter/mostrar_borde_superior = true
+shader_parameter/color_cheddar_claro = Color(0.96, 0.72, 0.14, 1)
+shader_parameter/color_cheddar_base = Color(0.91, 0.64, 0.1, 1)
+shader_parameter/color_sombra_hueco = Color(0.76, 0.45, 0.04, 1)
+shader_parameter/color_fondo_hueco = Color(0.84, 0.54, 0.07, 1)
+shader_parameter/escala_patron = 4.4
+shader_parameter/velocidad_movimiento = 1.3830000656925
+shader_parameter/direccion_sombra = Vector2(0.045, 0.055)
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnVerde"]
+shader = ExtResource("5_btn")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.42, 0.92, 0.52, 1)
+shader_parameter/color_queso_abajo = Color(0.18, 0.72, 0.3, 1)
+shader_parameter/color_agujero = Color(0.1, 0.5, 0.18, 1)
+shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnRojo"]
+shader = ExtResource("5_btn")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.99, 0.28, 0.25, 1)
+shader_parameter/color_queso_abajo = Color(0.85, 0.05, 0.12, 1)
+shader_parameter/color_agujero = Color(0.65, 0, 0.05, 1)
+shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[node name="SonicCheeseRunner" type="Node2D" unique_id=2012222983]
+script = ExtResource("1_script")
+
+[node name="CapaFondo" type="CanvasLayer" parent="." unique_id=1015626610]
+layer = -1
+
+[node name="Cielo" type="ColorRect" parent="CapaFondo" unique_id=1660050541]
+material = SubResource("Mat_Cielo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -21.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SueloQueso" type="StaticBody2D" parent="." unique_id=152606833]
+position = Vector2(600, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SueloQueso" unique_id=636692505]
+shape = SubResource("Shape_Suelo")
+
+[node name="VisualQueso" type="ColorRect" parent="SueloQueso" unique_id=359030880]
+material = SubResource("Mat_SueloQueso")
+offset_left = -1200.0
+offset_top = -130.0
+offset_right = 1200.0
+offset_bottom = 256.0
+
+[node name="Obstaculos" type="Node2D" parent="." unique_id=1178699791]
+
+[node name="player" parent="." unique_id=1802915851 instance=ExtResource("2_player")]
+position = Vector2(177, 414)
+
+[node name="CapaUI" type="CanvasLayer" parent="." unique_id=1276802721]
+
+[node name="HUD" type="VBoxContainer" parent="CapaUI" unique_id=1690143948]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 620.0
+offset_bottom = 120.0
+
+[node name="LblPuntos" type="Label" parent="CapaUI/HUD" unique_id=1836017910]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_lilita")
+theme_override_font_sizes/font_size = 26
+text = "PUNTOS: 0   |   MINI-QUESOS: 0"
+
+[node name="LblRecord" type="Label" parent="CapaUI/HUD" unique_id=1640249795]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_fonts/font = ExtResource("6_lilita")
+theme_override_font_sizes/font_size = 18
+text = "RÉCORD: 0"
+
+[node name="LblEstado" type="Label" parent="CapaUI/HUD" unique_id=330441435]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_lilita")
+theme_override_font_sizes/font_size = 15
+text = "ESPACIO / ARRIBA: Saltar   |   ABAJO / S: Rodar Spin"
+
+[node name="PanelGameOver" type="PanelContainer" parent="CapaUI" unique_id=1962831198]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -155.0
+offset_right = 250.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margen" type="MarginContainer" parent="CapaUI/PanelGameOver" unique_id=680110605]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="CapaUI/PanelGameOver/Margen" unique_id=252558811]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TituloGO" type="Label" parent="CapaUI/PanelGameOver/Margen/VBox" unique_id=937125503]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_fonts/font = ExtResource("7_cheese")
+theme_override_font_sizes/font_size = 38
+text = "¡FIN DE LA CARRERA!"
+horizontal_alignment = 1
+
+[node name="LblResumen" type="Label" parent="CapaUI/PanelGameOver/Margen/VBox" unique_id=705129073]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_lilita")
+theme_override_font_sizes/font_size = 20
+text = "PUNTUACIÓN: 0"
+horizontal_alignment = 1
+
+[node name="Botones" type="HBoxContainer" parent="CapaUI/PanelGameOver/Margen/VBox" unique_id=1698200752]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnReintentar" type="Button" parent="CapaUI/PanelGameOver/Margen/VBox/Botones" unique_id=1358374123]
+material = SubResource("Mat_BtnVerde")
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.1, 0.01, 1)
+theme_override_fonts/font = ExtResource("6_lilita")
+theme_override_font_sizes/font_size = 18
+text = "REINTENTAR"
+
+[node name="BtnSalir" type="Button" parent="CapaUI/PanelGameOver/Margen/VBox/Botones" unique_id=10034543]
+material = SubResource("Mat_BtnRojo")
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.1, 0.01, 1)
+theme_override_fonts/font = ExtResource("6_lilita")
+theme_override_font_sizes/font_size = 18
+text = "MINIJUEGOS"
