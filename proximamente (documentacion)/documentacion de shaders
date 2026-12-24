@@ -1,0 +1,44 @@
+
+Documentacion de Shaders - Cheese Clicker
+
+En este proyecto casi todo lo visual (fondos, botones, el queso gigante, las rocas y los items de los minijuegos) lo asemos con shaders procedurales (.gdshader) en lugar de usar imagenes pesadas. Esto ase que el juego pese poquisimo y corra fluido incluso en pc antiguas como una OptiPlex con graficas integradas.
+
+1. Como estructuramos cada shader
+
+Todos nuestros shaders siguen las mismas reglas para que no den lag ni errores al compilar en OpenGL / GL Compatibility:
+• Niveles de calidad (uniform int calidad): Casi todos tienen un parametro de 0 a 2 (Bajo, Medio, Alto). En calidad baja quitamos las capas extra de agujeros, los reflejos especulares y las particulas de fondo para que no se trabe la pc.
+• Calculos pesados en vertex(): Todo lo que no cambia por pixel (como la rotacion de la luz, los colores segun la hora del dia o el tamano de la pantalla) lo calculamos en el vertex() usando variables varying flat. Asi se calcula solo 4 veces por cuadro en vez de millones de veces.
+• Sin funciones pesadas por pixel: Evitamos usar sqrt(), pow() o sin() dentro de bucles largos en el fragment(). Para distancias usamos distancia al cuadrado (dot(p, p)).
+• Tamanos reales en pantalla: Usamos MODEL_MATRIX para que los agujeros del queso o los pixeles mantengan su tamano real sin importar si el nodo esta escalado o estirado.
+
+2. Lista de shaders del proyecto
+
+
+Interfaz y juego principal (shaders/)
+
+• normales de queso.gdshader: Es el del queso principal que clicamos. Simula volumen 3D tipo galleta con un borde negro nitido, saca relieve de los agujeros leyendo la luz del png y tiene un selector tipo_skin para cambiar entre colores tintados, queso cosmico, magma, arcoiris y holograma.
+• fondo.gdshader y fondo menu.gdshader: Hacen el fondo amarillo con agujeros de queso que se mueven en diagonal. Tienen tres capas de profundidad y una vineta suave en las esquinas.
+• botones.gdshader: Le da textura de queso con agujeros y un destello diagonal animado a todos los botones del menu, ajustes y tienda.
+• ventana queso.gdshader: Es el marco de las ventanas emergentes (como ajustes o prestigio), dibuja el borde redondeado con brillo y patron oscuro adentro.
+• tarjeta_logro.gdshader: Cambia el aspecto de las tarjetas en logros y estadisticas dependiendo de si el parametro desbloqueado esta en 0 o en 1.
+
+Minijuegos (minijuegos/shaders/)
+
+• suelo_queso_pixel.gdshader: Version pixel art del queso para la pista donde corre Sonic. Cuantiza las coordenadas a una rejilla de pixeles fijos para que no parpadee al moverse rapido y tiene brillo en el borde superior.
+• roca_queso_pixel.gdshader: Genera las rocas de queso que sobresalen del piso usando una semilla aleatoria para que cada roca tenga distinta forma. No tiene borde abajo para que se conecte directo con el suelo.
+• minijuegos_items.gdshader: Dibuja las monedas de queso girando (aplastando el eje X con cos(TIME)) y los diamantes con brillo facetado.
+• Shader del cielo: Maneja el ciclo dinamico de dia, atardecer y noche con estrellas, sol, luna y varias capas de nubes pixeladas usando matriz Bayer 4x4 para el dithering.
+
+3. Como conectar un shader nuevo desde codigo
+
+Cuando generamos objetos dinamicos (como las rocas o monedas en el runner de Sonic), no creamos escenas aparte, sino que instanciamos un ColorRect y le cargamos el shader por codigo:
+gdscript
+const MI_SHADER = preload("res://ruta/del_shader.gdshader")
+
+var visual := ColorRect.new()
+var mat := ShaderMaterial.new()
+mat.shader = MI_SHADER
+mat.set_shader_parameter("semilla", randf_range(0.0, 100.0))
+visual.material = mat
+Usa el código con precaución.
+Si necesitamos animar algo desde GDScript (como la hora del dia en el cielo o la skin equipada en el queso), simplemente llamamos a mat.set_shader_parameter("nombre_uniform", valor) dentro del _process().

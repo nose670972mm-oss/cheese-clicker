@@ -15,7 +15,7 @@ shader_parameter/modo_pixel = true
 shader_parameter/tamano_pixel = 6.9450002823875
 shader_parameter/hora_dia = 0.0
 shader_parameter/altura_horizonte = 0.720000022325
-shader_parameter/velocidad_nubes = 1.5500000736250001
+shader_parameter/velocidad_nubes = 1.550000073625
 shader_parameter/mostrar_sol = true
 shader_parameter/pos_sol = Vector2(0.76, 0.24)
 shader_parameter/mostrar_nubes_horizonte = true
@@ -101,10 +101,10 @@ position = Vector2(177, 414)
 [node name="CapaUI" type="CanvasLayer" parent="." unique_id=1276802721]
 
 [node name="HUD" type="VBoxContainer" parent="CapaUI" unique_id=1690143948]
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 620.0
-offset_bottom = 120.0
+offset_left = 376.0
+offset_top = 9.0
+offset_right = 743.0
+offset_bottom = 109.0
 
 [node name="LblPuntos" type="Label" parent="CapaUI/HUD" unique_id=1836017910]
 layout_mode = 2
