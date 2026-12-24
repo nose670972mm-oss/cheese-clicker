@@ -1,1 +1,1 @@
-VOLVI XD SOLO RECUERTA QUE ALS TEXTURAS VAN EN TEXTURAS XD
+me acoste tarde espero te guste asi no responda escribeme me levantare tarde mañana
