@@ -19,7 +19,6 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-
 HUDDivisas="*res://scrips/hud_divisas.gd"
 GestorFinales="*res://scrips/gestor_finales.gd"
 GestorMusica="*res://scrips/gestor_musica.gd"
