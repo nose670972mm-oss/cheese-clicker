@@ -69,3 +69,55 @@ HORA FELIZ (-25% Tienda),HORA FELIZ (-25% Tienda),HAPPY HOUR (-25% Shop),HORA FE
 LLUVIA DE QUESOS!,LLUVIA DE QUESOS!,CHEESE RAIN!,CHUVA DE QUEIJOS!,PLUIE DE FROMAGES !,チーズの雨！
 CAJA MISTERIOSA,CAJA MISTERIOSA,MYSTERY BOX,CAIXA MISTERIOSA,BOÎTE MYSTÈRE,ミステリーボックス
 HITO x2:,HITO x2:,MILESTONE x2:,MARCO x2:,JALON x2 :,マイルストーン x2：
+OBJETIVO_FINAL,Objetivo Final %d: %s,Ending %d Goal: %s,Objetivo Final %d: %s,Objectif Fin %d : %s,エンディング%d目標：%s
+COMPLETASTE_FINAL,¡COMPLETASTE EL FINAL %d!,YOU COMPLETED ENDING %d!,VOCÊ COMPLETOU O FINAL %d!,VOUS AVEZ TERMINÉ LA FIN %d !,エンディング %d を達成しました！
+CONTINUAR_OBJETIVO,CONTINUAR HASTA EL OBJETIVO: %s,CONTINUE TO NEXT GOAL: %s,CONTINUAR ATÉ O OBJETIVO: %s,CONTINUER VERS L'OBJECTIF : %s,次の目標まで続ける：%s
+TODOS_FINALES,¡HAS COMPLETADO LOS 12 FINALES SUPREMOS DEL UNIVERSO QUESERO!,YOU COMPLETED ALL 12 SUPREME ENDINGS OF THE CHEESE UNIVERSE!,VOCÊ COMPLETOU TODOS OS 12 FINAIS SUPREMOS DO UNIVERSO DO QUEIJO!,VOUS AVEZ TERMINÉ LES 12 FINS SUPRÊMES DE L'UNIVERS FROMAGER !,チーズ宇宙の全12個の究極エンディングを達成しました！
+FINAL_1,Final 1: El Primer Bocadillo,Ending 1: The First Snack,Final 1: O Primeiro Lanche,Fin 1 : Le Premier Goûter,エンディング1：最初のおやつ
+FINAL_2,Final 2: La Quesería del Barrio,Ending 2: Neighborhood Creamery,Final 2: A Queijaria do Bairro,Fin 2 : La Fromagerie du Quartier,エンディング2：町のチーズ屋
+FINAL_3,Final 3: Monopolio Lácteo Nacional,Ending 3: National Dairy Monopoly,Final 3: Monopólio Lácteo Nacional,Fin 3 : Monopole Laitier National,エンディング3：国家乳製品独占
+FINAL_4,Final 4: La Luna es de Cheddar,Ending 4: The Moon is Made of Cheddar,Final 4: A Lua é de Cheddar,Fin 4 : La Lune est en Cheddar,エンディング4：月はチェダーでできている
+FINAL_5,Final 5: Imperio Galáctico del Gruyère,Ending 5: Galactic Gruyère Empire,Final 5: Império Galáctico do Gruyère,Fin 5 : Empire Galactique du Gruyère,エンディング5：銀河グリュイエール帝国
+FINAL_6,Final 6: Agujero Negro de Fondue,Ending 6: Fondue Black Hole,Final 6: Buraco Negro de Fondue,Fin 6 : Trou Noir de Fondue,エンディング6：フォンデュのブラックホール
+FINAL_7,Final 7: La Vía Láctea Literal,Ending 7: The Literal Milky Way,Final 7: A Via Láctea Literal,Fin 7 : La Voie Lactée Littérale,エンディング7：文字通りの天の川（ミルキーウェイ）
+FINAL_8,Final 8: Arquitecto del Multiverso Parmesano,Ending 8: Parmesan Multiverse Architect,Final 8: Arquiteto do Multiverso Parmesão,Fin 8 : Architecte du Multivers Parmesan,エンディング8：パルメザン多元宇宙の創造主
+FINAL_9,Final 9: Singularidad de Mozzarella Infinita,Ending 9: Infinite Mozzarella Singularity,Final 9: Singularidade de Mussarela Infinita,Fin 9 : Singularité de Mozzarella Infinie,エンディング9：無限モッツァレラ特異点
+FINAL_10,Final 10: Dios Antiguo de la Fermentación,Ending 10: Elder God of Fermentation,Final 10: Deus Antigo da Fermentação,Fin 10 : Dieu Ancien de la Fermentation,エンディング10：発酵の古き神
+FINAL_11,Final 11: Colapso Cuántico de Suero,Ending 11: Quantum Whey Collapse,Final 11: Colapso Quântico de Soro,Fin 11 : Effondrement Quantique du Lactosérum,エンディング11：量子ホエイ崩壊
+FINAL_12,Final 12: EL QUESO OMNIPOTENTE (FIN ABSOLUTO),Ending 12: THE OMNIPOTENT CHEESE (ABSOLUTE END),Final 12: O QUEIJO ONIPOTENTE (FIM ABSOLUTO),Fin 12 : LE FROMAGE OMNIPOTENT (FIN ABSOLUE),エンディング12：全能のチーズ（真の完結）
+Final 1: El Primer Bocadillo (100K),Final 1: El Primer Bocadillo (100K),Ending 1: The First Snack (100K),Final 1: O Primeiro Lanche (100K),Fin 1 : Le Premier Goûter (100K),エンディング1：最初のおやつ (100K)
+Final 2: Quesería del Barrio (10M),Final 2: Quesería del Barrio (10M),Ending 2: Neighborhood Creamery (10M),Final 2: Queijaria do Bairro (10M),Fin 2 : La Fromagerie du Quartier (10M),エンディング2：町のチーズ屋 (10M)
+Final 3: Monopolio Nacional (1B),Final 3: Monopolio Nacional (1B),Ending 3: National Dairy Monopoly (1B),Final 3: Monopólio Lácteo Nacional (1B),Fin 3 : Monopole Laitier National (1B),エンディング3：国家乳製品独占 (1B)
+Final 4: Luna de Cheddar (100B),Final 4: Luna de Cheddar (100B),Ending 4: Cheddar Moon (100B),Final 4: Lua de Cheddar (100B),Fin 4 : Lune de Cheddar (100B),エンディング4：チェダーの月 (100B)
+Final 5: Imperio Galáctico (10T),Final 5: Imperio Galáctico (10T),Ending 5: Galactic Empire (10T),Final 5: Império Galáctico (10T),Fin 5 : Empire Galactique (10T),エンディング5：銀河帝国 (10T)
+Final 6: Agujero Negro de Fondue (10 Billi),Final 6: Agujero Negro de Fondue (10 Billi),Ending 6: Fondue Black Hole (10 Qa),Final 6: Buraco Negro de Fondue (10 Qa),Fin 6 : Trou Noir de Fondue (10 Qa),エンディング6：フォンデュのブラックホール (10 Qa)
+Final 7: La Vía Láctea Literal (10 Trilli),Final 7: La Vía Láctea Literal (10 Qi),Ending 7: Literal Milky Way (10 Qi),Final 7: Via Láctea Literal (10 Qi),Fin 7 : Voie Lactée Littérale (10 Qi),エンディング7：文字通りの天の川 (10 Qi)
+Final 8: Multiverso Parmesano (10 Cuatri),Final 8: Multiverso Parmesano (10 Sx),Ending 8: Parmesan Multiverse (10 Sx),Final 8: Multiverso Parmesão (10 Sx),Fin 8 : Multivers Parmesan (10 Sx),エンディング8：パルメザン多元宇宙 (10 Sx)
+Final 9: Mozzarella Infinita (10 Quinti),Final 9: Mozzarella Infinita (10 Sp),Ending 9: Infinite Mozzarella (10 Sp),Final 9: Mussarela Infinita (10 Sp),Fin 9 : Mozzarella Infinie (10 Sp),エンディング9：無限モッツァレラ (10 Sp)
+Final 10: Dios de la Fermentación (10 Sexti),Final 10: Dios de la Fermentación (10 Oc),Ending 10: God of Fermentation (10 Oc),Final 10: Deus da Fermentação (10 Oc),Fin 10 : Dieu de la Fermentation (10 Oc),エンディング10：発酵の神 (10 Oc)
+Final 11: Colapso Cuántico (10 Septi),Final 11: Colapso Cuántico (10 No),Ending 11: Quantum Collapse (10 No),Final 11: Colapso Quântico (10 No),Fin 11 : Effondrement Quantique (10 No),エンディング11：量子崩壊 (10 No)
+Final 12: DECILLÓN SUPREMO (1 Decillón),Final 12: DECILLÓN SUPREMO (1 Decillón),Ending 12: SUPREME DECILLION (1 Decillion),Final 12: DECILHÃO SUPREMO (1 Decilhão),Fin 12 : DÉCILLION SUPRÊME (1 Décillion),エンディング12：究極のデシリオン (1 Decillion)
+Aprendiz de Corte (50 clics),Aprendiz de Corte (50 clics),Cutting Apprentice (50 clicks),Aprendiz de Corte (50 cliques),Apprenti Coupeur (50 clics),カット見習い（50クリック）
+Mano Incansable (500 clics),Mano Incansable (500 clics),Tireless Hand (500 clicks),Mão Incansável (500 cliques),Main Infatigable (500 clics),不屈の手（500クリック）
+Taladro Humano (15K clics),Taladro Humano (15K clics),Human Drill (15K clicks),Furadeira Humana (15K cliques),Perceuse Humaine (15K clics),人間ドリル（15Kクリック）
+Leyenda del Ratón (50K clics),Leyenda del Ratón (50K clics),Mouse Legend (50K clicks),Lenda do Rato (50K cliques),Légende de la Souris (50K clics),マウスの伝説（50Kクリック）
+Despensa Repleta (10K),Despensa Repleta (10K),Full Pantry (10K),Despensa Cheia (10K),Garde-Manger Plein (10K),満杯の食料庫（10K）
+Soberano de Billones (1 Billi),Soberano de Billones (1 Billi),Sovereign of Quadrillions (1 Qa),Soberano de Quatrilhões (1 Qa),Souverain des Quadrillions (1 Qa),京の支配者（1 Qa）
+Conquistador Quintillón (1 Quinti),Conquistador Quintillón (1 Quinti),Septillion Conqueror (1 Sp),Conquistador de Septilhões (1 Sp),Conquérant des Septillions (1 Sp),垓の征服者（1 Sp）
+Señor del Decillón (1 Decillón),Señor del Decillón (1 Decillón),Lord of the Decillion (1 Decillion),Senhor do Decilhão (1 Decilhão),Seigneur du Décillion (1 Décillion),デシリオンの王（1 Decillion）
+Enjambre de Cursores (100 Cursores),Enjambre de Cursores (100 Cursores),Cursor Swarm (100 Cursors),Enxame de Cursores (100 Cursores),Essaim de Curseurs (100 Curseurs),カーソルの大群（カーソル100個）
+Fábrica de Virutas (50 Ralladores),Fábrica de Virutas (50 Ralladores),Shavings Factory (50 Graters),Fábrica de Raspas (50 Raladores),Usine de Copeaux (50 Râpes),削り節工場（おろし器50個）
+Sindicato Roedor (50 Ratones),Sindicato Roedor (50 Ratones),Rodent Union (50 Mice),Sindicato Roedor (50 Ratos),Syndicat Rongeur (50 Souris),ネズミ組合（ネズミ50匹）
+Pradera Infinita (50 Vacas),Pradera Infinita (50 Vacas),Endless Meadow (50 Cows),Prado Infinito (50 Vacas),Prairie Infinie (50 Vaches),無限の草原（ウシ50頭）
+Imperio Agrícola (50 Granjas),Imperio Agrícola (50 Granjas),Agricultural Empire (50 Farms),Império Agrícola (50 Fazendas),Empire Agricole (50 Fermes),農業帝国（酪農場50棟）
+Potencia Industrial (50 Fábricas),Potencia Industrial (50 Fábricas),Industrial Powerhouse (50 Factories),Potência Industrial (50 Fábricas),Puissance Industrielle (50 Usines),産業大国（工場50棟）
+Monopolio Suizo (50 Bancos),Monopolio Suizo (50 Bancos),Swiss Monopoly (50 Banks),Monopólio Suíço (50 Bancos),Monopole Suisse (50 Banques),スイス独占（銀行50行）
+Colonia Lunar (50 Minas Lunares),Colonia Lunar (50 Minas Lunares),Lunar Colony (50 Moon Mines),Colônia Lunar (50 Minas Lunares),Colonie Lunaire (50 Mines Lunaires),月面コロニー（月の鉱山50個）
+Brecha Dimensional (50 Portales),Brecha Dimensional (50 Portales),Dimensional Rift (50 Portals),Fenda Dimensional (50 Portais),Faille Dimensionnelle (50 Portails),次元の裂け目（ポータル50個）
+Maestro del Añejado (5 Prestigios),Maestro del Añejado (5 Prestigios),Aging Master (5 Prestiges),Mestre da Maturação (5 Prestígios),Maître de l'Affinage (5 Prestiges),熟成の達人（プレステージ5回）
+Quesos Históricos,Quesos Históricos,All-Time Cheeses,Queijos Históricos,Fromages Historiques,累計チーズ
+Producción (Q/s),Producción (Q/s),Production (C/s),Produção (Q/s),Production (F/s),生産量（チーズ/秒）
+Clics Totales,Clics Totales,Total Clicks,Cliques Totais,Clics Totaux,総クリック数
+Edificios Totales,Edificios Totales,Total Buildings,Edifícios Totais,Bâtiments Totaux,総建物数
+Quesos Añejos (Prestigio),Quesos Añejos (Prestigio),Aged Cheeses (Prestige),Queijos Maturados (Prestígio),Fromages Affinés (Prestige),熟成チーズ（プレステージ）
+Tiempo Jugado,Tiempo Jugado,Time Played,Tempo Jogado,Temps Joué,プレイ時間

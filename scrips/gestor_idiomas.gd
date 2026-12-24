@@ -50,7 +50,7 @@ func aplicar_idioma(idx: int) -> void:
 
 func _al_anadir_nodo(nodo: Node) -> void:
 	# Ignorar el título del juego, los contadores dinámicos y las opciones del propio selector de idiomas
-	if nodo.name == "Titulo" or nodo.name == "ContadorQueso" or nodo.name == "QuesosPorSegundo" or nodo is OptionButton:
+	if nodo.name in ["Titulo", "ContadorQueso", "QuesosPorSegundo", "BtnLogros", "BtnPrestigio", "BtnCorteSismico", "BtnTurboLacteo", "LblObjetivo", "ProgresoLogros"] or nodo is OptionButton:
 		return
 	
 	if nodo is Label or nodo is Button:

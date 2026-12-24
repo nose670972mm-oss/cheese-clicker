@@ -10,6 +10,8 @@
 [ext_resource type="Shader" uid="uid://dow2q516wqn2r" path="res://shaders/normales de queso.gdshader" id="5_tp6va"]
 [ext_resource type="Script" uid="uid://c8mtck467nit0" path="res://scrips/tienda.gd" id="6_e4e2n"]
 [ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="10_hkosw"]
+[ext_resource type="Shader" uid="uid://dcj3tul8yxjo" path="res://shaders/iconos_edificios.gdshader" id="11_iconos"]
+[ext_resource type="Shader" uid="uid://c2t2skl0hie6y" path="res://shaders/botones.gdshader" id="12_s6ey1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j3q7w"]
 shader = ExtResource("2_e4e2n")
@@ -23,6 +25,18 @@ shader_parameter/escala_patron = 3.6
 shader_parameter/velocidad_movimiento = 0.08
 shader_parameter/direccion_sombra = Vector2(0.045, 0.055)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vw58f"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.9882353, 0.2784314, 0.2509804, 1)
+shader_parameter/color_queso_abajo = Color(0.8784314, 0.16470589, 0.53333336, 1)
+shader_parameter/color_agujero = Color(0.6784314, 0.25490198, 0.3137255, 1)
+shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qcr2l"]
 shader = ExtResource("5_tp6va")
 shader_parameter/calidad = 2
@@ -33,6 +47,249 @@ shader_parameter/curvatura_galleta = 1.25
 shader_parameter/brillo_especular = 0.8430000400425
 shader_parameter/luz_ambiente = 0.79600002477046
 shader_parameter/direccion_luz = Vector2(-0.5, -0.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_MejoraClic"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(1, 0.86, 0.22, 1)
+shader_parameter/color_queso_abajo = Color(0.92, 0.62, 0.08, 1)
+shader_parameter/color_agujero = Color(0.68, 0.4, 0.04, 1)
+shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.65)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 11.0
+shader_parameter/velocidad_destello = 1.6
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_0"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 0
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Cursor"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(1, 0.92, 0.45, 1)
+shader_parameter/color_queso_abajo = Color(0.95, 0.76, 0.2, 1)
+shader_parameter/color_agujero = Color(0.75, 0.54, 0.08, 1)
+shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_1"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 1
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Rallador"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.76, 0.84, 0.92, 1)
+shader_parameter/color_queso_abajo = Color(0.55, 0.65, 0.76, 1)
+shader_parameter/color_agujero = Color(0.36, 0.45, 0.56, 1)
+shader_parameter/color_destello = Color(0.95, 0.98, 1, 0.65)
+shader_parameter/escala_agujeros = 3.0
+shader_parameter/semilla_queso = 22.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_2"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 2
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Raton"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(1, 0.72, 0.82, 1)
+shader_parameter/color_queso_abajo = Color(0.88, 0.5, 0.64, 1)
+shader_parameter/color_agujero = Color(0.68, 0.3, 0.44, 1)
+shader_parameter/color_destello = Color(1, 0.9, 0.95, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 31.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_3"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 3
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Vaca"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.98, 0.96, 0.9, 1)
+shader_parameter/color_queso_abajo = Color(0.84, 0.8, 0.72, 1)
+shader_parameter/color_agujero = Color(0.32, 0.28, 0.25, 1)
+shader_parameter/color_destello = Color(1, 1, 1, 0.65)
+shader_parameter/escala_agujeros = 2.6
+shader_parameter/semilla_queso = 44.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_4"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 4
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Granja"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.55, 0.92, 0.42, 1)
+shader_parameter/color_queso_abajo = Color(0.32, 0.72, 0.2, 1)
+shader_parameter/color_agujero = Color(0.18, 0.5, 0.1, 1)
+shader_parameter/color_destello = Color(0.88, 1, 0.82, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 53.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_5"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 5
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Fabrica"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(1, 0.62, 0.2, 1)
+shader_parameter/color_queso_abajo = Color(0.88, 0.4, 0.06, 1)
+shader_parameter/color_agujero = Color(0.64, 0.24, 0.02, 1)
+shader_parameter/color_destello = Color(1, 0.9, 0.75, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 61.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_6"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 6
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Cueva"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.78, 0.58, 0.38, 1)
+shader_parameter/color_queso_abajo = Color(0.56, 0.38, 0.2, 1)
+shader_parameter/color_agujero = Color(0.36, 0.22, 0.1, 1)
+shader_parameter/color_destello = Color(0.95, 0.85, 0.72, 0.55)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 72.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_7"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 7
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Banco"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.32, 0.9, 0.68, 1)
+shader_parameter/color_queso_abajo = Color(0.12, 0.68, 0.48, 1)
+shader_parameter/color_agujero = Color(0.05, 0.45, 0.3, 1)
+shader_parameter/color_destello = Color(0.8, 1, 0.92, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 83.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_8"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 8
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Templo"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.45, 0.82, 1, 1)
+shader_parameter/color_queso_abajo = Color(0.18, 0.56, 0.92, 1)
+shader_parameter/color_agujero = Color(0.08, 0.34, 0.68, 1)
+shader_parameter/color_destello = Color(0.85, 0.96, 1, 0.65)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 91.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_9"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i8jcv"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.75, 0.52, 1, 1)
+shader_parameter/color_queso_abajo = Color(0.5, 0.26, 0.88, 1)
+shader_parameter/color_agujero = Color(0.3, 0.1, 0.6, 1)
+shader_parameter/color_destello = Color(0.92, 0.85, 1, 0.65)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 97.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_Icono_10"]
+shader = ExtResource("11_iconos")
+shader_parameter/tipo_icono = 10
+
+[sub_resource type="ShaderMaterial" id="Mat_Btn_Portal"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(1, 0.38, 0.85, 1)
+shader_parameter/color_queso_abajo = Color(0.78, 0.14, 0.62, 1)
+shader_parameter/color_agujero = Color(0.48, 0.04, 0.38, 1)
+shader_parameter/color_destello = Color(1, 0.82, 0.96, 0.65)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 99.0
+shader_parameter/velocidad_destello = 1.6
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Fiebre_Bg"]
+bg_color = Color(0.22, 0.11, 0.02, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.72, 0.15, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Fiebre_Fill"]
+bg_color = Color(1, 0.52, 0.08, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Btn_Prestigio"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.82, 0.42, 1, 1)
+shader_parameter/color_queso_abajo = Color(0.55, 0.16, 0.85, 1)
+shader_parameter/color_agujero = Color(0.35, 0.05, 0.6, 1)
+shader_parameter/color_destello = Color(0.95, 0.85, 1, 0.65)
+shader_parameter/escala_agujeros = 3.0
+shader_parameter/semilla_queso = 33.0
+shader_parameter/velocidad_destello = 1.8
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Btn_Corte"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(1, 0.55, 0.18, 1)
+shader_parameter/color_queso_abajo = Color(0.88, 0.3, 0.05, 1)
+shader_parameter/color_agujero = Color(0.62, 0.15, 0.02, 1)
+shader_parameter/color_destello = Color(1, 0.9, 0.72, 0.65)
+shader_parameter/escala_agujeros = 3.0
+shader_parameter/semilla_queso = 54.0
+shader_parameter/velocidad_destello = 1.6
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Btn_Turbo"]
+shader = ExtResource("12_s6ey1")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.28, 0.88, 1, 1)
+shader_parameter/color_queso_abajo = Color(0.05, 0.58, 0.92, 1)
+shader_parameter/color_agujero = Color(0.02, 0.36, 0.68, 1)
+shader_parameter/color_destello = Color(0.8, 0.98, 1, 0.65)
+shader_parameter/escala_agujeros = 3.0
+shader_parameter/semilla_queso = 88.0
+shader_parameter/velocidad_destello = 1.6
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
 
 [node name="Main" type="Control" unique_id=2102154076]
 layout_mode = 3
@@ -53,6 +310,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.96, 0.91, 0.76, 1)
+
+[node name="BtnVolverMenu" type="Button" parent="." unique_id=1804662928]
+material = SubResource("ShaderMaterial_vw58f")
+layout_mode = 0
+offset_left = 30.0
+offset_top = 557.0
+offset_right = 170.0
+offset_bottom = 621.0
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 16
+text = "MENÚ"
 
 [node name="HUD_Superior" type="VBoxContainer" parent="." unique_id=1103990522]
 layout_mode = 1
@@ -138,15 +407,313 @@ text = "TIENDA QUESERA"
 horizontal_alignment = 1
 
 [node name="BtnMejoraClic" type="Button" parent="Tienda" unique_id=943695818]
+material = SubResource("ShaderMaterial_MejoraClic")
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
 theme_override_fonts/font = ExtResource("2_tp6va")
 theme_override_font_sizes/font_size = 16
 text = "Dedo Maestro Nv.1 - 100"
 
+[node name="ScrollTienda" type="ScrollContainer" parent="Tienda" unique_id=1737130219]
+custom_minimum_size = Vector2(350, 340)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ListaEdificios" type="VBoxContainer" parent="Tienda/ScrollTienda" unique_id=1968073278]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Fila_cursor" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=1418693026]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_cursor" unique_id=654889458]
+material = SubResource("Mat_Icono_0")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_cursor" unique_id=77341680]
+material = SubResource("Mat_Btn_Cursor")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Cursor Automático"
+alignment = 0
+
+[node name="Fila_rallador" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=1849800387]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_rallador" unique_id=1859760625]
+material = SubResource("Mat_Icono_1")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_rallador" unique_id=365802841]
+material = SubResource("Mat_Btn_Rallador")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Rallador Manual"
+alignment = 0
+
+[node name="Fila_raton" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=643917807]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_raton" unique_id=1441692196]
+material = SubResource("Mat_Icono_2")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_raton" unique_id=287008480]
+material = SubResource("Mat_Btn_Raton")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Ratón Becario"
+alignment = 0
+
+[node name="Fila_vaca" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=1003681078]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_vaca" unique_id=1575353309]
+material = SubResource("Mat_Icono_3")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_vaca" unique_id=1360503224]
+material = SubResource("Mat_Btn_Vaca")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Vaca Feliz"
+alignment = 0
+
+[node name="Fila_granja" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=254270223]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_granja" unique_id=1642343434]
+material = SubResource("Mat_Icono_4")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_granja" unique_id=1982171334]
+material = SubResource("Mat_Btn_Granja")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Granja Láctea"
+alignment = 0
+
+[node name="Fila_fabrica" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=987523071]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_fabrica" unique_id=165824944]
+material = SubResource("Mat_Icono_5")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_fabrica" unique_id=924940254]
+material = SubResource("Mat_Btn_Fabrica")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Fábrica Cheddar"
+alignment = 0
+
+[node name="Fila_cueva" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=508790827]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_cueva" unique_id=1965964313]
+material = SubResource("Mat_Icono_6")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_cueva" unique_id=1784435373]
+material = SubResource("Mat_Btn_Cueva")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Cueva Maduración"
+alignment = 0
+
+[node name="Fila_banco" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=959700902]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_banco" unique_id=1708603689]
+material = SubResource("Mat_Icono_7")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_banco" unique_id=122050442]
+material = SubResource("Mat_Btn_Banco")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Banco Suizo"
+alignment = 0
+
+[node name="Fila_templo" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=122215041]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_templo" unique_id=1147891407]
+material = SubResource("Mat_Icono_8")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_templo" unique_id=84922243]
+material = SubResource("Mat_Btn_Templo")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Templo Parmesano"
+alignment = 0
+
+[node name="Fila_luna" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=1306450712]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_luna" unique_id=713052655]
+material = SubResource("Mat_Icono_9")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_luna" unique_id=2098996885]
+material = SubResource("ShaderMaterial_i8jcv")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Mina Lunar"
+alignment = 0
+
+[node name="Fila_portal" type="HBoxContainer" parent="Tienda/ScrollTienda/ListaEdificios" unique_id=2074480296]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icono" type="ColorRect" parent="Tienda/ScrollTienda/ListaEdificios/Fila_portal" unique_id=704375627]
+material = SubResource("Mat_Icono_10")
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+
+[node name="Boton" type="Button" parent="Tienda/ScrollTienda/ListaEdificios/Fila_portal" unique_id=98093927]
+material = SubResource("Mat_Btn_Portal")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22745098, 0.12156863, 0, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "[0] Portal Lácteo"
+alignment = 0
+
+[node name="PanelPoderes" type="VBoxContainer" parent="." unique_id=1840310909]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 75.0
+offset_right = 230.0
+offset_bottom = 260.0
+theme_override_constants/separation = 10
+
+[node name="BarraFiebre" type="ProgressBar" parent="PanelPoderes" unique_id=271369025]
+custom_minimum_size = Vector2(210, 24)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBox_Fiebre_Bg")
+theme_override_styles/fill = SubResource("StyleBox_Fiebre_Fill")
+show_percentage = false
+
+[node name="BtnPrestigio" type="Button" parent="PanelPoderes" unique_id=1323003706]
+material = SubResource("ShaderMaterial_Btn_Prestigio")
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 16
+text = "MADURAR (+0)"
+
+[node name="BtnCorteSismico" type="Button" parent="PanelPoderes" unique_id=1414189567]
+material = SubResource("ShaderMaterial_Btn_Corte")
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 16
+text = "Corte Sísmico"
+
+[node name="BtnTurboLacteo" type="Button" parent="PanelPoderes" unique_id=978886416]
+material = SubResource("ShaderMaterial_Btn_Turbo")
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 16
+text = "Turbo Lácteo"
+
+
+[node name="PanelObjetivoFinal" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 275.0
+offset_right = 270.0
+offset_bottom = 335.0
+theme_override_constants/separation = 4
+
+[node name="LblObjetivo" type="Label" parent="PanelObjetivoFinal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("2_tp6va")
+theme_override_font_sizes/font_size = 15
+text = "Objetivo Final 1: 100,00 Mil"
+autowrap_mode = 2
+
+[node name="BarraObjetivo" type="ProgressBar" parent="PanelObjetivoFinal"]
+custom_minimum_size = Vector2(230, 16)
+layout_mode = 2
+show_percentage = false
+
 [node name="TimerProduccion" type="Timer" parent="." unique_id=568075404]
 autostart = true
 
+[connection signal="pressed" from="BtnVolverMenu" to="." method="_on_btn_volver_menu_pressed"]
 [connection signal="pressed" from="ZonaCentral/BotonQueso" to="ZonaCentral/BotonQueso" method="_on_pressed"]
 [connection signal="queso_clicado" from="ZonaCentral/BotonQueso" to="." method="_on_boton_queso_queso_clicado"]
 [connection signal="compra_realizada" from="Tienda" to="." method="_on_tienda_compra_realizada"]

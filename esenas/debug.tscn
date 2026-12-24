@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scrips/pantalla_debug.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/fondo_estadisticas.gdshader" id="2_fondo"]
+[ext_resource type="Shader" path="res://shaders/botones.gdshader" id="3_btn"]
+[ext_resource type="FontFile" path="res://fonts/cheese/Cheese-Regular.otf" id="4_cheese"]
+[ext_resource type="FontFile" path="res://fonts/lilita-one.regular.ttf" id="5_lilita"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Fondo"]
+shader = ExtResource("2_fondo")
+shader_parameter/calidad = 2
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnVerde"]
+shader = ExtResource("3_btn")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.42, 0.92, 0.52, 1)
+shader_parameter/color_queso_abajo = Color(0.18, 0.72, 0.3, 1)
+shader_parameter/color_agujero = Color(0.1, 0.5, 0.18, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnRojo"]
+shader = ExtResource("3_btn")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.99, 0.28, 0.25, 1)
+shader_parameter/color_queso_abajo = Color(0.85, 0.05, 0.12, 1)
+shader_parameter/color_agujero = Color(0.65, 0.0, 0.05, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnDorado"]
+shader = ExtResource("3_btn")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.99, 0.84, 0.25, 1)
+shader_parameter/color_queso_abajo = Color(0.88, 0.64, 0.12, 1)
+shader_parameter/color_agujero = Color(0.68, 0.42, 0.05, 1)
+
+[node name="EscenaDebug" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fondo" type="ColorRect" parent="."]
+material = SubResource("Mat_Fondo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelLogin" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -140.0
+offset_right = 210.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margen" type="MarginContainer" parent="PanelLogin"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PanelLogin/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Titulo" type="Label" parent="PanelLogin/Margen/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_cheese")
+theme_override_font_sizes/font_size = 30
+text = "ACCESO DEBUG"
+horizontal_alignment = 1
+
+[node name="InputPass" type="LineEdit" parent="PanelLogin/Margen/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Contraseña..."
+alignment = 1
+secret = true
+
+[node name="LblError" type="Label" parent="PanelLogin/Margen/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="BtnEntrar" type="Button" parent="PanelLogin/Margen/VBox"]
+material = SubResource("Mat_BtnVerde")
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.1, 0.01, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 18
+text = "INGRESAR"
+
+[node name="PanelHerramientas" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -190.0
+offset_right = 260.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margen" type="MarginContainer" parent="PanelHerramientas"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PanelHerramientas/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TituloDev" type="Label" parent="PanelHerramientas/Margen/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_cheese")
+theme_override_font_sizes/font_size = 32
+text = "PANEL DESARROLLADOR"
+horizontal_alignment = 1
+
+[node name="BtnBorrarTodo" type="Button" parent="PanelHerramientas/Margen/VBox"]
+material = SubResource("Mat_BtnRojo")
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.05, 0.02, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 18
+text = "🗑️ BORRAR TODOS LOS GUARDADOS"
+
+[node name="BtnDarQuesos" type="Button" parent="PanelHerramientas/Margen/VBox"]
+material = SubResource("Mat_BtnDorado")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.1, 0.01, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 17
+text = "+1,000,000 Quesos (Test Final 1)"
+
+[node name="BtnDarDecillon" type="Button" parent="PanelHerramientas/Margen/VBox"]
+material = SubResource("Mat_BtnDorado")
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.1, 0.01, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 17
+text = "+1 Decillón Quesos (Test Final 12)"
+
+[node name="LblEstado" type="Label" parent="PanelHerramientas/Margen/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 15
+text = "Estado"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BtnVolver" type="Button" parent="."]
+material = SubResource("Mat_BtnRojo")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -70.0
+offset_right = 100.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.2, 0.1, 0.01, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 20
+text = "MENÚ"
