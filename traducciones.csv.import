@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dvjpf24frk65d"
+
+[deps]
+
+files=["res://traducciones.es.translation", "res://traducciones.en.translation", "res://traducciones.pt.translation", "res://traducciones.fr.translation", "res://traducciones.ja.translation"]
+
+source_file="res://traducciones.csv"
+dest_files=["res://traducciones.es.translation", "res://traducciones.en.translation", "res://traducciones.pt.translation", "res://traducciones.fr.translation", "res://traducciones.ja.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

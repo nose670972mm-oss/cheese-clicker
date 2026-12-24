@@ -19,6 +19,8 @@ run/low_processor_mode=true
 
 [autoload]
 
+GestorIdiomas="*res://scrips/gestor_idiomas.gd"
+
 Configuracion="*uid://d3gslho3s8tfw"
 MauseEnsima="*uid://fswhvjqg8d1w"
 

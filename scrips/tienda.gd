@@ -126,7 +126,7 @@ func reproducir_sonido_compra() -> void:
 func actualizar(quesos: float) -> void:
 	quesos_disponibles = quesos
 	
-	btn_clic.text = "Dedo Maestro Nv.%d (x2 Clic +1%% Q/s) - %s" % [
+	btn_clic.text = "%s Nv.%d (x2 Clic +1%% Q/s) - %s" % [tr("Dedo Maestro"),
 		nivel_mejora_clic,
 		SCRIPT_EXTRAS.formatear_numero(coste_clic)
 	]
@@ -138,7 +138,7 @@ func actualizar(quesos: float) -> void:
 		var qps_texto: String = "%.1f" % item["qps"] if item["qps"] < 1.0 else SCRIPT_EXTRAS.formatear_numero(item["qps"])
 		boton.text = " [%d] %s (+%s/s) - %s" % [
 			item["cantidad"],
-			item["nombre"],
+			tr(item["nombre"]),
 			qps_texto,
 			SCRIPT_EXTRAS.formatear_numero(item["coste"])
 		]

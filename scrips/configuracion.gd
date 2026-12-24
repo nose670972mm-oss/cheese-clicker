@@ -11,7 +11,7 @@ signal ajustes_cambiados
 
 func _ready() -> void:
 	cargar_ajustes()
-	get_tree().tree_changed.connect(_sincronizar_shaders_escena)
+	get_tree().node_added.connect(_al_anadir_nodo)
 	aplicar_ajustes()
 
 func aplicar_ajustes() -> void:
@@ -24,11 +24,13 @@ func aplicar_ajustes() -> void:
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
 	
-	# Mantener siempre 60 FPS fluidos en todos los perfiles
 	Engine.max_fps = 60
-	
 	_sincronizar_shaders_escena()
 	ajustes_cambiados.emit()
+
+func _al_anadir_nodo(nodo: Node) -> void:
+	if nodo is CanvasItem and nodo.material is ShaderMaterial:
+		nodo.material.set_shader_parameter("calidad", perfil_grafico)
 
 func _sincronizar_shaders_escena() -> void:
 	if not is_inside_tree():
@@ -39,10 +41,7 @@ func _sincronizar_shaders_escena() -> void:
 	_aplicar_calidad_en_arbol(arbol.root)
 
 func _aplicar_calidad_en_arbol(nodo: Node) -> void:
-	if nodo is CanvasItem and nodo.material is ShaderMaterial:
-		var mat: ShaderMaterial = nodo.material
-		mat.set_shader_parameter("calidad", perfil_grafico)
-	
+	_al_anadir_nodo(nodo)
 	for hijo in nodo.get_children():
 		_aplicar_calidad_en_arbol(hijo)
 

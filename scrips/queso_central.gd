@@ -4,75 +4,86 @@ signal queso_clicado
 
 @onready var sfx_clic: AudioStreamPlayer = $SfxClic
 
-var tween_activo: Tween
 var escala_objetivo: Vector2 = Vector2.ONE
-var velocidad_giro: float = 15.0 # Grados por segundo (estilo Cookie Clicker)
+var escala_actual: Vector2 = Vector2.ONE
+var velocidad_giro: float = 15.0
+var brillo_clic: float = 0.0
+
+var canales_audio: Array[AudioStreamPlayer] = []
+var indice_canal: int = 0
+var tiempo_ultimo_sonido: float = 0.0
+
+var migas_activas: int = 0
+var tiempo_ultimas_migas: float = 0.0
 
 func _ready() -> void:
 	pivot_offset = size / 2.0
-	mouse_entered.connect(_on_mouse_entered)
-	mouse_exited.connect(_on_mouse_exited)
+	mouse_entered.connect(_al_entrar_raton)
+	mouse_exited.connect(_al_salir_raton)
+	
+	# Pre-crear 4 canales fijos de audio en _ready() para no instanciar nodos al hacer clic
+	if sfx_clic != null and sfx_clic.stream != null:
+		canales_audio.append(sfx_clic)
+		for i in range(3):
+			var canal := AudioStreamPlayer.new()
+			canal.stream = sfx_clic.stream
+			canal.volume_db = sfx_clic.volume_db
+			canal.bus = sfx_clic.bus
+			add_child(canal)
+			canales_audio.append(canal)
+
+func _al_entrar_raton() -> void:
+	escala_objetivo = Vector2(1.07, 1.07)
+
+func _al_salir_raton() -> void:
+	escala_objetivo = Vector2.ONE
 
 func _process(delta: float) -> void:
-	rotation_degrees += velocidad_giro * delta
-	if rotation_degrees >= 360.0:
-		rotation_degrees -= 360.0
-
-func _on_mouse_entered() -> void:
-	escala_objetivo = Vector2(1.07, 1.07)
-	animar_escala(escala_objetivo, 0.15)
-
-func _on_mouse_exited() -> void:
-	escala_objetivo = Vector2.ONE
-	animar_escala(escala_objetivo, 0.15)
-
-func animar_escala(destino: Vector2, duracion: float) -> void:
-	if tween_activo != null and tween_activo.is_running():
-		tween_activo.kill()
-	tween_activo = create_tween()
-	tween_activo.tween_property(self, "scale", destino, duracion).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	rotation_degrees = fmod(rotation_degrees + velocidad_giro * delta, 360.0)
+	
+	escala_actual = escala_actual.lerp(escala_objetivo, clamp(delta * 18.0, 0.0, 1.0))
+	scale = escala_actual
+	
+	if brillo_clic > 0.0:
+		brillo_clic = max(0.0, brillo_clic - delta * 6.0)
+		modulate = Color(1.0 + brillo_clic * 0.25, 1.0 + brillo_clic * 0.18, 1.0 - brillo_clic * 0.15, 1.0)
 
 func _on_pressed() -> void:
-	if tween_activo != null and tween_activo.is_running():
-		tween_activo.kill()
-	
 	rotation_degrees += 6.0
-	
-	tween_activo = create_tween()
-	tween_activo.set_parallel(true)
-	
-	tween_activo.tween_property(self, "scale", Vector2(1.22, 0.80), 0.05).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween_activo.tween_property(self, "modulate", Color(1.25, 1.18, 0.85, 1.0), 0.05)
-	
-	tween_activo.chain().set_parallel(true)
-	tween_activo.tween_property(self, "scale", escala_objetivo, 0.28).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	tween_activo.tween_property(self, "modulate", Color.WHITE, 0.14)
+	escala_actual = Vector2(1.18, 0.84)
+	brillo_clic = 1.0
 	
 	soltar_migas()
 	reproducir_sonido_superpuesto()
-	
 	queso_clicado.emit()
 
 func reproducir_sonido_superpuesto() -> void:
-	if sfx_clic == null or sfx_clic.stream == null:
+	if canales_audio.is_empty():
 		return
 	
-	var nuevo_sonido: AudioStreamPlayer = AudioStreamPlayer.new()
-	nuevo_sonido.stream = sfx_clic.stream
-	nuevo_sonido.volume_db = sfx_clic.volume_db
-	nuevo_sonido.bus = sfx_clic.bus
-	nuevo_sonido.pitch_scale = randf_range(0.9, 1.12)
+	# Máximo 14 disparos de audio por segundo, reutilizando los 4 canales fijos
+	var ahora: float = Time.get_ticks_msec() / 1000.0
+	if ahora - tiempo_ultimo_sonido < 0.07:
+		return
 	
-	add_child(nuevo_sonido)
-	nuevo_sonido.play()
-	nuevo_sonido.finished.connect(nuevo_sonido.queue_free)
+	tiempo_ultimo_sonido = ahora
+	var canal: AudioStreamPlayer = canales_audio[indice_canal]
+	indice_canal = (indice_canal + 1) % canales_audio.size()
+	
+	canal.pitch_scale = randf_range(0.92, 1.12)
+	canal.play()
 
 func soltar_migas() -> void:
-	# En perfil Bajo (0) ahorramos CPU evitando crear partículas
 	if Configuracion.perfil_grafico == 0:
 		return
+	var ahora: float = Time.get_ticks_msec() / 1000.0
+	if ahora - tiempo_ultimas_migas < 0.08 or migas_activas >= 5:
+		return
 	
-	var particulas: CPUParticles2D = CPUParticles2D.new()
+	tiempo_ultimas_migas = ahora
+	migas_activas += 1
+	
+	var particulas := CPUParticles2D.new()
 	particulas.global_position = get_global_mouse_position()
 	particulas.amount = 5 if Configuracion.perfil_grafico == 1 else 10
 	particulas.lifetime = 0.45
@@ -88,4 +99,9 @@ func soltar_migas() -> void:
 	
 	get_tree().current_scene.add_child(particulas)
 	particulas.emitting = true
-	particulas.finished.connect(particulas.queue_free)
+	particulas.finished.connect(_al_terminar_particulas.bind(particulas))
+
+func _al_terminar_particulas(particulas: CPUParticles2D) -> void:
+	migas_activas = max(0, migas_activas - 1)
+	if is_instance_valid(particulas):
+		particulas.queue_free()

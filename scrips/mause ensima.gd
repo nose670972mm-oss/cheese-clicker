@@ -5,18 +5,17 @@ const VALOR_HOVER: float = 0.68
 const VALOR_PRESSED: float = 0.50
 
 func _ready() -> void:
-	get_tree().tree_changed.connect(_registrar_todos_los_botones)
-	_registrar_todos_los_botones()
+	get_tree().node_added.connect(_al_anadir_nodo)
+	_recorrer_inicial(get_tree().root)
 
-func _registrar_todos_los_botones() -> void:
-	if not is_inside_tree():
+func _recorrer_inicial(nodo: Node) -> void:
+	if nodo == null:
 		return
-	var arbol: SceneTree = get_tree()
-	if arbol == null or arbol.root == null:
-		return
-	_buscar_botones(arbol.root)
+	_al_anadir_nodo(nodo)
+	for hijo in nodo.get_children():
+		_recorrer_inicial(hijo)
 
-func _buscar_botones(nodo: Node) -> void:
+func _al_anadir_nodo(nodo: Node) -> void:
 	if nodo is BaseButton and not (nodo is TextureButton):
 		if not nodo.has_meta("efecto_hover_conectado"):
 			nodo.set_meta("efecto_hover_conectado", true)
@@ -24,9 +23,6 @@ func _buscar_botones(nodo: Node) -> void:
 			nodo.mouse_exited.connect(_al_salir_raton.bind(nodo))
 			nodo.button_down.connect(_al_presionar.bind(nodo))
 			nodo.button_up.connect(_al_soltar.bind(nodo))
-	
-	for hijo in nodo.get_children():
-		_buscar_botones(hijo)
 
 func _al_entrar_raton(boton: BaseButton) -> void:
 	if is_instance_valid(boton) and not boton.disabled:

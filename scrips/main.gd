@@ -9,6 +9,7 @@ var quesos: float = 0.0
 var nivel_clic: int = 1
 var queso_por_segundo: float = 0.0
 var ticks_autoguardado: int = 0
+var flotantes_activos: int = 0
 
 @onready var hud: VBoxContainer = $HUD_Superior
 @onready var tienda: VBoxContainer = $Tienda
@@ -41,16 +42,7 @@ func _ready() -> void:
 	if offline >= 1.0:
 		_mostrar_banner("¡Bienvenido! Ganaste +%s quesos mientras no estabas" % SCRIPT_EXTRAS.formatear_numero(offline), Color(0.4, 0.95, 1.0))
 	
-	if get_node_or_null("/root/Configuracion") != null:
-		get_node("/root/Configuracion").ajustes_cambiados.connect(_aplicar_calidad_grafica)
-		_aplicar_calidad_grafica()
-	
 	actualizar_ui()
-
-func _aplicar_calidad_grafica() -> void:
-	var perfil: int = get_node("/root/Configuracion").perfil_grafico
-	fondo.use_parent_material = (perfil == 0)
-	btn_queso.use_parent_material = (perfil == 0)
 
 # Cálculo exacto estilo Cookie Clicker:
 # Potencia base (2^(nivel-1)) + 1% de tus Q/s por cada nivel de Dedo Maestro
@@ -94,10 +86,17 @@ func _on_timer_produccion_timeout() -> void:
 		extras.guardar_partida(self, tienda)
 
 func mostrar_flotante(cantidad: float, posicion: Vector2, es_auto: bool, es_critico: bool = false) -> void:
+	# Evita saturar el árbol con cientos de Labels cuando se usa autoclicker
+	if flotantes_activos >= 18 and not es_critico:
+		return
+	
+	flotantes_activos += 1
 	var etiqueta: Label = Label.new()
 	etiqueta.set_script(SCRIPT_FLOTANTE)
 	add_child(etiqueta)
+	etiqueta.tree_exited.connect(func() -> void: flotantes_activos = max(0, flotantes_activos - 1))
 	etiqueta.iniciar(cantidad, posicion, es_auto, fuente_numeros)
+	
 	if es_critico:
 		etiqueta.text = "¡CRÍTICO! +" + SCRIPT_EXTRAS.formatear_numero(cantidad)
 		etiqueta.scale = Vector2(1.35, 1.35)
