@@ -19,4 +19,53 @@ Portal Lácteo,Portal Lácteo,Dairy Portal,Portal Lácteo,Portail Lacté,乳製�
 QUESO DORADO!,QUESO DORADO!,GOLDEN CHEESE!,QUEIJO DOURADO!,FROMAGE DORÉ!,ゴールデンチーズ！
 LOGRO DESBLOQUEADO: ,LOGRO DESBLOQUEADO: ,ACHIEVEMENT UNLOCKED: ,CONQUISTA DESBLOQUEADA: ,SUCCÈS DÉBLOQUÉ : ,実績解除：
 ¡CRÍTICO! +,¡CRÍTICO! +,CRITICAL! +,CRÍTICO! +,CRITIQUE ! +,クリティカル！ +
-Idioma,Idioma,Language,Idioma,Langue,言語
+Gráficos:,Gráficos:,Graphics:,Gráficos:,Graphismes :,グラフィック：
+Calidad Gráfica:,Calidad Gráfica:,Graphics Quality:,Qualidade Gráfica:,Qualité Graphique :,グラフィック品質：
+Volumen:,Volumen:,Volume:,Volume:,Volume :,音量：
+Volumen General:,Volumen General:,Master Volume:,Volume Geral:,Volume Général :,マスター音量：
+Pantalla Completa,Pantalla Completa,Fullscreen,Tela Cheia,Plein Écran,フルスクリーン
+Cerrar,Cerrar,Close,Fechar,Fermer,閉じる
+CERRAR,CERRAR,CLOSE,FECHAR,FERMER,閉じる
+Bajo (Ahorro / PC antigua),Bajo (Ahorro / PC antigua),Low (Power Saving / Old PC),Baixo (Economia / PC antigo),Bas (Économie / Vieux PC),低（省電力・旧型PC）
+Medio (Equilibrado),Medio (Equilibrado),Medium (Balanced),Médio (Equilibrado),Moyen (Équilibré),中（バランス）
+Alto (Shaders 3D + Partículas),Alto (Shaders 3D + Partículas),High (3D Shaders + Particles),Alto (Shaders 3D + Partículas),Haut (Shaders 3D + Particules),高（3Dシェーダー＋パーティクル）
+Primer Corte (1 clic),Primer Corte (1 clic),First Cut (1 click),Primeiro Corte (1 clique),Première Coupe (1 clic),最初の一切れ（1クリック）
+Dedo Calentando (100 clics),Dedo Calentando (100 clics),Warming Finger (100 clicks),Dedo Aquecendo (100 cliques),Doigt Échauffé (100 clics),指慣らし（100クリック）
+Dedo de Acero (1K clics),Dedo de Acero (1K clics),Steel Finger (1K clicks),Dedo de Aço (1K cliques),Doigt d'Acier (1K clics),鋼の指（1000クリック）
+Tormenta de Clics (5K clics),Tormenta de Clics (5K clics),Click Storm (5K clicks),Tempestade de Cliques (5K cliques),Tempête de Clics (5K clics),クリックの嵐（5000クリック）
+Puñado de Queso (100),Puñado de Queso (100),Handful of Cheese (100),Punhado de Queijo (100),Poignée de Fromage (100),ひと握りのチーズ（100）
+Maestro Quesero (1K),Maestro Quesero (1K),Cheese Master (1K),Mestre Queijeiro (1K),Maître Fromager (1K),チーズマスター（1K）
+Bodega Llena (100K),Bodega Llena (100K),Full Cellar (100K),Adega Cheia (100K),Cave Pleine (100K),満杯の貯蔵庫（100K）
+Millonario del Cheddar (1M),Millonario del Cheddar (1M),Cheddar Millionaire (1M),Milionário do Cheddar (1M),Millionnaire du Cheddar (1M),チェダー長者（1M）
+Magnate del Gruyère (1B),Magnate del Gruyère (1B),Gruyère Tycoon (1B),Magnata do Gruyère (1B),Magnat du Gruyère (1B),グリュイエール大富豪（1B）
+Emperador Lácteo (1T),Emperador Lácteo (1T),Dairy Emperor (1T),Imperador Lácteo (1T),Empereur Lacté (1T),乳製品皇帝（1T）
+Mano Ayudante (1 Cursor),Mano Ayudante (1 Cursor),Helping Hand (1 Cursor),Mão Ajudante (1 Cursor),Main Secourable (1 Curseur),お手伝いの手（カーソル1個）
+Rallando Fino (1 Rallador),Rallando Fino (1 Rallador),Fine Grating (1 Grater),Ralando Fino (1 Ralador),Râpage Fin (1 Râpe),細かくおろす（おろし器1個）
+Contratación Roedora (1 Ratón),Contratación Roedora (1 Ratón),Rodent Hire (1 Mouse),Contratação Roedora (1 Rato),Embauche Rongeuse (1 Souris),ネズミ採用（ネズミ1匹）
+Granja en Marcha (1 Vaca),Granja en Marcha (1 Vaca),Farm Running (1 Cow),Fazenda Ativa (1 Vaca),Ferme en Marche (1 Vache),牧場稼働（ウシ1頭）
+Terrateniente (1 Granja),Terrateniente (1 Granja),Landowner (1 Farm),Proprietário (1 Fazenda),Propriétaire Terrien (1 Ferme),地主（酪農場1棟）
+Revolución Industrial (1 Fábrica),Revolución Industrial (1 Fábrica),Industrial Revolution (1 Factory),Revolução Industrial (1 Fábrica),Révolution Industrielle (1 Usine),産業革命（工場1棟）
+Aroma Añejo (1 Cueva),Aroma Añejo (1 Cueva),Aged Aroma (1 Cave),Aroma Envelhecido (1 Caverna),Arôme Affiné (1 Cave),熟成の香り（洞窟1つ）
+Reserva Federal (1 Banco),Reserva Federal (1 Banco),Federal Reserve (1 Bank),Reserva Federal (1 Banco),Réserve Fédérale (1 Banque),連邦準備銀行（銀行1行）
+Culto al Queso (1 Templo),Culto al Queso (1 Templo),Cheese Cult (1 Temple),Culto ao Queijo (1 Templo),Culte du Fromage (1 Temple),チーズ信仰（神殿1つ）
+Un Pequeño Paso (1 Mina Lunar),Un Pequeño Paso (1 Mina Lunar),One Small Step (1 Moon Mine),Um Pequeno Passo (1 Mina Lunar),Un Petit Pas (1 Mine Lunaire),小さな一歩（月の鉱山1つ）
+Señor del Multiverso (1 Portal),Señor del Multiverso (1 Portal),Multiverse Lord (1 Portal),Senhor do Multiverso (1 Portal),Seigneur du Multivers (1 Portail),多元宇宙の覇者（ポータル1つ）
+Ejército de Cursores (25 Cursores),Ejército de Cursores (25 Cursores),Cursor Army (25 Cursors),Exército de Cursores (25 Cursores),Armée de Curseurs (25 Curseurs),カーソル軍団（カーソル25個）
+Fiebre del Cheddar (Frenesí x7),Fiebre del Cheddar (Frenesí x7),Cheddar Fever (Frenzy x7),Febre do Cheddar (Frenesi x7),Fièvre du Cheddar (Frénésie x7),チェダーフィーバー（フィーバーx7）
+Primera Maduración (Prestigio),Primera Maduración (Prestigio),First Aging (Prestige),Primeira Maturação (Prestígio),Premier Affinage (Prestige),初熟成（プレステージ）
+Vicio Total (15 min jugados),Vicio Total (15 min jugados),Total Addiction (15 min played),Vício Total (15 min jogados),Addiction Totale (15 min jouées),完全中毒（プレイ15分）
+¡Apareció un Queso Dorado!,¡Apareció un Queso Dorado!,A Golden Cheese appeared!,Um Queijo Dourado apareceu!,Un Fromage Doré est apparu !,ゴールデンチーズが出現！
+¡FRENESÍ x7 ACTIVADO (15s)!,¡FRENESÍ x7 ACTIVADO (15s)!,FRENZY x7 ACTIVATED (15s)!,FRENESI x7 ATIVADO (15s)!,FRÉNÉSIE x7 ACTIVÉE (15s)!,フィーバーx7発動（15秒）！
+Fin del Frenesí x7,Fin del Frenesí x7,Frenzy x7 Ended,Fim do Frenesi x7,Fin de la Frénésie x7,フィーバーx7終了
+BIENVENIDA_OFFLINE,¡Bienvenido! Ganaste +%s quesos mientras no estabas,Welcome back! You earned +%s cheeses while away,Bem-vindo! Você ganhou +%s queijos enquanto esteve fora,Bon retour ! Vous avez gagné +%s fromages pendant votre absence,おかえりなさい！不在中に +%s チーズを獲得しました
+¡Queso Arcoíris! (Multicolor),¡Queso Arcoíris! (Multicolor),Rainbow Cheese! (Multicolor),Queijo Arco-Íris! (Multicolor),Fromage Arc-en-ciel ! (Multicolore),レインボーチーズ！（マルチカラー）
+LOGROS,LOGROS,ACHIEVEMENTS,CONQUISTAS,SUCCÈS,実績
+MADURAR,RENACER,REBIRTH,RENASCER,RENAÎTRE,転生する
+ESTADÍSTICAS,ESTADÍSTICAS,STATS,ESTATÍSTICAS,STATISTIQUES,統計
+SOBRECARGA LÁCTEA x3!,SOBRECARGA LÁCTEA x3!,DAIRY OVERLOAD x3!,SOBRECARGA LÁCTEA x3!,SURCHARGE LACTÉE x3 !,デイリーオーバーロード x3！
+Corte Sísmico,Corte Sísmico,Seismic Cut,Corte Sísmico,Coupe Sismique,地震カット
+Turbo Lácteo,Turbo Lácteo,Dairy Turbo,Turbo Lácteo,Turbo Lacté,デイリーターボ
+HORA FELIZ (-25% Tienda),HORA FELIZ (-25% Tienda),HAPPY HOUR (-25% Shop),HORA FELIZ (-25% Loja),HEURE HEUREUSE (-25% Boutique),ハッピーアワー（店25%OFF）
+LLUVIA DE QUESOS!,LLUVIA DE QUESOS!,CHEESE RAIN!,CHUVA DE QUEIJOS!,PLUIE DE FROMAGES !,チーズの雨！
+CAJA MISTERIOSA,CAJA MISTERIOSA,MYSTERY BOX,CAIXA MISTERIOSA,BOÎTE MYSTÈRE,ミステリーボックス
+HITO x2:,HITO x2:,MILESTONE x2:,MARCO x2:,JALON x2 :,マイルストーン x2：

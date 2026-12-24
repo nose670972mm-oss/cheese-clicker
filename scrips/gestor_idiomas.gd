@@ -55,7 +55,7 @@ func _al_anadir_nodo(nodo: Node) -> void:
 	
 	if nodo is Label or nodo is Button:
 		var texto_actual: String = nodo.text
-		if texto_actual == "CHEESE CLICKER" or texto_actual == "":
+		if texto_actual == "CHEESE CLICKER" or texto_actual == "" or texto_actual.begins_with("+") or texto_actual.begins_with("["):
 			return
 		
 		# Guardar la clave original en español la primera vez que vemos el nodo

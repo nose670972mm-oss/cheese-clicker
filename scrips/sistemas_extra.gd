@@ -45,7 +45,8 @@ var logros: Dictionary = {
 	"hito_25cur":  { "nombre": "Ejército de Cursores (25 Cursores)", "desbloqueado": false },
 	"frenesi":     { "nombre": "Fiebre del Cheddar (Frenesí x7)",    "desbloqueado": false },
 	"prestigio":   { "nombre": "Primera Maduración (Prestigio)",     "desbloqueado": false },
-	"tiempo_15m":  { "nombre": "Vicio Total (15 min jugados)",       "desbloqueado": false }
+	"tiempo_15m":  { "nombre": "Vicio Total (15 min jugados)",       "desbloqueado": false },
+	"multicolor":  { "nombre": "¡Queso Arcoíris! (Multicolor)",       "desbloqueado": false }
 }
 
 func _process(delta: float) -> void:
@@ -61,7 +62,7 @@ func _process(delta: float) -> void:
 		tiempo_frenesi_restante -= delta
 		if tiempo_frenesi_restante <= 0.0:
 			multiplicador_frenesi = 1.0
-			notificacion_evento.emit("Fin del Frenesí x7", Color(1.0, 0.8, 0.3))
+			notificacion_evento.emit(tr("Fin del Frenesí x7"), Color(1.0, 0.8, 0.3))
 	
 	temporizador_dorado -= delta
 	if temporizador_dorado <= 0.0:
@@ -102,7 +103,7 @@ func invocar_queso_dorado() -> void:
 		return
 	
 	var btn_dorado := Button.new()
-	btn_dorado.text = "QUESO DORADO!"
+	btn_dorado.text = tr("QUESO DORADO!")
 	btn_dorado.custom_minimum_size = Vector2(180, 55)
 	btn_dorado.add_theme_color_override("font_color", Color(0.25, 0.12, 0.0))
 	btn_dorado.add_theme_font_size_override("font_size", 20)
@@ -113,13 +114,13 @@ func invocar_queso_dorado() -> void:
 	btn_dorado.position = Vector2(randf_range(80.0, max(200.0, ancho - 260.0)), randf_range(120.0, max(220.0, alto - 180.0)))
 	
 	escena.add_child(btn_dorado)
-	notificacion_evento.emit("¡Apareció un Queso Dorado!", Color(1.0, 0.9, 0.2))
+	notificacion_evento.emit(tr("¡Apareció un Queso Dorado!"), Color(1.0, 0.9, 0.2))
 	
 	btn_dorado.pressed.connect(func() -> void:
 		multiplicador_frenesi = 7.0
 		tiempo_frenesi_restante = 15.0
 		verificar_logros()
-		notificacion_evento.emit("¡FRENESÍ x7 ACTIVADO (15s)!", Color(1.0, 0.5, 0.1))
+		notificacion_evento.emit(tr("¡FRENESÍ x7 ACTIVADO (15s)!"), Color(1.0, 0.5, 0.1))
 		btn_dorado.queue_free()
 	)
 	
@@ -166,19 +167,42 @@ func verificar_logros() -> void:
 
 func desbloquear(id: String) -> void:
 	logros[id]["desbloqueado"] = true
-	notificacion_evento.emit("LOGRO DESBLOQUEADO: " + logros[id]["nombre"], Color(0.3, 1.0, 0.5))
+	notificacion_evento.emit(tr("LOGRO DESBLOQUEADO: ") + tr(logros[id]["nombre"]), Color(0.3, 1.0, 0.5))
 
 static func formatear_numero(valor: float) -> String:
+	var idioma: String = TranslationServer.get_locale()
+	
+	# Sistema numérico japonés (agrupa cada 4 ceros: 万, 億, 兆)
+	if idioma.begins_with("ja"):
+		if valor < 10_000.0:
+			return "%d" % int(valor)
+		elif valor < 100_000_000.0:
+			return "%.2f万" % (valor / 10_000.0)
+		elif valor < 1_000_000_000_000.0:
+			return "%.2f億" % (valor / 100_000_000.0)
+		else:
+			return "%.2f兆" % (valor / 1_000_000_000_000.0)
+	
+	# Español, Portugués y Francés (coma decimal y sufijos localizados)
+	var resultado: String = ""
 	if valor < 1000.0:
 		return "%d" % int(valor)
 	elif valor < 1_000_000.0:
-		return "%.2f K" % (valor / 1000.0)
+		var sufijo_k: String = " Mil" if (idioma.begins_with("es") or idioma.begins_with("pt")) else " K"
+		resultado = "%.2f%s" % [valor / 1000.0, sufijo_k]
 	elif valor < 1_000_000_000.0:
-		return "%.2f M" % (valor / 1_000_000.0)
+		resultado = "%.2f M" % (valor / 1_000_000.0)
 	elif valor < 1_000_000_000_000.0:
-		return "%.2f B" % (valor / 1_000_000_000.0)
+		var sufijo_b: String = " Mil M" if (idioma.begins_with("es") or idioma.begins_with("fr")) else " B"
+		resultado = "%.2f%s" % [valor / 1_000_000_000.0, sufijo_b]
 	else:
-		return "%.2f T" % (valor / 1_000_000_000_000.0)
+		resultado = "%.2f T" % (valor / 1_000_000_000_000.0)
+	
+	# Usar coma decimal en Español, Portugués y Francés; punto decimal en Inglés
+	if idioma.begins_with("es") or idioma.begins_with("pt") or idioma.begins_with("fr"):
+		resultado = resultado.replace(".", ",")
+	
+	return resultado
 
 func guardar_partida(main_node: Node, tienda_node: Node) -> void:
 	var cfg := ConfigFile.new()

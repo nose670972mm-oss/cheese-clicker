@@ -123,6 +123,10 @@ func reproducir_sonido_compra() -> void:
 		var onda: float = sin(fase * TAU) * envolvente * 0.35
 		playback.push_frame(Vector2(onda, onda))
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		actualizar(quesos_disponibles)
+
 func actualizar(quesos: float) -> void:
 	quesos_disponibles = quesos
 	

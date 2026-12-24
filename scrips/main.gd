@@ -40,7 +40,11 @@ func _ready() -> void:
 	var offline: float = extras.cargar_partida(self, tienda)
 	nivel_clic = tienda.nivel_mejora_clic
 	if offline >= 1.0:
-		_mostrar_banner("¡Bienvenido! Ganaste +%s quesos mientras no estabas" % SCRIPT_EXTRAS.formatear_numero(offline), Color(0.4, 0.95, 1.0))
+		_mostrar_banner(tr("BIENVENIDA_OFFLINE") % SCRIPT_EXTRAS.formatear_numero(offline), Color(0.4, 0.95, 1.0))
+	
+	var mec_avanzadas := Control.new()
+	mec_avanzadas.set_script(preload("res://scrips/mecanicas_avanzadas.gd"))
+	add_child(mec_avanzadas)
 	
 	actualizar_ui()
 
@@ -98,7 +102,7 @@ func mostrar_flotante(cantidad: float, posicion: Vector2, es_auto: bool, es_crit
 	etiqueta.iniciar(cantidad, posicion, es_auto, fuente_numeros)
 	
 	if es_critico:
-		etiqueta.text = "¡CRÍTICO! +" + SCRIPT_EXTRAS.formatear_numero(cantidad)
+		etiqueta.text = tr("¡CRÍTICO! +") + SCRIPT_EXTRAS.formatear_numero(cantidad)
 		etiqueta.scale = Vector2(1.35, 1.35)
 		etiqueta.add_theme_color_override("font_color", Color(1.0, 0.2, 0.2, 1.0))
 
