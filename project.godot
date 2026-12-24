@@ -18,9 +18,8 @@ run/low_processor_mode=true
 config/icon="res://icon.svg"
 
 [autoload]
+
 GestorFinales="*res://scrips/gestor_finales.gd"
-
-
 GestorMusica="*res://scrips/gestor_musica.gd"
 GestorIdiomas="*res://scrips/gestor_idiomas.gd"
 Configuracion="*uid://d3gslho3s8tfw"
