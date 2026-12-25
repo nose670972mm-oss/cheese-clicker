@@ -1,7 +1,8 @@
 extends Node2D
 
-const SHADER_ITEMS: Shader = preload("res://shaders/minijuegos_items.gdshader")
-const SHADER_ROCA: Shader = preload("res://shaders/roca_queso_pixel.gdshader")
+#const SHADER_ITEMS: Shader = preload("res://shaders/minijuegos_items.gdshader") errror
+const SHADER_ITEMS: Shader = preload("res://minijuegos/shaders/minijuegos_items.gdshader")
+const SHADER_ROCA: Shader = preload("res://minijuegos/shaders/roca_queso_pixel.gdshader")
 
 @onready var sonic: CharacterBody2D = $player
 @onready var contenedor_obstaculos: Node2D = $Obstaculos
