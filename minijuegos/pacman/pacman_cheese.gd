@@ -365,6 +365,11 @@ func _process(delta: float) -> void:
 		if dt != Vector2.ZERO:
 			dir_deseada = dt
 			cm_p.set("dir_tactil", Vector2.ZERO)
+	var gm_p: Node = get_node_or_null("/root/GestorMando")
+	if gm_p != null:
+		var vd: Vector2 = gm_p.get("vector_direccion")
+		if vd.length() > 0.35:
+			joy_axis = vd
 	if joy_axis.length() > 0.35:
 		if absf(joy_axis.x) > absf(joy_axis.y):
 			dir_deseada = Vector2.RIGHT if joy_axis.x > 0.0 else Vector2.LEFT

@@ -9,6 +9,9 @@ const SCRIPT_EXTRAS_MENU: GDScript = preload("res://scrips/sistemas_extra.gd")
 @onready var btn_minijuegos: Button = get_node_or_null("VBoxContainer/BtnMinijuegos") as Button
 
 func _ready() -> void:
+	var b_srv: Button = find_child("BtnServidores", true, false) as Button
+	if b_srv != null:
+		b_srv.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://esenas/servidores.tscn"))
 	var cfg_tut: ConfigFile = ConfigFile.new()
 	var visto: bool = false
 	if FileAccess.file_exists("user://partida.cfg") and cfg_tut.load("user://partida.cfg") == OK:

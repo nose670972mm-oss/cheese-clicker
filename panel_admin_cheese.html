@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheese Clicker — LiveOps Studio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #180d03;
+      --card: #291605;
+      --gold: #ffcf33;
+      --text: #fff8e6;
+      --muted: #d4b98c;
+      --green: #38d96b;
+      --red: #ff4d4d;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #381e06 0%, var(--bg) 75%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card); border: 2px solid var(--gold);
+      border-radius: 16px; padding: 16px 24px; margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    header h1 { margin: 0; font-size: 1.5rem; color: var(--gold); }
+    .badge {
+      background: rgba(255, 207, 51, 0.15); border: 1px solid var(--gold);
+      color: var(--gold); padding: 6px 12px; border-radius: 999px; font-weight: bold; font-size: 0.85rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 2px solid #59320c;
+      border-radius: 16px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .card h2 { margin-top: 0; color: var(--gold); font-size: 1.25rem; border-bottom: 1px solid #4a2808; padding-bottom: 10px; }
+    .card-header-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 1px solid #4a2808; padding-bottom: 10px; margin-bottom: 10px;
+    }
+    .card-header-row h2 { border: none; padding: 0; margin: 0; }
+    .header-actions { display: flex; gap: 8px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 5px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #754312; background: #140a02; color: var(--text); font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button {
+      width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(180deg, #ffe066, #f59f00); color: #241001;
+      font-weight: 800; font-size: 1rem; cursor: pointer; transition: transform 0.1s, opacity 0.15s;
+    }
+    button:hover:not(:disabled) { transform: scale(1.02); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.btn-sec { background: #4a2909; color: var(--text); border: 1px solid #754312; }
+    button.btn-sm { width: auto; padding: 6px 12px; margin-top: 0; font-size: 0.8rem; }
+    button.btn-danger { background: var(--red); color: white; width: auto; padding: 6px 12px; margin-top: 0; font-size: 0.8rem; }
+    .status { margin-top: 12px; font-size: 0.9rem; font-weight: bold; min-height: 20px; }
+    .ok { color: var(--green); }
+    .err { color: var(--red); }
+    .lista-item {
+      background: #1a0d03; border: 1px solid #4a2808; border-radius: 10px;
+      padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .lista-item small { color: var(--muted); display: block; }
+    #loginBox { max-width: 440px; margin: 40px auto; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🧀 Cheese Clicker — LiveOps Studio</h1>
+        <small style="color: var(--muted)">Eventos y Noticias — Tú & Alien Dev</small>
+      </div>
+      <div id="userBadge" class="badge">Desconectado</div>
+    </header>
+
+    <div id="loginBox" class="card">
+      <h2>🔐 Acceso Desarrolladores</h2>
+      <p style="font-size: 0.9rem; color: var(--muted)">Usa tu usuario de Cheese Clicker para entrar o crea tu cuenta aquí mismo.</p>
+      <label>Usuario</label>
+      <input type="text" id="loginUser" placeholder="ej: isaias o aliendev" />
+      <label>Contraseña (mínimo 6 caracteres)</label>
+      <input type="password" id="loginPass" placeholder="••••••••" />
+      <button onclick="iniciarSesion()">ENTRAR AL PANEL</button>
+      <button class="btn-sec" onclick="crearCuentaAdmin()">CREAR CUENTA NUEVA</button>
+      <div id="loginStatus" class="status"></div>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div style="text-align: right; margin-bottom: 14px;">
+        <button class="btn-sec btn-sm" onclick="cerrarSesion()">Cerrar Sesión</button>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>⚡ Lanzar Evento en el Servidor</h2>
+          <label>Título del Evento</label>
+          <input type="text" id="evTitulo" placeholder="Ej: ¡INVASIÓN DE QUESO CÓSMICO!" />
+
+          <div class="row">
+            <div>
+              <label>Tipo de Instrucción</label>
+              <select id="evAccion" onchange="actualizarCamposEvento()">
+                <option value="canje_exclusivo">🎁 Canje Skin Exclusiva / Regalo</option>
+                <option value="multiplicador">🔥 Multiplicador Global (Fiebre)</option>
+                <option value="cambiar_escena">🎮 Enviar a Escena / Minijuego</option>
+                <option value="evento_personalizable">🛠️ Evento Personalizable (GDScript en Vivo)</option>
+              </select>
+            </div>
+            <div>
+              <label>Duración (Minutos)</label>
+              <input type="number" id="evMinutos" value="30" min="1" max="10080" />
+            </div>
+          </div>
+
+          <label>Servidor ID (Vacío = Global para todos)</label>
+          <input type="text" id="evServidor" placeholder="Opcional: código de sala específica" />
+
+          <div id="grupoCanje">
+            <label>ID Skin Exclusiva (Se guarda para siempre en su cuenta)</label>
+            <input type="text" id="evSkin" placeholder="Ej: queso_alien_2026" />
+            <div class="row">
+              <div>
+                <label>Monedas de Regalo</label>
+                <input type="number" id="evMonedas" value="25" min="0" />
+              </div>
+              <div>
+                <label>Gemas de Regalo</label>
+                <input type="number" id="evGemas" value="5" min="0" />
+              </div>
+            </div>
+          </div>
+
+          <div id="grupoMult" class="hidden">
+            <label>Multiplicador de Producción (Ej: 3.0)</label>
+            <input type="number" id="evMult" value="3.0" step="0.5" min="1" />
+          </div>
+
+          <div id="grupoEscena" class="hidden">
+            <label>Ruta de Escena en Godot</label>
+            <select id="evEscena">
+              <option value="res://minijuegos/pacman/pacman_cheese.tscn">Cheese Pac-Man Arcade</option>
+              <option value="res://minijuegos/sonic cheese/sonic cheese.tscn">Sonic Cheese Runner</option>
+              <option value="res://minijuegos/flappy_cheese/flappy_cheese.tscn">Flappy Cheese</option>
+              <option value="res://minijuegos/torre_quesos/torre_quesos.tscn">Torre de Quesos</option>
+            </select>
+          </div>
+
+          <div id="grupoCustom" class="hidden">
+            <label>Código GDScript del Evento Personalizable (Se ejecuta en vivo en Godot)</label>
+            <textarea id="evCodigoGD" rows="10" style="font-family: monospace; font-size: 0.85rem; color: #7ef9a9;">extends Node
+
+# Este script se ejecuta en vivo dentro del juego al activarse el evento
+func iniciar_evento(escena: Node, gestor: Node) -> void:
+	var capa := CanvasLayer.new()
+	capa.layer = 65
+	add_child(capa)
+
+	var lbl := Label.new()
+	lbl.text = "✨ ¡EVENTO PERSONALIZADO ACTIVO! ✨"
+	lbl.position = Vector2(40, 120)
+	lbl.add_theme_font_size_override("font_size", 28)
+	lbl.add_theme_color_override("font_color", Color(1.0, 0.9, 0.2))
+	capa.add_child(lbl)</textarea>
+          </div>
+
+          <label>Mensaje en el Banner del Juego</label>
+          <input type="text" id="evMensaje" placeholder="Ej: ¡Canjea ya la skin exclusiva antes de que acabe!" />
+
+          <button onclick="publicarEvento()">🚀 PUBLICAR EVENTO EN VIVO</button>
+          <div id="evStatus" class="status"></div>
+        </div>
+
+        <div class="card">
+          <h2>📰 Publicar Noticia del Juego</h2>
+          <label>Autor (Se añade al final del texto)</label>
+          <select id="notAutor">
+            <option value="Isaias (Creador)">Isaias (Creador)</option>
+            <option value="Alien Dev">Alien Dev</option>
+            <option value="Equipo Cheese Clicker">Equipo Cheese Clicker</option>
+          </select>
+
+          <label>Título de la Noticia</label>
+          <input type="text" id="notTitulo" placeholder="Ej: ¡Nueva Actualización Arcade & Minijuegos!" />
+
+          <label>Imagen de la Noticia (Opcional - se sube a imagenes_noticias)</label>
+          <input type="file" id="notImagen" accept="image/*" />
+
+          <label>Contenido de la Noticia</label>
+          <textarea id="notContenido" rows="6" placeholder="Escribe las novedades que verán los jugadores en Noticias..."></textarea>
+
+          <button onclick="publicarNoticia()">📢 PUBLICAR NOTICIA</button>
+          <div id="notStatus" class="status"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header-row">
+          <h2>📡 Eventos Activos Ahora Mismo</h2>
+          <div class="header-actions">
+            <button class="btn-sec btn-sm" onclick="cargarEventosActivos()">🔄 Actualizar</button>
+            <button class="btn-danger" id="btnFinTodos" onclick="finalizarTodosEventos()">Finalizar TODOS</button>
+          </div>
+        </div>
+        <div id="listaEventosStatus" class="status" style="margin-top: 0; margin-bottom: 6px;"></div>
+        <div id="listaEventos">Cargando eventos...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://sfhieydlysbepspgitdd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_VOgQwV8huQtagh1XUS8QBQ_A7pkvC2Q";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function formatearEmail(usuario) {
+      const u = usuario.trim().toLowerCase();
+      if (u.includes("@") && u.includes(".")) return u;
+      return u + "@cheeseclicker.app";
+    }
+
+    function actualizarCamposEvento() {
+      const acc = document.getElementById("evAccion").value;
+      document.getElementById("grupoCanje").classList.toggle("hidden", acc !== "canje_exclusivo");
+      document.getElementById("grupoMult").classList.toggle("hidden", acc !== "multiplicador");
+      document.getElementById("grupoEscena").classList.toggle("hidden", acc !== "cambiar_escena");
+      document.getElementById("grupoCustom").classList.toggle("hidden", acc !== "evento_personalizable");
+    }
+
+    async function crearCuentaAdmin() {
+      const user = document.getElementById("loginUser").value;
+      const pass = document.getElementById("loginPass").value;
+      const st = document.getElementById("loginStatus");
+      st.textContent = "Creando cuenta...";
+      st.className = "status";
+
+      const { data, error } = await sb.auth.signUp({
+        email: formatearEmail(user),
+        password: pass
+      });
+
+      if (error) {
+        st.textContent = "Error: " + error.message;
+        st.className = "status err";
+      } else if (data && data.user) {
+        await sb.from("perfiles_jugadores").upsert([{
+          id: data.user.id,
+          nombre_usuario: user.trim().toLowerCase()
+        }]);
+        st.textContent = "¡Cuenta creada! Ya puedes entrar.";
+        st.className = "status ok";
+        if (data.session) mostrarPanel(data.user);
+      }
+    }
+
+    async function iniciarSesion() {
+      const user = document.getElementById("loginUser").value;
+      const pass = document.getElementById("loginPass").value;
+      const st = document.getElementById("loginStatus");
+      st.textContent = "Conectando...";
+      st.className = "status";
+
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: formatearEmail(user),
+        password: pass
+      });
+
+      if (error) {
+        st.textContent = "Error: " + error.message;
+        st.className = "status err";
+      } else {
+        mostrarPanel(data.user);
+      }
+    }
+
+    async function cerrarSesion() {
+      await sb.auth.signOut();
+      document.getElementById("loginBox").classList.remove("hidden");
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("userBadge").textContent = "Desconectado";
+    }
+
+    function mostrarPanel(user) {
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("adminPanel").classList.remove("hidden");
+      document.getElementById("userBadge").textContent = "Conectado: " + user.email.split("@")[0];
+      cargarEventosActivos();
+    }
+
+    async function publicarEvento() {
+      const titulo = document.getElementById("evTitulo").value.trim();
+      const accion = document.getElementById("evAccion").value;
+      const minutos = parseInt(document.getElementById("evMinutos").value) || 30;
+      const srv = document.getElementById("evServidor").value.trim() || null;
+      const mensaje = document.getElementById("evMensaje").value.trim() || titulo;
+      const st = document.getElementById("evStatus");
+
+      if (!titulo) {
+        st.textContent = "Ponle un título al evento.";
+        st.className = "status err";
+        return;
+      }
+
+      const instruccion = { accion, mensaje };
+      if (accion === "canje_exclusivo") {
+        instruccion.skin_exclusiva = document.getElementById("evSkin").value.trim();
+        instruccion.monedas = parseInt(document.getElementById("evMonedas").value) || 0;
+        instruccion.gemas = parseInt(document.getElementById("evGemas").value) || 0;
+      } else if (accion === "multiplicador") {
+        instruccion.multiplicador = parseFloat(document.getElementById("evMult").value) || 2.0;
+      } else if (accion === "cambiar_escena") {
+        instruccion.escena = document.getElementById("evEscena").value;
+      } else if (accion === "evento_personalizable") {
+        instruccion.codigo_gdscript = document.getElementById("evCodigoGD").value;
+      }
+
+      const terminaEn = new Date(Date.now() + minutos * 60000).toISOString();
+      const { data: userData } = await sb.auth.getUser();
+      const { error } = await sb.from("eventos_servidor").insert([{
+        servidor_id: srv,
+        titulo: titulo,
+        instruccion_json: instruccion,
+        creado_por: userData?.user?.id || null,
+        activo: true,
+        termina_en: terminaEn
+      }]);
+
+      if (error) {
+        st.textContent = "Error: " + error.message;
+        st.className = "status err";
+      } else {
+        st.textContent = "¡Evento publicado! Aparecerá en el juego en segundos.";
+        st.className = "status ok";
+        cargarEventosActivos();
+      }
+    }
+
+    async function publicarNoticia() {
+      const autor = document.getElementById("notAutor").value;
+      const titulo = document.getElementById("notTitulo").value.trim();
+      const contenido = document.getElementById("notContenido").value.trim();
+      const archivoImg = document.getElementById("notImagen").files[0];
+      const st = document.getElementById("notStatus");
+
+      if (!titulo || !contenido) {
+        st.textContent = "Completa el título y el contenido de la noticia.";
+        st.className = "status err";
+        return;
+      }
+
+      st.textContent = "Publicando noticia...";
+      st.className = "status";
+
+      let imagenUrl = "";
+      if (archivoImg) {
+        const nombreArch = Date.now() + "_" + archivoImg.name.replace(/[^a-zA-Z0-9.-]/g, "_");
+        const { error: upErr } = await sb.storage.from("imagenes_noticias").upload(nombreArch, archivoImg);
+        if (upErr) {
+          st.textContent = "Error subiendo imagen: " + upErr.message;
+          st.className = "status err";
+          return;
+        }
+        const { data: pubData } = sb.storage.from("imagenes_noticias").getPublicUrl(nombreArch);
+        imagenUrl = pubData.publicUrl;
+      }
+
+      const { error } = await sb.from("noticias").insert([{
+        titulo: titulo,
+        contenido: contenido + "\n\n— " + autor,
+        imagen_url: imagenUrl,
+        activa: true
+      }]);
+
+      if (error) {
+        st.textContent = "Error: " + error.message;
+        st.className = "status err";
+      } else {
+        st.textContent = "¡Noticia publicada correctamente!";
+        st.className = "status ok";
+        document.getElementById("notTitulo").value = "";
+        document.getElementById("notContenido").value = "";
+        document.getElementById("notImagen").value = "";
+      }
+    }
+
+    async function cargarEventosActivos() {
+      const cont = document.getElementById("listaEventos");
+      const ahora = new Date().toISOString();
+      const { data, error } = await sb.from("eventos_servidor")
+        .select("*")
+        .eq("activo", true)
+        .gt("termina_en", ahora)
+        .order("id", { ascending: false });
+
+      if (error) {
+        cont.innerHTML = `<span class="err">Error cargando eventos: ${error.message}</span>`;
+        return;
+      }
+
+      const btnFinTodos = document.getElementById("btnFinTodos");
+      if (!data || data.length === 0) {
+        cont.innerHTML = "No hay eventos activos en este momento.";
+        if (btnFinTodos) btnFinTodos.disabled = true;
+        return;
+      }
+
+      if (btnFinTodos) btnFinTodos.disabled = false;
+      cont.innerHTML = data.map(ev => `
+        <div class="lista-item" id="ev-row-${ev.id}">
+          <div>
+            <strong>${ev.titulo}</strong> (ID #${ev.id})
+            <small>Expira: ${new Date(ev.termina_en).toLocaleString()} | Acción: ${ev.instruccion_json?.accion}</small>
+          </div>
+          <button class="btn-danger" id="btn-fin-${ev.id}" onclick="desactivarEvento(${ev.id})">Finalizar</button>
+        </div>
+      `).join("");
+    }
+
+    async function desactivarEvento(id) {
+      const st = document.getElementById("listaEventosStatus");
+      const btn = document.getElementById("btn-fin-" + id);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Finalizando...";
+      }
+      st.textContent = "";
+      st.className = "status";
+
+      const ahoraIso = new Date().toISOString();
+      const { data, error } = await sb.from("eventos_servidor")
+        .update({ activo: false, termina_en: ahoraIso })
+        .eq("id", id)
+        .select();
+
+      if (error) {
+        st.textContent = "Error al finalizar evento #" + id + ": " + error.message;
+        st.className = "status err";
+        if (btn) { btn.disabled = false; btn.textContent = "Finalizar"; }
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        st.textContent = "No se pudo finalizar el evento #" + id + " (revisa la política UPDATE en RLS de Supabase).";
+        st.className = "status err";
+        if (btn) { btn.disabled = false; btn.textContent = "Finalizar"; }
+        return;
+      }
+
+      st.textContent = "✓ Evento #" + id + " finalizado correctamente.";
+      st.className = "status ok";
+      cargarEventosActivos();
+    }
+
+    async function finalizarTodosEventos() {
+      if (!confirm("¿Seguro que quieres finalizar TODOS los eventos activos?")) return;
+      const st = document.getElementById("listaEventosStatus");
+      const btn = document.getElementById("btnFinTodos");
+      btn.disabled = true;
+      btn.textContent = "Finalizando...";
+      st.textContent = "";
+      st.className = "status";
+
+      const ahoraIso = new Date().toISOString();
+      const { data, error } = await sb.from("eventos_servidor")
+        .update({ activo: false, termina_en: ahoraIso })
+        .eq("activo", true)
+        .select();
+
+      btn.textContent = "Finalizar TODOS";
+      if (error) {
+        st.textContent = "Error al finalizar eventos: " + error.message;
+        st.className = "status err";
+        btn.disabled = false;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        st.textContent = "No se actualizó ningún evento (revisa la política UPDATE en RLS de Supabase).";
+        st.className = "status err";
+        btn.disabled = false;
+        return;
+      }
+
+      st.textContent = "✓ Se finalizaron " + data.length + " evento(s).";
+      st.className = "status ok";
+      cargarEventosActivos();
+    }
+
+    sb.auth.getSession().then(({ data }) => {
+      if (data && data.session && data.session.user) mostrarPanel(data.session.user);
+    });
+  </script>
+</body>
+</html>

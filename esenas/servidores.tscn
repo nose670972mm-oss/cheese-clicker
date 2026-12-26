@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scrips/pantalla_servidores.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/fondo menu.gdshader" id="2_fondo"]
+[ext_resource type="FontFile" path="res://fonts/cheese/Cheese-Regular.otf" id="3_cheese"]
+[ext_resource type="FontFile" path="res://fonts/lilita-one.regular.ttf" id="4_lilita"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Fondo"]
+shader = ExtResource("2_fondo")
+shader_parameter/calidad = 2
+
+[node name="Servidores" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fondo" type="ColorRect" parent="."]
+material = SubResource("Mat_Fondo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margen" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="VBox" type="VBoxContainer" parent="Margen"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HTop" type="HBoxContainer" parent="Margen/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LblTitulo" type="Label" parent="Margen/VBox/HTop"]
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.90, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.08, 0.01, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("3_cheese")
+theme_override_font_sizes/font_size = 38
+text = "🌐 SERVIDORES & EVENTOS EN VIVO"
+
+[node name="BtnSalirSala" type="Button" parent="Margen/VBox/HTop"]
+visible = false
+custom_minimum_size = Vector2(165, 46)
+layout_mode = 2
+text = "SALIR DE SALA"
+
+[node name="BtnRefrescar" type="Button" parent="Margen/VBox/HTop"]
+custom_minimum_size = Vector2(165, 46)
+layout_mode = 2
+text = "🔄 ACTUALIZAR"
+
+[node name="LblEstado" type="Label" parent="Margen/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.80, 1)
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 17
+text = "Cargando servidores..."
+
+[node name="BoxCrear" type="HBoxContainer" parent="Margen/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="InputNombre" type="LineEdit" parent="Margen/VBox/BoxCrear"]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lilita")
+placeholder_text = "Nombre de la sala (ej: Sala de Isaias y Alien Dev)"
+
+[node name="InputCodigo" type="LineEdit" parent="Margen/VBox/BoxCrear"]
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lilita")
+placeholder_text = "Código ID (ej: SALA_OMEGA)"
+
+[node name="BtnCrear" type="Button" parent="Margen/VBox/BoxCrear"]
+custom_minimum_size = Vector2(190, 46)
+layout_mode = 2
+text = "+ CREAR Y ENTRAR"
+
+[node name="Scroll" type="ScrollContainer" parent="Margen/VBox"]
+size_flags_vertical = 3
+layout_mode = 2
+
+[node name="ListaSalas" type="VBoxContainer" parent="Margen/VBox/Scroll"]
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnVolver" type="Button" parent="Margen/VBox"]
+custom_minimum_size = Vector2(240, 50)
+size_flags_horizontal = 4
+layout_mode = 2
+text = "VOLVER AL MENÚ"

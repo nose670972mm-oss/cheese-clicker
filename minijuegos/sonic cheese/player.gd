@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 		Input.is_key_pressed(KEY_SPACE)
 		or Input.is_key_pressed(KEY_W)
 		or Input.is_key_pressed(KEY_UP)
-		or (get_node_or_null("/root/ControlesMoviles") != null and bool(get_node("/root/ControlesMoviles").get("sonic_saltar"))) or _mando_salto_presionado()
+		or (get_node_or_null("/root/ControlesMoviles") != null and bool(get_node("/root/ControlesMoviles").get("sonic_saltar"))) or (get_node_or_null("/root/GestorMando") != null and bool(get_node("/root/GestorMando").get("boton_principal_presionado"))) or _mando_salto_presionado()
 	)
 	var jump_pressed: bool = salto_actual and not salto_presionado_antes
 	var jump_released: bool = not salto_actual and salto_presionado_antes
@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
 	var holding_down: bool = (
 		Input.is_key_pressed(KEY_S)
 		or Input.is_key_pressed(KEY_DOWN)
-		or (get_node_or_null("/root/ControlesMoviles") != null and bool(get_node("/root/ControlesMoviles").get("sonic_rodar"))) or _mando_rodar_presionado()
+		or (get_node_or_null("/root/ControlesMoviles") != null and bool(get_node("/root/ControlesMoviles").get("sonic_rodar"))) or (get_node_or_null("/root/GestorMando") != null and bool(get_node("/root/GestorMando").get("boton_secundario_presionado"))) or _mando_rodar_presionado()
 	)
 	var down_just_pressed: bool = holding_down and not abajo_presionado_antes
 	abajo_presionado_antes = holding_down
@@ -123,9 +123,15 @@ func morir() -> void:
 		anim.speed_scale = 1.0
 
 func _obtener_id_mando_activo() -> int:
-	var gm: Node = get_node_or_null("/root/GestorMando")
-	if gm != null and int(gm.get("mando_activo")) >= 0:
-		return int(gm.get("mando_activo"))
+	var mandos := Input.get_connected_joypads()
+	if mandos.is_empty():
+		return -1
+	var gm := get_node_or_null("/root/GestorMando")
+	if gm != null:
+		var uid = gm.get("ultimo_mando_activo")
+		if typeof(uid) == TYPE_INT and uid >= 0 and (uid in mandos):
+			return uid
+	return mandos[0]
 	var lista: Array[int] = Input.get_connected_joypads()
 	return lista[0] if lista.size() > 0 else -1
 

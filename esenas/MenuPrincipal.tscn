@@ -30,6 +30,18 @@ shader_parameter/semilla_queso = 15.0
 shader_parameter/velocidad_destello = 1.6
 shader_parameter/oscuridad_de_colores_seleccionados = 1.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b3m32"]
+shader = ExtResource("6_shader_boton")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.13333334, 1, 0.14117648, 1)
+shader_parameter/color_queso_abajo = Color(0.8784314, 0.6392157, 1, 1)
+shader_parameter/color_agujero = Color(0, 0.72156864, 0, 1)
+shader_parameter/color_destello = Color(1, 0.98039216, 0.6784314, 0.54901963)
+shader_parameter/escala_agujeros = 3.2
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.6
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_btn_progreso"]
 shader = ExtResource("6_shader_boton")
 shader_parameter/calidad = 2
@@ -114,6 +126,19 @@ theme_override_colors/font_hover_color = Color(0.35, 0.18, 0.03, 1)
 theme_override_fonts/font = ExtResource("6_8sm2s")
 theme_override_font_sizes/font_size = 28
 text = "Minijuegos"
+expand_icon = true
+
+[node name="BtnServidores" type="Button" parent="VBoxContainer" unique_id=841862250]
+material = SubResource("ShaderMaterial_b3m32")
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.15, 0.07, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.35, 0.18, 0.03, 1)
+theme_override_fonts/font = ExtResource("6_8sm2s")
+theme_override_font_sizes/font_size = 28
+text = "Servidores"
 expand_icon = true
 
 [node name="PanelProgreso" type="HBoxContainer" parent="." unique_id=623432551]

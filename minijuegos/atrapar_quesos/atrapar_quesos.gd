@@ -74,6 +74,11 @@ func _process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or Input.is_joy_button_pressed(0, JOY_BUTTON_DPAD_RIGHT):
 		mov_x += 1.0
 	var joy_x: float = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
+	var gm_a: Node = get_node_or_null("/root/GestorMando")
+	if gm_a != null:
+		var vda: Vector2 = gm_a.get("vector_direccion")
+		if absf(vda.x) > 0.25:
+			joy_x = vda.x
 	if absf(joy_x) > 0.25:
 		mov_x = joy_x
 

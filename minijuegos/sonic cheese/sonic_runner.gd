@@ -56,11 +56,15 @@ func _on_btn_salir_pressed() -> void:
 	get_tree().change_scene_to_file("res://esenas/minijuegos.tscn")
 
 func _obtener_id_mando_activo() -> int:
-	var gm: Node = get_node_or_null("/root/GestorMando")
-	if gm != null and int(gm.get("mando_activo")) >= 0:
-		return int(gm.get("mando_activo"))
-	var lista: Array[int] = Input.get_connected_joypads()
-	return lista[0] if lista.size() > 0 else -1
+	var mandos := Input.get_connected_joypads()
+	if mandos.is_empty():
+		return 0
+	var gm := get_node_or_null("/root/GestorMando")
+	if gm != null:
+		var uid = gm.get("ultimo_mando_activo")
+		if typeof(uid) == TYPE_INT and uid >= 0 and (uid in mandos):
+			return uid
+	return mandos[0]
 
 func _process(delta: float) -> void:
 	if juego_terminado:
@@ -76,8 +80,8 @@ func _process(delta: float) -> void:
 	var joy_turbo: bool = dev >= 0 and Input.is_joy_button_pressed(dev, JOY_BUTTON_RIGHT_SHOULDER)
 	var joy_freno: bool = dev >= 0 and Input.is_joy_button_pressed(dev, JOY_BUTTON_LEFT_SHOULDER)
 	var cm_s: Node = get_node_or_null("/root/ControlesMoviles")
-	var acelerando: bool = (cm_s != null and bool(cm_s.get("sonic_turbo"))) or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or joy_turbo
-	var frenando: bool = (cm_s != null and bool(cm_s.get("sonic_frenar"))) or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or joy_freno
+	var acelerando: bool = (cm_s != null and bool(cm_s.get("sonic_turbo"))) or (get_node_or_null("/root/GestorMando") != null and bool(get_node("/root/GestorMando").get("boton_r_presionado"))) or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or joy_turbo
+	var frenando: bool = (cm_s != null and bool(cm_s.get("sonic_frenar"))) or (get_node_or_null("/root/GestorMando") != null and bool(get_node("/root/GestorMando").get("boton_l_presionado"))) or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or joy_freno
 
 	var factor_velocidad: float = 1.0
 	var target_x: float = 180.0

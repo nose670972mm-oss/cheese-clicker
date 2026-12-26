@@ -163,7 +163,7 @@ func _actualizar_y_verificar_final() -> void:
 		return
 	var meta: float = float(obj["meta"])
 	var num: int = int(obj["numero"])
-	lbl_objetivo_final.text = tr("OBJETIVO_FINAL") % [num, "%s (%s)" % [tr(String(obj["clave"])), GestorFinales.formatear_meta_loca(meta)]]
+	lbl_objetivo_final.text = tr("OBJETIVO_FINAL") % [num, "%s (%s)" % [tr(String(obj["clave"])), preload("res://scrips/gestor_finales.gd").formatear_meta_loca(meta)]]
 	barra_objetivo_final.max_value = 100.0
 	barra_objetivo_final.value = clampf((float(quesos) / meta) * 100.0, 0.0, 100.0)
 	if float(quesos) >= meta:
