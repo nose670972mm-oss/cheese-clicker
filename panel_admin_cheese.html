@@ -207,6 +207,35 @@ func iniciar_evento(escena: Node, gestor: Node) -> void:
       </div>
 
       <div class="card" style="margin-top: 20px;">
+        <h2>Moderacion Admin (Banear o Silenciar por Tiempo)</h2>
+        <div class="row">
+          <div>
+            <label>Usuario Objetivo (ej: jugador123)</label>
+            <input type="text" id="modUser" placeholder="nombre_usuario" />
+          </div>
+          <div>
+            <label>Tipo de Sancion</label>
+            <select id="modTipo">
+              <option value="mute">Silenciar Chat (Mute)</option>
+              <option value="ban">Banear de Salas (Ban)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Duracion (Minutos)</label>
+            <input type="number" id="modMinutos" value="15" min="1" max="43200" />
+          </div>
+          <div>
+            <label>Motivo</label>
+            <input type="text" id="modMotivo" placeholder="Ej: Spam o lenguaje inapropiado" />
+          </div>
+        </div>
+        <button onclick="aplicarSancionWeb()">APLICAR SANCION TEMPORAL</button>
+        <div id="modStatus" class="status"></div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
         <div class="card-header-row">
           <h2>📡 Eventos Activos Ahora Mismo</h2>
           <div class="header-actions">
@@ -392,6 +421,36 @@ func iniciar_evento(escena: Node, gestor: Node) -> void:
         document.getElementById("notTitulo").value = "";
         document.getElementById("notContenido").value = "";
         document.getElementById("notImagen").value = "";
+      }
+    }
+
+    async function aplicarSancionWeb() {
+      const usuario = document.getElementById("modUser").value.trim();
+      const tipo = document.getElementById("modTipo").value;
+      const minutos = parseInt(document.getElementById("modMinutos").value) || 15;
+      const motivo = document.getElementById("modMotivo").value.trim() || "Moderacion Admin";
+      const st = document.getElementById("modStatus");
+      if (!usuario) {
+        st.textContent = "Escribe el nombre del usuario.";
+        st.className = "status err";
+        return;
+      }
+      const { data, error } = await sb.rpc("aplicar_sancion_admin", {
+        p_usuario: usuario,
+        p_tipo: tipo,
+        p_minutos: minutos,
+        p_motivo: motivo
+      });
+      if (error) {
+        st.textContent = "Error: " + error.message;
+        st.className = "status err";
+      } else if (data && data.ok) {
+        st.textContent = data.mensaje;
+        st.className = "status ok";
+        document.getElementById("modUser").value = "";
+      } else {
+        st.textContent = (data && data.mensaje) ? data.mensaje : "No tienes permisos de Admin.";
+        st.className = "status err";
       }
     }
 

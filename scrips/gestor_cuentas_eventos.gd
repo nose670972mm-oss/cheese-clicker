@@ -12,6 +12,7 @@ signal evento_recibido(evento: Dictionary)
 signal canje_completado(exito: bool, mensaje: String)
 
 var access_token: String = ""
+var refresh_token: String = ""
 var user_id: String = ""
 var nombre_usuario: String = ""
 var servidor_actual_id: String = ""
@@ -49,7 +50,9 @@ func _ready() -> void:
 	get_tree().tree_changed.connect(_al_cambiar_escena)
 	call_deferred("_al_cambiar_escena")
 
-	if not access_token.is_empty():
+	if not refresh_token.is_empty():
+		renovar_sesion_automatica()
+	elif not access_token.is_empty():
 		sincronizar_perfil()
 	consultar_eventos_servidor()
 
@@ -97,6 +100,7 @@ func registrar_cuenta(usuario: String, clave: String) -> void:
 		if code >= 200 and code < 300 and typeof(data) == TYPE_DICTIONARY and (data as Dictionary).has("access_token"):
 			var d: Dictionary = data as Dictionary
 			access_token = str(d["access_token"])
+			refresh_token = str(d.get("refresh_token", ""))
 			user_id = str((d["user"] as Dictionary)["id"])
 			nombre_usuario = user_limpio
 			_guardar_sesion_local()
@@ -126,6 +130,7 @@ func iniciar_sesion(usuario: String, clave: String) -> void:
 		if code >= 200 and code < 300 and typeof(data) == TYPE_DICTIONARY and (data as Dictionary).has("access_token"):
 			var d: Dictionary = data as Dictionary
 			access_token = str(d["access_token"])
+			refresh_token = str(d.get("refresh_token", ""))
 			user_id = str((d["user"] as Dictionary)["id"])
 			nombre_usuario = user_limpio
 			_guardar_sesion_local()
@@ -136,8 +141,30 @@ func iniciar_sesion(usuario: String, clave: String) -> void:
 	)
 	http.request(SUPABASE_URL + "/auth/v1/token?grant_type=password", _headers_auth(), HTTPClient.METHOD_POST, body)
 
+func renovar_sesion_automatica() -> void:
+	if refresh_token.is_empty():
+		return
+	var body: String = JSON.stringify({ "refresh_token": refresh_token })
+	var h: PackedStringArray = PackedStringArray(["apikey: " + SUPABASE_ANON_KEY, "Content-Type: application/json"])
+	var http: HTTPRequest = HTTPRequest.new()
+	add_child(http)
+	http.request_completed.connect(func(_r: int, code: int, _h: PackedStringArray, resp_body: PackedByteArray) -> void:
+		http.queue_free()
+		var data: Variant = JSON.parse_string(resp_body.get_string_from_utf8())
+		if code >= 200 and code < 300 and typeof(data) == TYPE_DICTIONARY and (data as Dictionary).has("access_token"):
+			var d: Dictionary = data as Dictionary
+			access_token = str(d["access_token"])
+			refresh_token = str(d.get("refresh_token", refresh_token))
+			_guardar_sesion_local()
+			sincronizar_perfil()
+		else:
+			cerrar_sesion()
+	)
+	http.request(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", h, HTTPClient.METHOD_POST, body)
+
 func cerrar_sesion() -> void:
 	access_token = ""
+	refresh_token = ""
 	user_id = ""
 	nombre_usuario = ""
 	_guardar_sesion_local()
@@ -543,6 +570,7 @@ func _guardar_sesion_local() -> void:
 	if FileAccess.file_exists("user://partida.cfg"):
 		cfg.load("user://partida.cfg")
 	cfg.set_value("cuenta", "access_token", access_token)
+	cfg.set_value("cuenta", "refresh_token", refresh_token)
 	cfg.set_value("cuenta", "user_id", user_id)
 	cfg.set_value("cuenta", "nombre_usuario", nombre_usuario)
 	cfg.set_value("cuenta", "skins_exclusivas", skins_exclusivas)
@@ -553,6 +581,7 @@ func _cargar_sesion_local() -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	if FileAccess.file_exists("user://partida.cfg") and cfg.load("user://partida.cfg") == OK:
 		access_token = str(cfg.get_value("cuenta", "access_token", ""))
+		refresh_token = str(cfg.get_value("cuenta", "refresh_token", ""))
 		user_id = str(cfg.get_value("cuenta", "user_id", ""))
 		nombre_usuario = str(cfg.get_value("cuenta", "nombre_usuario", ""))
 		var skins_local: Array = cfg.get_value("cuenta", "skins_exclusivas", []) as Array

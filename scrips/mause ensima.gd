@@ -19,11 +19,8 @@ func _al_anadir_nodo(nodo: Node) -> void:
 	if nodo is BaseButton and not (nodo is TextureButton):
 		if not nodo.has_meta("efecto_hover_conectado"):
 			nodo.set_meta("efecto_hover_conectado", true)
-			
-			# Si usa ShaderMaterial, duplicarlo para que cada botón del VBoxContainer sea independiente
 			if nodo.material is ShaderMaterial:
 				nodo.material = nodo.material.duplicate()
-			
 			nodo.mouse_entered.connect(_al_entrar_raton.bind(nodo))
 			nodo.mouse_exited.connect(_al_salir_raton.bind(nodo))
 			nodo.button_down.connect(_al_presionar.bind(nodo))
@@ -50,17 +47,23 @@ func _al_soltar(boton: BaseButton) -> void:
 			var destino: float = VALOR_HOVER if boton.is_hovered() else VALOR_NORMAL
 			_aplicar_oscuridad(boton, destino, 0.06)
 
-func _aplicar_oscuridad(boton: BaseButton, valor_objetivo: float, duracion: float) -> void:
-	# Cancelar tween anterior del mismo botón para evitar que se atasque en listas VBoxContainer
-	if boton.has_meta("tween_hover"):
-		var tw_anterior: Tween = boton.get_meta("tween_hover")
-		if tw_anterior != null and tw_anterior.is_running():
-			tw_anterior.kill()
-	
-	var tween: Tween = boton.create_tween()
-	boton.set_meta("tween_hover", tween)
-	
-	if boton.material is ShaderMaterial:
-		tween.tween_property(boton.material, "shader_parameter/oscuridad_de_colores_seleccionados", valor_objetivo, duracion)
+func _aplicar_oscuridad(boton: BaseButton, valor: float, duracion: float) -> void:
+	if not is_instance_valid(boton):
+		return
+	var mat := boton.material as ShaderMaterial
+	var tiene_prop: bool = false
+	if mat != null and mat.shader != null:
+		for u in mat.shader.get_shader_uniform_list():
+			if str(u.get("name", "")) == "oscuridad_de_colores_seleccionados":
+				tiene_prop = true
+				break
+	var tw := boton.create_tween()
+	if tiene_prop:
+		var actual_var: Variant = mat.get_shader_parameter("oscuridad_de_colores_seleccionados")
+		var actual: float = float(actual_var) if actual_var != null else 1.0
+		tw.tween_method(func(v: float) -> void:
+			if is_instance_valid(mat):
+				mat.set_shader_parameter("oscuridad_de_colores_seleccionados", v)
+		, actual, valor, duracion)
 	else:
-		tween.tween_property(boton, "modulate", Color(valor_objetivo, valor_objetivo, valor_objetivo, 1.0), duracion)
+		tw.tween_property(boton, "modulate", Color(valor, valor, valor, 1.0), duracion)
