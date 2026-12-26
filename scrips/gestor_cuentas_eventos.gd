@@ -1,5 +1,12 @@
 extends Node
 
+class ConsolaOutputLogger extends Logger:
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String, _editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		var prefijo: String = "[ADVERTENCIA]" if error_type == ERROR_TYPE_WARNING else "[ERROR GODOT]"
+		print(prefijo, " ", file, ":", line, " @ ", function, "() -> ", code, " | ", rationale)
+
+var _logger_output: ConsolaOutputLogger
+
 const SUPABASE_URL: String = "https://sfhieydlysbepspgitdd.supabase.co"
 const SUPABASE_ANON_KEY: String = "sb_publishable_VOgQwV8huQtagh1XUS8QBQ_A7pkvC2Q"
 
@@ -27,6 +34,7 @@ var timer_polling: float = 0.0
 var capa_ui: CanvasLayer
 var btn_abrir_cuenta: Button
 var lbl_sala_hud: Label
+var btn_salir_sala_hud: Button
 var modal_cuenta: PanelContainer
 var input_usuario: LineEdit
 var input_clave: LineEdit
@@ -43,18 +51,49 @@ var evento_destacado_actual: Dictionary = {}
 var nodo_evento_personalizado: Node = null
 var id_evento_personalizado_activo: int = -1
 
+func _exit_tree() -> void:
+	if _logger_output != null:
+		OS.remove_logger(_logger_output)
+		_logger_output = null
+
 func _ready() -> void:
+	_logger_output = ConsolaOutputLogger.new()
+	OS.add_logger(_logger_output)
+	print("[CHEESE CLICKER] Consola de Output y diagnóstico de red activada.")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_cargar_sesion_local()
 	_construir_ui_cuenta_y_eventos()
 	get_tree().tree_changed.connect(_al_cambiar_escena)
 	call_deferred("_al_cambiar_escena")
 
-	if not refresh_token.is_empty():
+	if not access_token.is_empty() and _token_esta_expirado(access_token):
+		if not refresh_token.is_empty():
+			renovar_sesion_automatica()
+		else:
+			print("[CHEESE CLOUD] Sesión anterior expirada. Inicia sesión de nuevo.")
+			cerrar_sesion()
+	elif not refresh_token.is_empty():
 		renovar_sesion_automatica()
 	elif not access_token.is_empty():
 		sincronizar_perfil()
 	consultar_eventos_servidor()
+
+func _token_esta_expirado(jwt: String) -> bool:
+	if jwt.is_empty():
+		return true
+	var partes: PackedStringArray = jwt.split(".")
+	if partes.size() < 2:
+		return true
+	var b64: String = partes[1].replace("-", "+").replace("_", "/")
+	while b64.length() % 4 != 0:
+		b64 += "="
+	var raw: String = Marshalls.base64_to_utf8(b64)
+	var json_var: Variant = JSON.parse_string(raw)
+	if typeof(json_var) == TYPE_DICTIONARY and (json_var as Dictionary).has("exp"):
+		var exp_ts: int = int((json_var as Dictionary)["exp"])
+		var ahora_ts: int = int(Time.get_unix_time_from_system())
+		return ahora_ts >= (exp_ts - 30)
+	return false
 
 func _headers_auth() -> PackedStringArray:
 	var h: PackedStringArray = PackedStringArray([
@@ -62,7 +101,7 @@ func _headers_auth() -> PackedStringArray:
 		"Content-Type: application/json",
 		"Prefer: return=representation"
 	])
-	if not access_token.is_empty():
+	if not access_token.is_empty() and not _token_esta_expirado(access_token):
 		h.append("Authorization: Bearer " + access_token)
 	else:
 		h.append("Authorization: Bearer " + SUPABASE_ANON_KEY)
@@ -108,6 +147,7 @@ func registrar_cuenta(usuario: String, clave: String) -> void:
 			_notificar_cuenta(true, "¡Cuenta @" + nombre_usuario + " lista!")
 		else:
 			var err: String = str((data as Dictionary).get("msg", (data as Dictionary).get("error_description", "Error al registrar"))) if typeof(data) == TYPE_DICTIONARY else "Error de conexión"
+			print("[SUPABASE AUTH ERROR] code=", code, " -> ", resp_body.get_string_from_utf8())
 			_notificar_cuenta(false, err)
 	)
 	http.request(SUPABASE_URL + "/auth/v1/signup", _headers_auth(), HTTPClient.METHOD_POST, body)
@@ -137,6 +177,7 @@ func iniciar_sesion(usuario: String, clave: String) -> void:
 			sincronizar_perfil()
 			_notificar_cuenta(true, "¡Bienvenido @" + nombre_usuario + "!")
 		else:
+			print("[SUPABASE LOGIN ERROR] code=", code, " -> ", resp_body.get_string_from_utf8())
 			_notificar_cuenta(false, "Usuario o contraseña incorrectos")
 	)
 	http.request(SUPABASE_URL + "/auth/v1/token?grant_type=password", _headers_auth(), HTTPClient.METHOD_POST, body)
@@ -368,6 +409,25 @@ func _construir_ui_cuenta_y_eventos() -> void:
 	lbl_sala_hud.add_theme_font_size_override("font_size", 16)
 	lbl_sala_hud.add_theme_color_override("font_color", Color(0.45, 0.98, 0.65))
 	capa_ui.add_child(lbl_sala_hud)
+	btn_salir_sala_hud = Button.new()
+	btn_salir_sala_hud.anchor_left = 1.0
+	btn_salir_sala_hud.anchor_right = 1.0
+	btn_salir_sala_hud.offset_left = -135.0
+	btn_salir_sala_hud.offset_top = 44.0
+	btn_salir_sala_hud.offset_right = -18.0
+	btn_salir_sala_hud.offset_bottom = 72.0
+	btn_salir_sala_hud.text = "SALIR SALA"
+	btn_salir_sala_hud.visible = false
+	btn_salir_sala_hud.add_theme_font_override("font", FUENTE_LILITA)
+	btn_salir_sala_hud.add_theme_font_size_override("font_size", 13)
+	btn_salir_sala_hud.pressed.connect(func() -> void:
+		servidor_actual_id = ""
+		_limpiar_evento_personalizado()
+		consultar_eventos_servidor()
+		_actualizar_estado_ui_cuenta()
+	)
+	capa_ui.add_child(btn_salir_sala_hud)
+
 
 
 	panel_evento = PanelContainer.new()
@@ -542,6 +602,8 @@ func _actualizar_estado_ui_cuenta() -> void:
 	var conectado: bool = not access_token.is_empty() and not nombre_usuario.is_empty()
 	if lbl_sala_hud != null:
 		lbl_sala_hud.visible = not servidor_actual_id.is_empty()
+		if btn_salir_sala_hud != null:
+			btn_salir_sala_hud.visible = not servidor_actual_id.is_empty()
 		lbl_sala_hud.text = "🌐 SALA: " + servidor_actual_id
 	if btn_abrir_cuenta != null:
 		btn_abrir_cuenta.text = ("👤 @" + nombre_usuario) if conectado else "👤 INICIAR SESIÓN"
@@ -559,6 +621,8 @@ func _al_cambiar_escena() -> void:
 	var ruta: String = get_tree().current_scene.scene_file_path.to_lower()
 	if lbl_sala_hud != null:
 		lbl_sala_hud.visible = not servidor_actual_id.is_empty()
+		if btn_salir_sala_hud != null:
+			btn_salir_sala_hud.visible = not servidor_actual_id.is_empty()
 		lbl_sala_hud.text = "🌐 SALA: " + servidor_actual_id
 	if btn_abrir_cuenta != null:
 		btn_abrir_cuenta.visible = ("menuprincipal.tscn" in ruta)
@@ -608,6 +672,7 @@ func _ejecutar_evento_personalizable(ev_id: int, codigo_fuente: String) -> void:
 	script_dinamico.source_code = codigo_fuente
 	var err: Error = script_dinamico.reload()
 	if err != OK:
+		print("[ERROR EVENTO PERSONALIZABLE #", ev_id, "] Error de compilación GDScript: ", err)
 		push_warning("Error compilando Evento Personalizable #" + str(ev_id))
 		return
 

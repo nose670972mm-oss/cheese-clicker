@@ -37,6 +37,11 @@ var btn_enviar_chat: Button
 var btn_toggle_chat: Button
 var chat_minimizado: bool = false
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+		if not sala_conectada.is_empty():
+			desconectar_de_sala()
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_construir_ui_sala()

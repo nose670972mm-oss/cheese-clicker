@@ -73,6 +73,7 @@ func _cargar_servidores() -> void:
 				if typeof(srv) == TYPE_DICTIONARY:
 					_agregar_fila_servidor(srv as Dictionary)
 		else:
+			print("[SERVIDORES LISTAR ERROR] code=", code, " -> ", resp_body.get_string_from_utf8())
 			lbl_estado.text = "ERROR cargando servidores (Revisa la conexion con Supabase)"
 	)
 	http.request(url, gce.call("_headers_auth"), HTTPClient.METHOD_GET)
@@ -160,6 +161,7 @@ func _on_crear_sala() -> void:
 			_intentar_entrar_servidor(codigo)
 		else:
 			var err_txt: String = resp_body.get_string_from_utf8()
+			print("[SERVIDORES CREAR ERROR] code=", code, " -> ", err_txt)
 			lbl_estado.text = "ERROR (%d): %s" % [code, err_txt.left(90)]
 	)
 	http.request(str(gce.get("SUPABASE_URL")) + "/rest/v1/servidores", gce.call("_headers_auth"), HTTPClient.METHOD_POST, body)
