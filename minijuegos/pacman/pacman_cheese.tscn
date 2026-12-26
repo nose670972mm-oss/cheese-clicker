@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://d0qfh4anfrpfc"]
+
+[ext_resource type="Script" uid="uid://d2k2oqv0tj1od" path="res://minijuegos/pacman/pacman_cheese.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://kwem3e8j53ud" path="res://minijuegos/shaders/arcade_cabina.gdshader" id="2_arcade"]
+[ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="3_cheese"]
+[ext_resource type="FontFile" uid="uid://d5qtg3sohxf3" path="res://fonts/lilita-one.regular.ttf" id="4_lilita"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Cabina"]
+shader = ExtResource("2_arcade")
+shader_parameter/es_crt = false
+shader_parameter/intensidad_scanlines = 0.14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Marquee"]
+bg_color = Color(0.14, 0.06, 0.24, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.82, 0.18, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+shadow_color = Color(1, 0.78, 0.12, 0.35)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BiselMonitor"]
+bg_color = Color(0.03, 0.03, 0.05, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.18, 0.2, 0.28, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="ShaderMaterial" id="Mat_CRT"]
+shader = ExtResource("2_arcade")
+shader_parameter/es_crt = true
+shader_parameter/intensidad_scanlines = 0.14
+
+[node name="CheesePacman" type="Control" unique_id=1537984582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="FondoSalonArcade" type="ColorRect" parent="." unique_id=309756254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.02, 0.07, 1)
+
+[node name="CarcasaMaquina" type="ColorRect" parent="." unique_id=1252355637]
+material = SubResource("Mat_Cabina")
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_right = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BordeNeonIzq" type="ColorRect" parent="CarcasaMaquina" unique_id=692823189]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 8.0
+grow_vertical = 2
+color = Color(1, 0.8, 0.16, 1)
+
+[node name="BordeNeonDer" type="ColorRect" parent="CarcasaMaquina" unique_id=1565164778]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+grow_horizontal = 0
+grow_vertical = 2
+color = Color(1, 0.8, 0.16, 1)
+
+[node name="LayoutCabina" type="VBoxContainer" parent="CarcasaMaquina" unique_id=886473009]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 10.0
+offset_right = -18.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Marquesina" type="PanelContainer" parent="CarcasaMaquina/LayoutCabina" unique_id=1316857804]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Marquee")
+
+[node name="LblMarquesina" type="Label" parent="CarcasaMaquina/LayoutCabina/Marquesina" unique_id=99324304]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.85, 0.22, 0.05, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_cheese")
+theme_override_font_sizes/font_size = 30
+text = "★ CHEESE PAC-MAN ARCADE ★"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUD" type="CenterContainer" parent="CarcasaMaquina/LayoutCabina" unique_id=1104873799]
+layout_mode = 2
+
+[node name="LblInfo" type="Label" parent="CarcasaMaquina/LayoutCabina/HUD" unique_id=2042614222]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 17
+text = "1UP: 0   |   HIGH SCORE: 0"
+
+[node name="BiselMonitor" type="PanelContainer" parent="CarcasaMaquina/LayoutCabina" unique_id=1512437862]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_BiselMonitor")
+
+[node name="CentroTablero" type="CenterContainer" parent="CarcasaMaquina/LayoutCabina/BiselMonitor" unique_id=813379773]
+layout_mode = 2
+
+[node name="Tablero" type="Control" parent="CarcasaMaquina/LayoutCabina/BiselMonitor/CentroTablero" unique_id=984139331]
+layout_mode = 2
+
+[node name="CristalCRT" type="ColorRect" parent="CarcasaMaquina/LayoutCabina/BiselMonitor" unique_id=1231587199]
+material = SubResource("Mat_CRT")
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanelMandosArcade" type="Control" parent="CarcasaMaquina/LayoutCabina" unique_id=1856650048]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+
+[node name="PanelFin" type="PanelContainer" parent="." unique_id=1826574984]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -245.0
+offset_top = -170.0
+offset_right = 245.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margen" type="MarginContainer" parent="PanelFin" unique_id=306623554]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PanelFin/Margen" unique_id=582636791]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LblTitulo" type="Label" parent="PanelFin/Margen/VBox" unique_id=232926157]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_fonts/font = ExtResource("3_cheese")
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="LblDetalle" type="Label" parent="PanelFin/Margen/VBox" unique_id=1551702208]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="Botones" type="HBoxContainer" parent="PanelFin/Margen/VBox" unique_id=571625256]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnReintentar" type="Button" parent="PanelFin/Margen/VBox/Botones" unique_id=1797265278]
+custom_minimum_size = Vector2(165, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lilita")
+text = "INSERT COIN"
+
+[node name="BtnVolver" type="Button" parent="PanelFin/Margen/VBox/Botones" unique_id=1581982353]
+custom_minimum_size = Vector2(165, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lilita")
+text = "SALIR"

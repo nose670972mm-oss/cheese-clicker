@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://b6xc1oodohfxt"]
 
-[ext_resource type="Script" uid="uid://daoy6c8tx7y1c" path="res://scrips/menu_ajustes.gd" id="1_script"]
-[ext_resource type="Shader" uid="uid://bi072ttxk3es0" path="res://shaders/ventana queso.gdshader" id="2_kn0t5"]
-[ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="3_5u3jf"]
-[ext_resource type="Shader" uid="uid://c2t2skl0hie6y" path="res://shaders/botones.gdshader" id="4_wgh3o"]
+[ext_resource type="Script" path="res://scrips/menu_ajustes.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/ventana queso.gdshader" id="2_kn0t5"]
+[ext_resource type="FontFile" path="res://fonts/cheese/Cheese-Regular.otf" id="3_5u3jf"]
+[ext_resource type="FontFile" path="res://fonts/lilita-one.regular.ttf" id="4_lilita"]
+[ext_resource type="Shader" path="res://shaders/botones.gdshader" id="5_wgh3o"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5kyk"]
 shader = ExtResource("2_kn0t5")
-shader_parameter/color_fondo = Color(0.24, 0.14, 0.05, 0.94)
+shader_parameter/color_fondo = Color(0.24, 0.14, 0.05, 0.95)
 shader_parameter/color_onda_interna = Color(0.32, 0.2, 0.07, 0.96)
 shader_parameter/color_agujero_patron = Color(0.16, 0.09, 0.03, 1)
 shader_parameter/color_borde = Color(0.98, 0.8, 0.22, 1)
@@ -18,32 +19,41 @@ shader_parameter/velocidad_brillo = 0.6
 shader_parameter/opacidad_firma = 0.85
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.24, 0.14, 0.05, 0.96)
+bg_color = Color(0.22, 0.12, 0.04, 0.97)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
-border_color = Color(0.96, 0.78, 0.22, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.5)
-shadow_size = 12
+border_color = Color(0.98, 0.8, 0.22, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 16
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hkosw"]
-shader = ExtResource("4_wgh3o")
+[sub_resource type="ShaderMaterial" id="Mat_BtnDorado"]
+shader = ExtResource("5_wgh3o")
 shader_parameter/calidad = 2
-shader_parameter/color_queso_arriba = Color(0.9882353, 0.29411766, 0.8039216, 1)
-shader_parameter/color_queso_abajo = Color(0.8784314, 0.17254902, 0.49019608, 1)
-shader_parameter/color_agujero = Color(0.6784314, 0.10980392, 0.5411765, 1)
-shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.6)
-shader_parameter/escala_agujeros = 2.8
-shader_parameter/semilla_queso = 15.0
-shader_parameter/velocidad_destello = 1.4
-shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+shader_parameter/color_queso_arriba = Color(0.99, 0.84, 0.25, 1)
+shader_parameter/color_queso_abajo = Color(0.88, 0.64, 0.12, 1)
+shader_parameter/color_agujero = Color(0.68, 0.42, 0.05, 1)
 
-[node name="MenuAjustes" type="Control" unique_id=1273274952]
+[sub_resource type="ShaderMaterial" id="Mat_BtnAzul"]
+shader = ExtResource("5_wgh3o")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.44, 0.84, 1, 1)
+shader_parameter/color_queso_abajo = Color(0.04, 0.65, 0.95, 1)
+shader_parameter/color_agujero = Color(0.05, 0.42, 0.72, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnRojo"]
+shader = ExtResource("5_wgh3o")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.99, 0.29, 0.25, 1)
+shader_parameter/color_queso_abajo = Color(0.85, 0.05, 0.12, 1)
+shader_parameter/color_agujero = Color(0.65, 0.0, 0.05, 1)
+
+[node name="MenuAjustes" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,16 +62,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="FondoOscuro" type="ColorRect" parent="." unique_id=146422117]
+[node name="FondoOscuro" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.08, 0.05, 0.02, 0.75)
+color = Color(0.06, 0.03, 0.01, 0.8)
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=829343440]
+[node name="Panel" type="PanelContainer" parent="."]
 material = SubResource("ShaderMaterial_h5kyk")
 layout_mode = 1
 anchors_preset = 8
@@ -69,88 +79,179 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -205.0
-offset_right = 250.0
-offset_bottom = 205.0
+offset_left = -310.0
+offset_top = -275.0
+offset_right = 310.0
+offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Margen" type="MarginContainer" parent="Panel" unique_id=1555564043]
+[node name="Margen" type="MarginContainer" parent="Panel"]
 layout_mode = 2
 theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 24
+theme_override_constants/margin_top = 22
 theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_bottom = 22
 
-[node name="Lista" type="VBoxContainer" parent="Panel/Margen" unique_id=1563352798]
+[node name="Lista" type="VBoxContainer" parent="Panel/Margen"]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 14
 alignment = 1
 
-[node name="Titulo" type="Label" parent="Panel/Margen/Lista" unique_id=917054867]
+[node name="Titulo" type="Label" parent="Panel/Margen/Lista"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_colors/font_color = Color(1, 0.9, 0.25, 1)
 theme_override_fonts/font = ExtResource("3_5u3jf")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 34
 text = "AJUSTES"
 horizontal_alignment = 1
 
-[node name="FilaGraficos" type="HBoxContainer" parent="Panel/Margen/Lista" unique_id=443077389]
+[node name="FilaGraficos" type="HBoxContainer" parent="Panel/Margen/Lista"]
 layout_mode = 2
 
-[node name="LblGraficos" type="Label" parent="Panel/Margen/Lista/FilaGraficos" unique_id=704779297]
+[node name="LblGraficos" type="Label" parent="Panel/Margen/Lista/FilaGraficos"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 17
 text = "Calidad Gráfica:"
 
-[node name="OpcionGraficos" type="OptionButton" parent="Panel/Margen/Lista/FilaGraficos" unique_id=826447369]
-custom_minimum_size = Vector2(220, 0)
+[node name="OpcionGraficos" type="OptionButton" parent="Panel/Margen/Lista/FilaGraficos"]
+custom_minimum_size = Vector2(240, 36)
 layout_mode = 2
 
-[node name="FilaVolumen" type="HBoxContainer" parent="Panel/Margen/Lista" unique_id=2034687112]
+[node name="FilaVolumen" type="HBoxContainer" parent="Panel/Margen/Lista"]
 layout_mode = 2
 
-[node name="LblVolumen" type="Label" parent="Panel/Margen/Lista/FilaVolumen" unique_id=23397283]
+[node name="LblVolumen" type="Label" parent="Panel/Margen/Lista/FilaVolumen"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Volumen Audio:"
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 17
+text = "Volumen General:"
 
-[node name="SliderVolumen" type="HSlider" parent="Panel/Margen/Lista/FilaVolumen" unique_id=1240736259]
-custom_minimum_size = Vector2(220, 0)
+[node name="SliderVolumen" type="HSlider" parent="Panel/Margen/Lista/FilaVolumen"]
+custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 size_flags_vertical = 4
 max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="FilaIdioma" type="HBoxContainer" parent="Panel/Margen/Lista" unique_id=1784592011]
+[node name="FilaMusica" type="HBoxContainer" parent="Panel/Margen/Lista"]
 layout_mode = 2
 
-[node name="LblIdioma" type="Label" parent="Panel/Margen/Lista/FilaIdioma" unique_id=1784592012]
+[node name="LblMusica" type="Label" parent="Panel/Margen/Lista/FilaMusica"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 17
+text = "Volumen Música:"
+
+[node name="SliderMusica" type="HSlider" parent="Panel/Margen/Lista/FilaMusica"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="FilaIdioma" type="HBoxContainer" parent="Panel/Margen/Lista"]
+layout_mode = 2
+
+[node name="LblIdioma" type="Label" parent="Panel/Margen/Lista/FilaIdioma"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 17
 text = "Idioma:"
 
-[node name="OpcionIdioma" type="OptionButton" parent="Panel/Margen/Lista/FilaIdioma" unique_id=1784592013]
-custom_minimum_size = Vector2(220, 0)
+[node name="OpcionIdioma" type="OptionButton" parent="Panel/Margen/Lista/FilaIdioma"]
+custom_minimum_size = Vector2(240, 36)
 layout_mode = 2
 
-[node name="CheckPantallaCompleta" type="CheckButton" parent="Panel/Margen/Lista" unique_id=1572752074]
+[node name="FilaToggles" type="HBoxContainer" parent="Panel/Margen/Lista"]
 layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CheckPantallaCompleta" type="CheckButton" parent="Panel/Margen/Lista/FilaToggles"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 16
 text = "Pantalla Completa"
 
-[node name="BtnCerrar" type="Button" parent="Panel/Margen/Lista" unique_id=1603966001]
-material = SubResource("ShaderMaterial_hkosw")
-custom_minimum_size = Vector2(150, 44)
+[node name="CheckMostrarFPS" type="CheckButton" parent="Panel/Margen/Lista/FilaToggles"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 16
+text = "Mostrar FPS"
+
+[node name="CheckMandoLED" type="CheckButton" parent="Panel/Margen/Lista"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 16
+button_pressed = true
+text = "Vibración y Luz LED Cheese (Mando PS5/PS4)"
+
+[node name="FilaUtilidades" type="HBoxContainer" parent="Panel/Margen/Lista"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnVerTutorial" type="Button" parent="Panel/Margen/Lista/FilaUtilidades"]
+material = SubResource("Mat_BtnAzul")
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.08, 0.01, 1)
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 16
+text = "VER TUTORIAL"
+
+[node name="BtnGuardarAhora" type="Button" parent="Panel/Margen/Lista/FilaUtilidades"]
+material = SubResource("Mat_BtnDorado")
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.1, 0.01, 1)
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 16
+text = "GUARDAR YA"
+
+[node name="BtnReiniciarPartida" type="Button" parent="Panel/Margen/Lista/FilaUtilidades"]
+material = SubResource("Mat_BtnRojo")
+custom_minimum_size = Vector2(185, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.05, 0.02, 1)
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 16
+text = "BORRAR PARTIDA"
+
+[node name="LblFeedbackAjustes" type="Label" parent="Panel/Margen/Lista"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.55, 1)
+theme_override_fonts/font = ExtResource("4_lilita")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="BtnCerrar" type="Button" parent="Panel/Margen/Lista"]
+material = SubResource("Mat_BtnRojo")
+custom_minimum_size = Vector2(180, 46)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.3372549, 0.17254902, 0, 1)
+theme_override_colors/font_color = Color(0.2, 0.05, 0.02, 1)
 theme_override_fonts/font = ExtResource("3_5u3jf")
+theme_override_font_sizes/font_size = 20
 text = "CERRAR"
 
 [connection signal="item_selected" from="Panel/Margen/Lista/FilaGraficos/OpcionGraficos" to="." method="_on_opcion_graficos_item_selected"]
 [connection signal="value_changed" from="Panel/Margen/Lista/FilaVolumen/SliderVolumen" to="." method="_on_slider_volumen_value_changed"]
-[connection signal="toggled" from="Panel/Margen/Lista/CheckPantallaCompleta" to="." method="_on_check_pantalla_completa_toggled"]
+[connection signal="value_changed" from="Panel/Margen/Lista/FilaMusica/SliderMusica" to="." method="_on_slider_musica_value_changed"]
+[connection signal="toggled" from="Panel/Margen/Lista/FilaToggles/CheckPantallaCompleta" to="." method="_on_check_pantalla_completa_toggled"]
+[connection signal="toggled" from="Panel/Margen/Lista/FilaToggles/CheckMostrarFPS" to="." method="_on_check_mostrar_fps_toggled"]
+[connection signal="toggled" from="Panel/Margen/Lista/CheckMandoLED" to="." method="_on_check_mando_led_toggled"]
+[connection signal="pressed" from="Panel/Margen/Lista/FilaUtilidades/BtnVerTutorial" to="." method="_on_btn_ver_tutorial_pressed"]
+[connection signal="pressed" from="Panel/Margen/Lista/FilaUtilidades/BtnGuardarAhora" to="." method="_on_btn_guardar_ahora_pressed"]
+[connection signal="pressed" from="Panel/Margen/Lista/FilaUtilidades/BtnReiniciarPartida" to="." method="_on_btn_reiniciar_partida_pressed"]
 [connection signal="pressed" from="Panel/Margen/Lista/BtnCerrar" to="." method="_on_btn_cerrar_pressed"]

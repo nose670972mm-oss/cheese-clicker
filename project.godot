@@ -19,6 +19,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+ControlesMoviles="*res://scrips/controles_moviles.gd"
+
+EventoFantasmas="*res://scrips/evento_fantasmas.gd"
+GestorPausa="*res://scrips/gestor_pausa.gd"
+GestorMando="*res://scrips/gestor_mando.gd"
+PulidoMenus="*res://scrips/pulido_menus.gd"
 HUDDivisas="*res://scrips/hud_divisas.gd"
 GestorFinales="*res://scrips/gestor_finales.gd"
 GestorMusica="*res://scrips/gestor_musica.gd"

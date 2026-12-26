@@ -217,6 +217,22 @@ text = "SALIR"
 visible = false
 layout_mode = 1
 
+[node name="BtnNoticias" type="Button" parent="." unique_id=1296757027]
+material = SubResource("ShaderMaterial_btn_ajustes")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -188.0
+offset_top = 24.0
+offset_right = -18.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("6_8sm2s")
+theme_override_font_sizes/font_size = 18
+text = "NOTICIAS"
+
 [connection signal="pressed" from="VBoxContainer/BtnSkins" to="." method="_on_btn_skins_pressed"]
 [connection signal="pressed" from="VBoxContainer/BtnMinijuegos" to="." method="_on_btn_minijuegos_pressed"]
 [connection signal="pressed" from="PanelProgreso/BtnLogros" to="." method="_on_btn_logros_pressed"]
@@ -224,3 +240,4 @@ layout_mode = 1
 [connection signal="pressed" from="ContenedorMenu/BtnJugar" to="." method="_on_btn_jugar_pressed"]
 [connection signal="pressed" from="ContenedorMenu/BtnAjustes" to="." method="_on_btn_ajustes_pressed"]
 [connection signal="pressed" from="ContenedorMenu/BtnSalir" to="." method="_on_btn_salir_pressed"]
+[connection signal="pressed" from="BtnNoticias" to="." method="_on_btn_noticias_pressed"]

@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 		Input.is_key_pressed(KEY_SPACE)
 		or Input.is_key_pressed(KEY_W)
 		or Input.is_key_pressed(KEY_UP)
-		or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		or (get_node_or_null("/root/ControlesMoviles") != null and bool(get_node("/root/ControlesMoviles").get("sonic_saltar"))) or _mando_salto_presionado()
 	)
 	var jump_pressed: bool = salto_actual and not salto_presionado_antes
 	var jump_released: bool = not salto_actual and salto_presionado_antes
@@ -46,6 +46,7 @@ func _process(delta: float) -> void:
 	var holding_down: bool = (
 		Input.is_key_pressed(KEY_S)
 		or Input.is_key_pressed(KEY_DOWN)
+		or (get_node_or_null("/root/ControlesMoviles") != null and bool(get_node("/root/ControlesMoviles").get("sonic_rodar"))) or _mando_rodar_presionado()
 	)
 	var down_just_pressed: bool = holding_down and not abajo_presionado_antes
 	abajo_presionado_antes = holding_down
@@ -120,3 +121,22 @@ func morir() -> void:
 	if anim != null:
 		anim.play("fall")
 		anim.speed_scale = 1.0
+
+func _obtener_id_mando_activo() -> int:
+	var gm: Node = get_node_or_null("/root/GestorMando")
+	if gm != null and int(gm.get("mando_activo")) >= 0:
+		return int(gm.get("mando_activo"))
+	var lista: Array[int] = Input.get_connected_joypads()
+	return lista[0] if lista.size() > 0 else -1
+
+func _mando_salto_presionado() -> bool:
+	var dev: int = _obtener_id_mando_activo()
+	if dev < 0:
+		return false
+	return Input.is_joy_button_pressed(dev, JOY_BUTTON_A) or Input.get_joy_axis(dev, JOY_AXIS_TRIGGER_RIGHT) > 0.4
+
+func _mando_rodar_presionado() -> bool:
+	var dev: int = _obtener_id_mando_activo()
+	if dev < 0:
+		return false
+	return Input.is_joy_button_pressed(dev, JOY_BUTTON_B) or Input.get_joy_axis(dev, JOY_AXIS_TRIGGER_LEFT) > 0.4

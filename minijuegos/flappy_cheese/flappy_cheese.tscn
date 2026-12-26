@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minijuegos/flappy_cheese/flappy_cheese.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://fonts/cheese/Cheese-Regular.otf" id="2_cheese"]
+[ext_resource type="FontFile" path="res://fonts/lilita-one.regular.ttf" id="3_lilita"]
+
+[node name="FlappyCheese" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Lienzo" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HUD" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 16.0
+offset_bottom = 54.0
+grow_horizontal = 2
+
+[node name="LblInfo" type="Label" parent="HUD"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.30, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.08, 0.01, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_lilita")
+theme_override_font_sizes/font_size = 24
+text = "FLAPPY CHEESE"
+
+[node name="PanelFin" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -160.0
+offset_right = 230.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margen" type="MarginContainer" parent="PanelFin"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PanelFin/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LblTitulo" type="Label" parent="PanelFin/Margen/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_cheese")
+theme_override_font_sizes/font_size = 32
+text = "¡CHOCASTE!"
+horizontal_alignment = 1
+
+[node name="LblDetalle" type="Label" parent="PanelFin/Margen/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lilita")
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="Botones" type="HBoxContainer" parent="PanelFin/Margen/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnReintentar" type="Button" parent="PanelFin/Margen/VBox/Botones"]
+custom_minimum_size = Vector2(155, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lilita")
+text = "REINTENTAR"
+
+[node name="BtnVolver" type="Button" parent="PanelFin/Margen/VBox/Botones"]
+custom_minimum_size = Vector2(155, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lilita")
+text = "MINIJUEGOS"

@@ -28,7 +28,7 @@ func _ready() -> void:
 	btn_borrar_todo.pressed.connect(_borrar_todos_los_guardados)
 	btn_dar_quesos.pressed.connect(func() -> void: _inyectar_quesos(1_000_000.0))
 	btn_dar_decillon.pressed.connect(func() -> void: _inyectar_quesos(1e33))
-	btn_volver.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://esenas/menu_principal.tscn"))
+	btn_volver.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://esenas/MenuPrincipal.tscn"))
 
 func _verificar_clave() -> void:
 	if input_pass.text.strip_edges() == CLAVE_DEBUG:

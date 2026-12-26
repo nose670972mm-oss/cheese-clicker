@@ -9,6 +9,13 @@ const SCRIPT_EXTRAS_MENU: GDScript = preload("res://scrips/sistemas_extra.gd")
 @onready var btn_minijuegos: Button = get_node_or_null("VBoxContainer/BtnMinijuegos") as Button
 
 func _ready() -> void:
+	var cfg_tut: ConfigFile = ConfigFile.new()
+	var visto: bool = false
+	if FileAccess.file_exists("user://partida.cfg") and cfg_tut.load("user://partida.cfg") == OK:
+		visto = bool(cfg_tut.get_value("ajustes", "tutorial_visto", false))
+	if not visto:
+		get_tree().change_scene_to_file.call_deferred("res://esenas/tutorial_inicio.tscn")
+		return
 	titulo.pivot_offset = titulo.size / 2.0
 	var tween_titulo: Tween = create_tween().set_loops()
 	tween_titulo.tween_property(titulo, "scale", Vector2(1.06, 1.06), 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -72,7 +79,7 @@ func _actualizar_contador_logros() -> void:
 		btn_stats_menu.text = tr("ESTADÍSTICAS")
 
 func _on_btn_minijuegos_pressed() -> void:
-	get_tree().change_scene_to_file("res://minijuegos/esenas/minijuegos.tscn")
+	get_tree().change_scene_to_file("res://esenas/minijuegos.tscn")
 
 func _on_btn_logros_pressed() -> void:
 	get_tree().change_scene_to_file("res://esenas/logros.tscn")
@@ -91,3 +98,6 @@ func _on_btn_salir_pressed() -> void:
 
 func _on_btn_skins_pressed() -> void:
 	get_tree().change_scene_to_file("res://esenas/tienda_skins.tscn")
+
+func _on_btn_noticias_pressed() -> void:
+	get_tree().change_scene_to_file("res://esenas/noticias.tscn")

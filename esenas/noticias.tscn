@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://de56eu1kgk7q7"]
+
+[ext_resource type="Script" uid="uid://mgmgtp7n23j4" path="res://scrips/pantalla_noticias.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://baj33fa7wru71" path="res://shaders/fondo menu.gdshader" id="2_fondo"]
+[ext_resource type="Shader" uid="uid://c2t2skl0hie6y" path="res://shaders/botones.gdshader" id="3_btn"]
+[ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="4_cheese"]
+[ext_resource type="FontFile" uid="uid://d5qtg3sohxf3" path="res://fonts/lilita-one.regular.ttf" id="5_lilita"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Fondo"]
+shader = ExtResource("2_fondo")
+shader_parameter/calidad = 2
+shader_parameter/color_queso = Color(1, 0.79, 0.16, 1)
+shader_parameter/color_sombra_hueco = Color(0.9, 0.56, 0.06, 1)
+shader_parameter/color_fondo_hueco = Color(0.97, 0.68, 0.11, 1)
+shader_parameter/color_rayo_sutil = Color(1, 0.9, 0.45, 0.12)
+shader_parameter/escala_patron = 3.6
+shader_parameter/velocidad_movimiento = 0.06
+shader_parameter/direccion_sombra = Vector2(0.045, 0.055)
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnRecargar"]
+shader = ExtResource("3_btn")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.44, 0.84, 1, 1)
+shader_parameter/color_queso_abajo = Color(0.04, 0.65, 0.95, 1)
+shader_parameter/color_agujero = Color(0.05, 0.42, 0.72, 1)
+shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[sub_resource type="ShaderMaterial" id="Mat_BtnVolver"]
+shader = ExtResource("3_btn")
+shader_parameter/calidad = 2
+shader_parameter/color_queso_arriba = Color(0.99, 0.28, 0.25, 1)
+shader_parameter/color_queso_abajo = Color(0.85, 0.05, 0.12, 1)
+shader_parameter/color_agujero = Color(0.65, 0, 0.05, 1)
+shader_parameter/color_destello = Color(1, 0.98, 0.85, 0.6)
+shader_parameter/escala_agujeros = 2.8
+shader_parameter/semilla_queso = 15.0
+shader_parameter/velocidad_destello = 1.4
+shader_parameter/oscuridad_de_colores_seleccionados = 1.0
+
+[node name="EscenaNoticias" type="Control" unique_id=1677869001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+supabase_url = "https://sfhieydlysbepspgitdd.supabase.co"
+supabase_anon_key = "sb_publishable_VOgQwV8huQtagh1XUS8QBQ_A7pkvC2Q"
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=254782158]
+material = SubResource("Mat_Fondo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenedor" type="VBoxContainer" parent="." unique_id=1394414454]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = 32.0
+offset_right = -80.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="Contenedor" unique_id=13420503]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.12, 0.02, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_cheese")
+theme_override_font_sizes/font_size = 48
+text = "NOTICIAS"
+horizontal_alignment = 1
+
+[node name="LblEstado" type="Label" parent="Contenedor" unique_id=101169439]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 20
+text = "Cargando noticias..."
+horizontal_alignment = 1
+
+[node name="ScrollNoticias" type="ScrollContainer" parent="Contenedor" unique_id=1354175207]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListaNoticias" type="VBoxContainer" parent="Contenedor/ScrollNoticias" unique_id=2036772029]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="BotonesInferiores" type="HBoxContainer" parent="Contenedor" unique_id=1405711951]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BtnRecargar" type="Button" parent="Contenedor/BotonesInferiores" unique_id=1393835357]
+material = SubResource("Mat_BtnRecargar")
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 20
+text = "RECARGAR"
+
+[node name="BtnVolver" type="Button" parent="Contenedor/BotonesInferiores" unique_id=819645614]
+material = SubResource("Mat_BtnVolver")
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23, 0.12, 0.02, 1)
+theme_override_fonts/font = ExtResource("5_lilita")
+theme_override_font_sizes/font_size = 20
+text = "MENÚ"
