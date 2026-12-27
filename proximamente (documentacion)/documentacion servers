@@ -1,0 +1,88 @@
+
+1. Arquitectura General del Sistema
+
+El ecosistema online funciona sobre Supabase (PostgreSQL + Auth + Storage + Realtime WebSockets) y se divide en 3 scripts Autoload en Godot 4 más un Panel Web de Administración:
+
+Componente	Archivo	Función Principal
+Gestor de Cuentas y Eventos	scrips/gestor_cuentas_eventos.gd	Maneja registro/inicio de sesión (Auth), renovación automática de tokens (JWT), sincronización de perfil en la nube, lectura de eventos activos y compilación en vivo de Eventos Personalizables (GDScript).
+Multijugador de Sala	scrips/multijugador_sala.gd	Conecta por WebSocket (Supabase Realtime) a la sala actual, sincroniza cursores, actividad y quesos en vivo (máx. 4 jugadores), gestiona el chat moderado, regalos, choques de quesos y aplica sanciones en tiempo real.
+Pantalla de Servidores	scrips/pantalla_servidores.gd + esenas/servidores.tscn	Lista las salas abiertas (public.servidores), permite crear nuevas salas con código único, verifica si el jugador tiene un baneo activo antes de entrar y controla el acceso/salida.
+LiveOps Studio (Web)	panel_admin_cheese.html	Panel externo para administradores (Isaias y Alien Dev) para publicar noticias con imágenes, lanzar eventos globales o por sala, inyectar scripts GDScript en vivo y auditar/moderar el chat.
+
+1. Arquitectura General del SistemaExportar a Hojas de cálculo
+
+2. Base de Datos y Seguridad en Supabase
+
+
+Tablas Principales
+
+1. public.perfiles_jugadores
+	• id (UUID): Vinculado a auth.users(id).
+	• nombre_usuario (TEXT): Identificador único del jugador (@usuario).
+	• skins_exclusivas (JSONB): Lista permanente de skins ganadas en eventos.
+	• eventos_canjeados (JSONB): IDs de eventos ya reclamados (evita duplicados).
+	• monedas_queso / diamantes_queso / quesos_totales: Respaldo de divisas.
+	• es_admin (BOOLEAN): Otorga permisos de moderación y comandos especiales en sala.
+2. public.servidores
+	• id (TEXT PK): Código único de la sala (ej. SALA_OMEGA).
+	• nombre (TEXT): Nombre visible en el listado.
+	• jugadores_activos (INT) y max_jugadores (INT, por defecto 4).
+	• abierto (BOOLEAN): Indica si acepta jugadores.
+3. public.chat_salas
+	• Registra todos los mensajes enviados (servidor_id, usuario, mensaje, creado_en) para persistencia al entrar a una sala y auditoría administrativa.
+4. public.eventos_servidor
+	• servidor_id (TEXT NULL): Si es NULL, el evento es global; si tiene código, solo afecta a esa sala.
+	• instruccion_json (JSONB): Define la acción (canje_exclusivo, multiplicador, cambiar_escena, evento_personalizable).
+	• activo (BOOLEAN) y termina_en (TIMESTAMPTZ).
+5. public.sanciones_usuarios
+	• Almacena sanciones temporales (tipo: 'ban' o 'mute'), usuario_objetivo, motivo, activa y expira_en.
+
+Funciones Seguras en Servidor (RPC con SECURITY DEFINER)
+
+• canjear_evento_servidor(p_evento_id): Valida con el reloj del servidor (NOW() <= termina_en) que el evento no haya expirado y guarda la skin y divisas directamente en el perfil del jugador.
+• cambiar_aforo_servidor(p_servidor_id, p_delta): Suma o resta jugadores respetando el límite 0..4. Si el aforo llega a 0, elimina automáticamente la sala y su historial de chat.
+• aplicar_sancion_admin(p_usuario, p_tipo, p_minutos, p_motivo): Verifica que es_admin = true y registra un ban o mute temporal.
+• finalizar_evento_servidor(p_evento_id): Desactiva un evento específico o todos los activos (NULL).
+
+3. Protocolo en Tiempo Real (WebSockets / Supabase Realtime)
+
+Al entrar en una sala (servidor_actual_id), MultijugadorSala abre conexión hacia wss://sfhieydlysbepspgitdd.supabase.co/realtime/v1/websocket y se suscribe al canal realtime:sala_<ID_SALA>.
+
+Evento Broadcast	Frecuencia / Disparo	Datos Transmitidos y Efecto Visual
+cursor_estado	Cada 0.08s (~12 Hz)	Envía coordenadas normalizadas (nx, ny), acción actual (Pac-Man, Sonic, Clics, Pausa), quesos actuales y estado admin. Dibuja el cursor remoto, la etiqueta de estado y el mini-queso del compañero en la columna derecha.
+clic_queso	Al hacer clic izquierdo	Activa el rebote del mini-queso del compañero, onda dorada en su cursor, suma al contador cooperativo de sala y detecta Choque de Quesos (<= 350ms entre dos jugadores -> +25 quesos para ambos).
+chat_mensaje	Al enviar texto/emoji	Muestra el mensaje en el chat tras pasar el filtro de moderación. Si es 🧀, 🔥 o 👑, lanza el emoji gigante flotando por la pantalla.
+escribiendo	Al teclear en chat	Muestra ✍️ @usuario está escribiendo... durante 2 segundos.
+regalo_quesos	Comando /regalar	Transfiere quesos locales al jugador destino en la sala.
+anuncio_admin	Comando /anuncio	Despliega un banner dorado central con alerta sonora para toda la sala.
+limpiar_chat	Comando /limpiar	Vacía el historial visual del chat en todos los clientes de la sala.
+sancion_aplicada	Comando /ban o /mute	Notifica la sanción en el chat y fuerza al usuario afectado a recargar sus permisos (expulsándolo si es ban).
+
+3. Protocolo en Tiempo Real (WebSockets / Supabase Realtime)Exportar a Hojas de cálculo
+
+4. Comandos de Chat y Moderación
+
+
+Comandos para Todos los Jugadores
+
+• /regalar @usuario cantidad: Descuenta esa cantidad de tus quesos y se la envía al jugador indicado en la sala.
+• /ver @usuario: Muestra en el chat los quesos actuales y la actividad de ese compañero.
+
+Comandos Exclusivos de Administradores (es_admin = true)
+
+• /anuncio mensaje: Muestra un cartel dorado gigante en el centro de la pantalla de toda la sala.
+• /limpiar: Borra los mensajes visibles en el chat de todos los conectados.
+• /mute @usuario minutos motivo: Silencia el chat del usuario durante los minutos indicados.
+• /ban @usuario minutos motivo: Expulsa al usuario de la sala y le bloquea la entrada a cualquier servidor hasta que expire el tiempo.
+
+Filtro Automático de Moderación (_moderar_texto)
+
+• Censura automáticamente cualquier secuencia de 4 o más dígitos seguidos (\d{4,} -> [###]) para evitar intercambio de teléfonos o datos personales.
+• Reemplaza insultos y palabras prohibidas por asteriscos (****) antes de mostrarlos o guardarlos en Supabase.
+
+5. Eventos Personalizables (GDScript Dinámico en Vivo)
+
+Desde panel_admin_cheese.html, los administradores pueden enviar código GDScript puro (accion: "evento_personalizable"). Cuando GestorCuentasEventos lo detecta:
+1. Instancia GDScript.new(), asigna source_code y ejecuta reload().
+2. Crea un nodo temporal EventoPersonalizable_<ID> y llama a iniciar_evento(escena_actual, gestor).
+3. Al expirar el tiempo del evento o finalizarlo desde el panel web, llama a _limpiar_evento_personalizado() y libera el nodo de memoria.

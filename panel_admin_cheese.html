@@ -159,7 +159,12 @@
           </div>
 
           <div id="grupoCustom" class="hidden">
-            <label>Código GDScript del Evento Personalizable (Se ejecuta en vivo en Godot)</label>
+            <label>Plantillas Rapidas de 1 Clic:</label>
+            <div style="display:flex; gap:8px; margin-bottom:6px;">
+              <button type="button" class="btn-sec btn-sm" onclick="ponerPlantilla(1)">Lluvia de Quesos</button>
+              <button type="button" class="btn-sec btn-sm" onclick="ponerPlantilla(2)">Cartel Gigante</button>
+            </div>
+            <label>Codigo GDScript del Evento Personalizable</label>
             <textarea id="evCodigoGD" rows="10" style="font-family: monospace; font-size: 0.85rem; color: #7ef9a9;">extends Node
 
 # Este script se ejecuta en vivo dentro del juego al activarse el evento
@@ -233,6 +238,14 @@ func iniciar_evento(escena: Node, gestor: Node) -> void:
         </div>
         <button onclick="aplicarSancionWeb()">APLICAR SANCION TEMPORAL</button>
         <div id="modStatus" class="status"></div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header-row">
+          <h2>Auditoria de Chat de Salas (Moderacion 1 Clic)</h2>
+          <button type="button" class="btn-sec btn-sm" onclick="cargarChatAuditoria()">Refrescar Chat</button>
+        </div>
+        <div id="listaChatAuditoria">Cargando mensajes...</div>
       </div>
 
       <div class="card" style="margin-top: 20px;">
@@ -326,6 +339,7 @@ func iniciar_evento(escena: Node, gestor: Node) -> void:
       document.getElementById("adminPanel").classList.remove("hidden");
       document.getElementById("userBadge").textContent = "Conectado: " + user.email.split("@")[0];
       cargarEventosActivos();
+      cargarChatAuditoria();
     }
 
     async function publicarEvento() {
@@ -373,6 +387,7 @@ func iniciar_evento(escena: Node, gestor: Node) -> void:
         st.textContent = "¡Evento publicado! Aparecerá en el juego en segundos.";
         st.className = "status ok";
         cargarEventosActivos();
+      cargarChatAuditoria();
       }
     }
 
@@ -454,6 +469,83 @@ func iniciar_evento(escena: Node, gestor: Node) -> void:
       }
     }
 
+    function ponerPlantilla(num) {
+      const box = document.getElementById("evCodigoGD");
+      if (!box) return;
+      if (num === 1) {
+        box.value = [
+          "extends Node",
+          "func iniciar_evento(_escena: Node, _gestor: Node) -> void:",
+          "\tvar capa: CanvasLayer = CanvasLayer.new()",
+          "\tcapa.layer = 64",
+          "\tadd_child(capa)",
+          "\tvar tex: Texture2D = load(\"res://texturas/queso_principal.png\")",
+          "\tfor i: int in range(25):",
+          "\t\tvar sp: TextureRect = TextureRect.new()",
+          "\t\tsp.texture = tex",
+          "\t\tsp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE",
+          "\t\tsp.size = Vector2(44.0, 44.0)",
+          "\t\tsp.position = Vector2(randf_range(40.0, 1100.0), -randf_range(50.0, 600.0))",
+          "\t\tcapa.add_child(sp)",
+          "\t\tvar tw: Tween = sp.create_tween().set_loops()",
+          "\t\ttw.tween_property(sp, \"position:y\", 800.0, randf_range(2.2, 4.0))",
+          "\t\ttw.tween_property(sp, \"position:y\", -60.0, 0.0)"
+        ].join("\n");
+      } else {
+        box.value = [
+          "extends Node",
+          "func iniciar_evento(_escena: Node, _gestor: Node) -> void:",
+          "\tvar capa: CanvasLayer = CanvasLayer.new()",
+          "\tcapa.layer = 64",
+          "\tadd_child(capa)",
+          "\tvar lbl: Label = Label.new()",
+          "\tlbl.text = \"FIESTA LACTEA EN VIVO\"",
+          "\tlbl.position = Vector2(60.0, 130.0)",
+          "\tlbl.add_theme_font_size_override(\"font_size\", 34)",
+          "\tlbl.add_theme_color_override(\"font_color\", Color(1.0, 0.85, 0.1))",
+          "\tcapa.add_child(lbl)"
+        ].join("\n");
+      }
+    }
+
+    async function sancionRapida(usuario, tipo, mins) {
+      const uLimpio = usuario.replace("@", "").replace("[ADMIN]", "").trim();
+      const { data, error } = await sb.rpc("aplicar_sancion_admin", {
+        p_usuario: uLimpio,
+        p_tipo: tipo,
+        p_minutos: mins,
+        p_motivo: "Moderacion rapida desde chat"
+      });
+      alert(error ? ("Error: " + error.message) : (data?.mensaje || "Sancion aplicada"));
+    }
+
+    async function cargarChatAuditoria() {
+      const cont = document.getElementById("listaChatAuditoria");
+      if (!cont) return;
+      const { data, error } = await sb.from("chat_salas").select("*").order("id", { ascending: false }).limit(25);
+      if (error || !data || data.length === 0) {
+        cont.innerHTML = "No hay mensajes registrados aun.";
+        return;
+      }
+      cont.innerHTML = data.map(m => {
+        const uEsc = String(m.usuario || "").replace(/'/g, "");
+        return `
+          <div class="lista-item">
+            <div>
+              <strong>${m.usuario}</strong>
+              <span class="badge" style="font-size:0.7rem;">Sala: ${m.servidor_id}</span>
+              <div style="margin-top:4px;">${m.mensaje}</div>
+              <small>${new Date(m.creado_en).toLocaleString()}</small>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-sec btn-sm" onclick="sancionRapida('${uEsc}', 'mute', 10)">Mute 10m</button>
+              <button type="button" class="btn-danger" onclick="sancionRapida('${uEsc}', 'ban', 30)">Ban 30m</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function cargarEventosActivos() {
       const cont = document.getElementById("listaEventos");
       const ahora = new Date().toISOString();
@@ -520,6 +612,7 @@ func iniciar_evento(escena: Node, gestor: Node) -> void:
       st.textContent = "✓ Evento #" + id + " finalizado correctamente.";
       st.className = "status ok";
       cargarEventosActivos();
+      cargarChatAuditoria();
     }
 
     async function finalizarTodosEventos() {
@@ -555,6 +648,7 @@ func iniciar_evento(escena: Node, gestor: Node) -> void:
       st.textContent = "✓ Se finalizaron " + data.length + " evento(s).";
       st.className = "status ok";
       cargarEventosActivos();
+      cargarChatAuditoria();
     }
 
     sb.auth.getSession().then(({ data }) => {

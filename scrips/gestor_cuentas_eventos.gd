@@ -598,6 +598,16 @@ func _construir_ui_cuenta_y_eventos() -> void:
 
 	_actualizar_estado_ui_cuenta()
 
+func _calcular_rango_queso() -> String:
+	var cfg: ConfigFile = ConfigFile.new()
+	var hist: float = 0.0
+	if FileAccess.file_exists("user://partida.cfg") and cfg.load("user://partida.cfg") == OK:
+		hist = float(cfg.get_value("estadisticas", "quesos_historicos", 0.0))
+	if hist >= 1000000.0: return "Dios del Cheddar"
+	elif hist >= 100000.0: return "Magnate Lacteo"
+	elif hist >= 10000.0: return "Maestro Quesero"
+	return "Aprendiz del Queso"
+
 func _actualizar_estado_ui_cuenta() -> void:
 	var conectado: bool = not access_token.is_empty() and not nombre_usuario.is_empty()
 	if lbl_sala_hud != null:
@@ -613,7 +623,7 @@ func _actualizar_estado_ui_cuenta() -> void:
 		box_perfil.visible = conectado
 	if lbl_skins_cuenta != null and conectado:
 		var lista_txt: String = ", ".join(skins_exclusivas) if not skins_exclusivas.is_empty() else "Ninguna todavía (¡canjea en eventos!)"
-		lbl_skins_cuenta.text = "Conectado como @%s\nSkins Exclusivas permanentes:\n%s" % [nombre_usuario, lista_txt]
+		lbl_skins_cuenta.text = "Conectado como @%s (%s)\nSkins Exclusivas permanentes:\n%s" % [nombre_usuario, _calcular_rango_queso(), lista_txt]
 
 func _al_cambiar_escena() -> void:
 	if not is_inside_tree() or get_tree().current_scene == null:

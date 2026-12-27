@@ -1,15 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c0xebnn8j1k1c"]
 
-[ext_resource type="Script" path="res://scrips/pantalla_servidores.gd" id="1_script"]
-[ext_resource type="Shader" path="res://shaders/fondo menu.gdshader" id="2_fondo"]
-[ext_resource type="FontFile" path="res://fonts/cheese/Cheese-Regular.otf" id="3_cheese"]
-[ext_resource type="FontFile" path="res://fonts/lilita-one.regular.ttf" id="4_lilita"]
+[ext_resource type="Script" uid="uid://c8m0l0dlgdbh0" path="res://scrips/pantalla_servidores.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://baj33fa7wru71" path="res://shaders/fondo menu.gdshader" id="2_fondo"]
+[ext_resource type="FontFile" uid="uid://d0kw2iajx7aut" path="res://fonts/cheese/Cheese-Regular.otf" id="3_cheese"]
+[ext_resource type="FontFile" uid="uid://d5qtg3sohxf3" path="res://fonts/lilita-one.regular.ttf" id="4_lilita"]
 
 [sub_resource type="ShaderMaterial" id="Mat_Fondo"]
 shader = ExtResource("2_fondo")
 shader_parameter/calidad = 2
+shader_parameter/color_queso = Color(1, 0.79, 0.16, 1)
+shader_parameter/color_sombra_hueco = Color(0.88, 0.54, 0.05, 1)
+shader_parameter/color_fondo_hueco = Color(0.96, 0.67, 0.1, 1)
+shader_parameter/color_rayo_sutil = Color(1, 0.94, 0.55, 0.16)
+shader_parameter/escala_patron = 3.6
+shader_parameter/velocidad_movimiento = 0.07
+shader_parameter/direccion_sombra = Vector2(0.045, 0.055)
 
-[node name="Servidores" type="Control"]
+[node name="Servidores" type="Control" unique_id=269698518]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,7 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Fondo" type="ColorRect" parent="."]
+[node name="Fondo" type="ColorRect" parent="." unique_id=622053518]
 material = SubResource("Mat_Fondo")
 layout_mode = 1
 anchors_preset = 15
@@ -27,85 +34,87 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margen" type="MarginContainer" parent="."]
+[node name="Margen" type="MarginContainer" parent="." unique_id=132765832]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 28
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 28
 
-[node name="VBox" type="VBoxContainer" parent="Margen"]
+[node name="VBox" type="VBoxContainer" parent="Margen" unique_id=709362375]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="HTop" type="HBoxContainer" parent="Margen/VBox"]
+[node name="HTop" type="HBoxContainer" parent="Margen/VBox" unique_id=255201602]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="LblTitulo" type="Label" parent="Margen/VBox/HTop"]
+[node name="LblTitulo" type="Label" parent="Margen/VBox/HTop" unique_id=644951813]
+layout_mode = 2
 size_flags_horizontal = 3
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.90, 0.22, 1)
+theme_override_colors/font_color = Color(1, 0.9, 0.22, 1)
 theme_override_colors/font_outline_color = Color(0.22, 0.08, 0.01, 1)
 theme_override_constants/outline_size = 7
 theme_override_fonts/font = ExtResource("3_cheese")
 theme_override_font_sizes/font_size = 38
 text = "🌐 SERVIDORES & EVENTOS EN VIVO"
 
-[node name="BtnSalirSala" type="Button" parent="Margen/VBox/HTop"]
+[node name="BtnSalirSala" type="Button" parent="Margen/VBox/HTop" unique_id=1334990221]
 visible = false
 custom_minimum_size = Vector2(165, 46)
 layout_mode = 2
 text = "SALIR DE SALA"
 
-[node name="BtnRefrescar" type="Button" parent="Margen/VBox/HTop"]
+[node name="BtnRefrescar" type="Button" parent="Margen/VBox/HTop" unique_id=1511191288]
 custom_minimum_size = Vector2(165, 46)
 layout_mode = 2
 text = "🔄 ACTUALIZAR"
 
-[node name="LblEstado" type="Label" parent="Margen/VBox"]
+[node name="LblEstado" type="Label" parent="Margen/VBox" unique_id=1299578951]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.80, 1)
+theme_override_colors/font_color = Color(1, 0.96, 0.8, 1)
 theme_override_fonts/font = ExtResource("4_lilita")
 theme_override_font_sizes/font_size = 17
 text = "Cargando servidores..."
 
-[node name="BoxCrear" type="HBoxContainer" parent="Margen/VBox"]
+[node name="BoxCrear" type="HBoxContainer" parent="Margen/VBox" unique_id=1610142020]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="InputNombre" type="LineEdit" parent="Margen/VBox/BoxCrear"]
-size_flags_horizontal = 3
+[node name="InputNombre" type="LineEdit" parent="Margen/VBox/BoxCrear" unique_id=256868554]
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("4_lilita")
 placeholder_text = "Nombre de la sala (ej: Sala de Isaias y Alien Dev)"
 
-[node name="InputCodigo" type="LineEdit" parent="Margen/VBox/BoxCrear"]
+[node name="InputCodigo" type="LineEdit" parent="Margen/VBox/BoxCrear" unique_id=651230318]
 custom_minimum_size = Vector2(220, 46)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_lilita")
 placeholder_text = "Código ID (ej: SALA_OMEGA)"
 
-[node name="BtnCrear" type="Button" parent="Margen/VBox/BoxCrear"]
+[node name="BtnCrear" type="Button" parent="Margen/VBox/BoxCrear" unique_id=1777984280]
 custom_minimum_size = Vector2(190, 46)
 layout_mode = 2
 text = "+ CREAR Y ENTRAR"
 
-[node name="Scroll" type="ScrollContainer" parent="Margen/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="Margen/VBox" unique_id=312409695]
+layout_mode = 2
 size_flags_vertical = 3
-layout_mode = 2
 
-[node name="ListaSalas" type="VBoxContainer" parent="Margen/VBox/Scroll"]
-size_flags_horizontal = 3
+[node name="ListaSalas" type="VBoxContainer" parent="Margen/VBox/Scroll" unique_id=857754725]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="BtnVolver" type="Button" parent="Margen/VBox"]
+[node name="BtnVolver" type="Button" parent="Margen/VBox" unique_id=1573867003]
 custom_minimum_size = Vector2(240, 50)
-size_flags_horizontal = 4
 layout_mode = 2
+size_flags_horizontal = 4
 text = "VOLVER AL MENÚ"

@@ -20,9 +20,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 MultijugadorSala="*res://scrips/multijugador_sala.gd"
-
 GestorCuentasEventos="*res://scrips/gestor_cuentas_eventos.gd"
-
 IconosControles="*res://scrips/iconos_controles.gd"
 ControlesMoviles="*res://scrips/controles_moviles.gd"
 GestorPausa="*res://scrips/gestor_pausa.gd"
